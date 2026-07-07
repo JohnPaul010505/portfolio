@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Paul Hoquiton | Portfolio</title>
+  <meta name="description" content="Aspiring Web and Application Developer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28' fill='%233DF5C4'%3E%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">Jeypii</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active"><button class="button" data-text="Home"><span class="actual-text">&nbsp;Home&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Home&nbsp;</span></button></a></li>
+        <li><a href="#about" class="nav-link"><button class="button" data-text="About"><span class="actual-text">&nbsp;About&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;About&nbsp;</span></button></a></li>
+        <li><a href="#service" class="nav-link"><button class="button" data-text="Service"><span class="actual-text">&nbsp;Service&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Service&nbsp;</span></button></a></li>
+        <li><a href="#skills" class="nav-link"><button class="button" data-text="Skills"><span class="actual-text">&nbsp;Skills&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Skills&nbsp;</span></button></a></li>
+        <li><a href="#project" class="nav-link"><button class="button" data-text="Project"><span class="actual-text">&nbsp;Project&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Project&nbsp;</span></button></a></li>
+        <li><a href="#contact" class="nav-link"><button class="button" data-text="Contact"><span class="actual-text">&nbsp;Contact&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Contact&nbsp;</span></button></a></li>
+      </ul>
+      <label class="burger" for="burger">
+        <input type="checkbox" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow"> WEBSITE &amp; MOBILE DEVELOPER</p>
+      <h1 class="hero-name">John Paul<br>Hoquiton</h1>
+      <div class="hero-typewrap">
+        <span class="hero-type-label">I build </span>
+        <span class="hero-typewriter" id="typewriter"></span>
+        <span class="hero-type-cursor">|</span>
+      </div>
+      <p class="hero-tagline">Passionate about creating responsive, modern web and mobile applications.</p>
+      <div class="hero-ctas">
+        <a href="#project" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-chevron" aria-label="Scroll down">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <div class="avatar-frame">
+            <img src="assets/me.jpg" alt="John Paul Hoquiton" class="avatar-img">
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <p class="about-bio">
+            I'm a passionate developer focused on building responsive web and mobile applications.
+            I specialize in Flutter, Supabase, Firebase, and modern web technologies, with a growing
+            interest in full-stack development.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>Flutter</span>
+            </div>
+            <div class="highlight-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>Supabase</span>
+            </div>
+            <div class="highlight-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>Responsive Web</span>
+            </div>
+            <div class="highlight-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>UI/UX Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section class="section" id="service">
+    <div class="container">
+      <h2 class="section-title">What I Do</h2>
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <h3 class="service-title">Web Development</h3>
+          <p class="service-desc">Responsive, fast websites built with clean HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="4" width="16" height="16" rx="3"/>
+              <path d="M9 9h6v6H9z"/>
+              <path d="M14 15l3 3M15 14l2 2"/>
+            </svg>
+          </div>
+          <h3 class="service-title">Mobile App Development</h3>
+          <p class="service-desc">Cross-platform mobile apps using Flutter with native-grade performance.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <h3 class="service-title">Backend &amp; Database</h3>
+          <p class="service-desc">Scalable backend setup with Supabase and Firebase for auth, storage, and real-time data.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            </svg>
+          </div>
+          <h3 class="service-title">UI/UX Design</h3>
+          <p class="service-desc">Clean, user-centered interfaces with modern design principles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">Technologies</h2>
+      <div class="skills-grid">
+        <div class="skill-tile reveal" style="transition-delay: 0ms">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="skill-img">
+          <span class="skill-name">HTML</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 80ms">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="skill-img">
+          <span class="skill-name">CSS</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 160ms">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-img">
+          <span class="skill-name">JavaScript</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 240ms">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter" class="skill-img">
+          <span class="skill-name">Flutter</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 320ms">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" alt="Supabase" class="skill-img">
+          <span class="skill-name">Supabase</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 400ms">
+          <img src="assets/firebase.png" alt="Firebase" class="skill-img">
+          <span class="skill-name">Firebase</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 480ms">
+          <img src="assets/react.png" alt="React" class="skill-img">
+          <span class="skill-name">React</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 560ms">
+          <img src="assets/vitejs.png" alt="Vite.js" class="skill-img">
+          <span class="skill-name">Vite.js</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 640ms">
+          <img src="assets/github.png" alt="GitHub" class="skill-img github-icon">
+          <span class="skill-name">GitHub</span>
+        </div>
+        <div class="skill-tile reveal" style="transition-delay: 720ms">
+          <img src="assets/dart.png" alt="Dart" class="skill-img">
+          <span class="skill-name">Dart</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section class="section" id="project">
+    <div class="container">
+      <h2 class="section-title">Featured Work</h2>
+
+      <div class="project-tabs">
+        <button class="project-tab active" data-tab="website">Website</button>
+        <button class="project-tab" data-tab="app">Application</button>
+      </div>
+
+      <!-- Website Tab -->
+      <div class="project-tab-content active" id="tab-website">
+        <div class="project-card reveal">
+          <div class="browser-mockup">
+            <div class="browser-bar">
+              <div class="browser-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="browser-url">amcc-8d73f.web.app</div>
+            </div>
+            <div class="browser-content">
+              <div class="browser-overlay">
+                <a href="https://amcc-8d73f.web.app" target="_blank" rel="noopener noreferrer" class="overlay-icon" aria-label="Visit live site">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </a>
+              </div>
+              <iframe src="https://amcc-8d73f.web.app" title="Global Reciprocal College Scheduling" loading="lazy" class="browser-iframe"></iframe>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Global Reciprocal College Scheduling(Hackathon)</h3>
+            <p class="project-desc">
+              A cross-platform scheduling application built with Flutter, Supabase, and Firebase,
+              designed to manage college class schedules with real-time updates and
+              collaborative features.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Flutter</span>
+              <span class="project-tag">Dart</span>
+              <span class="project-tag">Firebase</span>
+            </div>
+            <a href="https://amcc-8d73f.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Visit Live Site
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17l9.2-9.2M17 17V7H7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+       </div>
+
+      <!-- Application Tab -->
+      <div class="project-tab-content" id="tab-app">
+
+        <!-- Page Dots -->
+        <div class="app-page-dots" id="appPageDots">
+          <button class="app-page-dot active" data-page="0" aria-label="Application 1"></button>
+          <button class="app-page-dot" data-page="1" aria-label="Application 2"></button>
+          <button class="app-page-dot" data-page="2" aria-label="Application 3"></button>
+        </div>
+
+        <!-- Page Navigation -->
+        <div class="app-page-nav">
+          <button class="app-page-nav-btn app-page-prev" id="appPagePrev" aria-label="Previous application">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 4l-8 8 8 8"/>
+            </svg>
+          </button>
+          <button class="app-page-nav-btn app-page-next" id="appPageNext" aria-label="Next application">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 4l8 8-8 8"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Pages Track -->
+        <div class="app-pages-wrapper">
+          <div class="app-pages-track" id="appPagesTrack">
+
+            <!-- PAGE 1: Teacher Scheduling -->
+            <div class="app-page">
+              <span class="app-page-label">Application 1</span>
+              <div class="app-showcase">
+                <div class="app-carousel">
+                  <button class="carousel-arrow carousel-prev" data-carousel="app1" aria-label="Previous">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                  </button>
+
+                  <div class="iphone-frame iphone-16-pro-max">
+                    <div class="iphone-screen" id="appScreen1">
+                      <div class="iphone-notch"></div>
+                      <div class="iphone-top-bar">
+                        <span class="iphone-time">9:41</span>
+                        <div class="iphone-status-icons">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path d="M3 20h18V2L3 20z"></path></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path fill-rule="evenodd" d="M3 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V5.25zm17.5 4.5a.75.75 0 01.75.75v3a.75.75 0 01-.75.75h-1.5v-4.5h1.5z" clip-rule="evenodd"></path></svg>
+                        </div>
+                      </div>
+                      <img id="appImage1" src="assets/16.jpg" alt="Teacher Scheduling App" class="app-screen-img" draggable="false">
+                    </div>
+                    <span class="iphone-btn-left-top"></span>
+                    <span class="iphone-btn-left-bottom"></span>
+                    <span class="iphone-btn-right"></span>
+                  </div>
+
+                  <button class="carousel-arrow carousel-next" data-carousel="app1" aria-label="Next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots1"></div>
+                <div class="carousel-description" id="carouselDesc1"></div>
+              </div>
+
+              <div class="project-info">
+                <h3 class="project-title">Global Reciprocal College Scheduling</h3>
+                <p class="project-desc">
+                  A teacher scheduling app that displays today's classes and highlights conflicts
+                  in real time. Teachers can view available rooms by floor, browse their assigned
+                  subjects, check their full weekly schedule, and receive notifications about
+                  schedule changes. A built-in messaging feature lets teachers communicate with
+                  admin to report absences, request changes, or resolve conflicts.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Flutter</span>
+                  <span class="project-tag">Dart</span>
+                  <span class="project-tag">Firebase</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 2: Expense Tracker -->
+            <div class="app-page">
+              <span class="app-page-label">Application 2</span>
+              <div class="app-showcase">
+                <div class="app-carousel">
+                  <button class="carousel-arrow carousel-prev" data-carousel="app2" aria-label="Previous">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                  </button>
+
+                  <div class="iphone-frame iphone-16-pro-max">
+                    <div class="iphone-screen" id="appScreen2">
+                      <div class="iphone-notch"></div>
+                      <div class="iphone-top-bar">
+                        <span class="iphone-time">9:41</span>
+                        <div class="iphone-status-icons">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path d="M3 20h18V2L3 20z"></path></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path fill-rule="evenodd" d="M3 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V5.25zm17.5 4.5a.75.75 0 01.75.75v3a.75.75 0 01-.75.75h-1.5v-4.5h1.5z" clip-rule="evenodd"></path></svg>
+                        </div>
+                      </div>
+                      <img id="appImage2" src="assets/1.jpg" alt="Expense Tracker Screenshot" class="app-screen-img" draggable="false">
+                    </div>
+                    <span class="iphone-btn-left-top"></span>
+                    <span class="iphone-btn-left-bottom"></span>
+                    <span class="iphone-btn-right"></span>
+                  </div>
+
+                  <button class="carousel-arrow carousel-next" data-carousel="app2" aria-label="Next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots2"></div>
+                <div class="carousel-description" id="carouselDesc2"></div>
+              </div>
+
+              <div class="project-info">
+                <h3 class="project-title">Kasandra's Personal Expense Tracker</h3>
+                <p class="project-desc">
+                  A personal finance tracker that helps users monitor their monthly expenses
+                  while offering a built in journal to record daily thoughts and experiences.
+                  Features an interactive calendar, spending tracking, and budget notifications.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Flutter</span>
+                  <span class="project-tag">Dart</span>
+                  <span class="project-tag">Firebase</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 3: Product Tracker -->
+            <div class="app-page">
+              <span class="app-page-label">Application 3</span>
+              <div class="app-showcase">
+                <div class="app-carousel">
+                  <button class="carousel-arrow carousel-prev" data-carousel="app3" aria-label="Previous">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                  </button>
+
+                  <div class="iphone-frame iphone-16-pro-max">
+                    <div class="iphone-screen" id="appScreen3">
+                      <div class="iphone-notch"></div>
+                      <div class="iphone-top-bar">
+                        <span class="iphone-time">9:41</span>
+                        <div class="iphone-status-icons">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path d="M3 20h18V2L3 20z"></path></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path fill-rule="evenodd" d="M3 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V5.25zm17.5 4.5a.75.75 0 01.75.75v3a.75.75 0 01-.75.75h-1.5v-4.5h1.5z" clip-rule="evenodd"></path></svg>
+                        </div>
+                      </div>
+                      <img id="appImage3" src="assets/12.jpg" alt="Product Tracker Screenshot" class="app-screen-img" draggable="false">
+                    </div>
+                    <span class="iphone-btn-left-top"></span>
+                    <span class="iphone-btn-left-bottom"></span>
+                    <span class="iphone-btn-right"></span>
+                  </div>
+
+                  <button class="carousel-arrow carousel-next" data-carousel="app3" aria-label="Next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots3"></div>
+                <div class="carousel-description" id="carouselDesc3"></div>
+              </div>
+
+              <div class="project-info">
+                <h3 class="project-title">Product Tracker</h3>
+                <p class="project-desc">
+                 This application is a personal inventory tracker that helps users monitor how much longer their everyday products  haircare, 
+                 skincare, body care, oral care, cleaning supplies, and more — will last before running out.
+                 Users log each product once with its purchase date, quantity, and how many days it typically lasts, 
+                 and the app automatically calculates the days remaining and flags its status as in-stock, low-stock, 
+                 or out-of-stock, surfacing restock alerts through a notification bell the moment a product crosses its 
+                 personalized reminder threshold. A built-in checklist doubles as a shopping list, auto-populated from items 
+                 running low, while search, filters, sorting, and summary cards let users quickly see what needs attention 
+                 helping them stay ahead of restocking instead of discovering they're out of shampoo mid-shower.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Express</span>
+                  <span class="project-tag">ViteJs</span>
+                  <span class="project-tag">Supabase</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-grid">
+        <div class="iphone-frame iphone-16-pro-max reveal">
+          <div class="iphone-screen">
+            <div class="bg"></div>
+            <div class="blob"></div>
+            <form class="contact-form" id="contactForm" action="mailto:johnpaulhoquiton899@gmail.com" method="POST" enctype="text/plain">
+              <div class="form-group">
+                <input type="text" id="formName" class="form-input" placeholder=" " required>
+                <label for="formName" class="form-label">Name</label>
+              </div>
+              <div class="form-group">
+                <input type="email" id="formEmail" class="form-input" placeholder=" " required>
+                <label for="formEmail" class="form-label">Email</label>
+              </div>
+              <div class="form-group">
+                <textarea id="formMessage" class="form-input form-textarea" placeholder=" " rows="4" required></textarea>
+                <label for="formMessage" class="form-label">Message</label>
+              </div>
+              <button type="submit" class="submit-btn">
+                <div class="submit-outline"></div>
+                <div class="submit-state submit-state--default">
+                  <div class="submit-icon">
+                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g style="filter: url(#submitShadow)">
+                        <path d="M14.2199 21.63C13.0399 21.63 11.3699 20.8 10.0499 16.83L9.32988 14.67L7.16988 13.95C3.20988 12.63 2.37988 10.96 2.37988 9.78001C2.37988 8.61001 3.20988 6.93001 7.16988 5.60001L15.6599 2.77001C17.7799 2.06001 19.5499 2.27001 20.6399 3.35001C21.7299 4.43001 21.9399 6.21001 21.2299 8.33001L18.3999 16.82C17.0699 20.8 15.3999 21.63 14.2199 21.63ZM7.63988 7.03001C4.85988 7.96001 3.86988 9.06001 3.86988 9.78001C3.86988 10.5 4.85988 11.6 7.63988 12.52L10.1599 13.36C10.3799 13.43 10.5599 13.61 10.6299 13.83L11.4699 16.35C12.3899 19.13 13.4999 20.12 14.2199 20.12C14.9399 20.12 16.0399 19.13 16.9699 16.35L19.7999 7.86001C20.3099 6.32001 20.2199 5.06001 19.5699 4.41001C18.9199 3.76001 17.6599 3.68001 16.1299 4.19001L7.63988 7.03001Z" fill="currentColor"></path>
+                        <path d="M10.11 14.4C9.92005 14.4 9.73005 14.33 9.58005 14.18C9.29005 13.89 9.29005 13.41 9.58005 13.12L13.16 9.53C13.45 9.24 13.93 9.24 14.22 9.53C14.51 9.82 14.51 10.3 14.22 10.59L10.64 14.18C10.5 14.33 10.3 14.4 10.11 14.4Z" fill="currentColor"></path>
+                      </g>
+                      <defs>
+                        <filter id="submitShadow">
+                          <fedropshadow dx="0" dy="1" stdDeviation="0.6" flood-opacity="0.5"></fedropshadow>
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
+                  <p>
+                    <span style="--i:0">S</span><span style="--i:1">e</span><span style="--i:2">n</span><span style="--i:3">d</span>
+                    <span style="--i:4">M</span><span style="--i:5">e</span><span style="--i:6">s</span><span style="--i:7">s</span>
+                    <span style="--i:8">a</span><span style="--i:9">g</span><span style="--i:10">e</span>
+                  </p>
+                </div>
+                <div class="submit-state submit-state--sent">
+                  <div class="submit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="1em" width="1em" stroke-width="0.5px" stroke="black">
+                      <g style="filter: url(#submitShadow)">
+                        <path fill="currentColor" d="M12 22.75C6.07 22.75 1.25 17.93 1.25 12C1.25 6.07 6.07 1.25 12 1.25C17.93 1.25 22.75 6.07 22.75 12C22.75 17.93 17.93 22.75 12 22.75ZM12 2.75C6.9 2.75 2.75 6.9 2.75 12C2.75 17.1 6.9 21.25 12 21.25C17.1 21.25 21.25 17.1 21.25 12C21.25 6.9 17.1 2.75 12 2.75Z"></path>
+                        <path fill="currentColor" d="M10.5795 15.5801C10.3795 15.5801 10.1895 15.5001 10.0495 15.3601L7.21945 12.5301C6.92945 12.2401 6.92945 11.7601 7.21945 11.4701C7.50945 11.1801 7.98945 11.1801 8.27945 11.4701L10.5795 13.7701L15.7195 8.6301C16.0095 8.3401 16.4895 8.3401 16.7795 8.6301C17.0695 8.9201 17.0695 9.4001 16.7795 9.6901L11.1095 15.3601C10.9695 15.5001 10.7795 15.5801 10.5795 15.5801Z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                  <p>
+                    <span style="--i:5">S</span><span style="--i:6">e</span><span style="--i:7">n</span><span style="--i:8">t</span>
+                  </p>
+                </div>
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="contact-info reveal">
+          <p class="contact-cta">
+            Every great project starts with a conversation.
+            Whether you have a question, an idea,
+            or just want to say hello, don't hesitate to reach out.
+            Let's create something incredible together.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; John Paul Hoquiton.</p>
+      <div class="footer-social">
+        <a href="https://github.com/JohnPaul010505" aria-label="GitHub" target="_blank" rel="noopener noreferrer" class="social-icon github">
+          <span class="social-tooltip">JohnPaul010505</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/jphouiton" aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="social-icon facebook">
+          <span class="social-tooltip">John Paul</span>
+          <svg viewBox="0 0 320 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/>
+          </svg>
+        </a>
+        <a href="mailto:johnpaulhoquiton899@gmail.com" aria-label="Email" target="_blank" class="social-icon email">
+          <span class="social-tooltip">johnpaulhoquiton899@gmail.com</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
