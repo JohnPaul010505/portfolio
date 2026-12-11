@@ -1,0 +1,40 @@
+/* Exact vector contours are drawn before the matching solid artwork fills in. */
+.intro-screen{display:none}
+html.intro-active{overflow:hidden;background:var(--bg,#0a0a0b)}
+.intro-pending body{background:var(--bg,#0a0a0b)}
+.intro-pending .site-header,.intro-pending main,.intro-pending .scroll-progress{visibility:hidden}
+.intro-active .intro-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:var(--bg,#0a0a0b);color:#fff;isolation:isolate}
+.intro-logo{display:block;width:min(58vw,84svh,940px);height:auto;overflow:visible}
+.intro-letter{fill:url(#introSilver)}
+.intro-orbit-trace{fill:none;stroke:#fff;stroke-width:110;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#introTraceFeather)}
+.intro-name{fill:var(--text,#faf8fb);font:600 38px Arial,sans-serif;letter-spacing:16px}
+.intro-revealing .intro-screen{pointer-events:none}
+.intro-departure-tail{fill:none;stroke:#bdd8ee;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px #8db9df);pointer-events:none}
+.intro-leaving #introOrbitLight,.intro-leaving #introRuleLight{visibility:hidden}
+.intro-leaving .intro-logo > g[mask="url(#introTopReveal)"],.intro-leaving .intro-logo > g[mask="url(#introBottomReveal)"]{visibility:hidden}
+.intro-leaving #introMarkVisible,.intro-leaving #introMarkOutline,.intro-leaving #introPenTips{visibility:hidden}
+.intro-sketch-path,.intro-name-outline{fill:none;stroke:#b7cce0;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
+.intro-sketch-path{filter:drop-shadow(0 0 3px #a4c2df55)}
+.intro-name-outline{stroke-width:.65}
+.intro-name-fill{fill:var(--text,#f5f5f3);opacity:0}
+.intro-pen-tip{fill:#f4f8ff;filter:drop-shadow(0 0 5px #9cb7d1)}
+html[data-theme="light"] .intro-sketch-path,html[data-theme="light"] .intro-name-outline{stroke:#ad6e1c}
+html[data-theme="light"] .intro-pen-tip{fill:#e7a92d;filter:drop-shadow(0 0 3px #e9b84088)}
+.intro-flyer{position:fixed;z-index:10001;pointer-events:none;overflow:visible;transform-origin:center}
+html[data-theme="light"] #introSilver stop:nth-child(1){stop-color:#45413c}
+html[data-theme="light"] #introSilver stop:nth-child(2){stop-color:#222122}
+html[data-theme="light"] #introSilver stop:nth-child(3){stop-color:#36332f}
+html[data-theme="light"] #introSilver stop:nth-child(4){stop-color:#70665b}
+@media(max-width:700px){.intro-logo{width:min(82vw,84svh)}}
+@media(prefers-reduced-motion:reduce){
+  .intro-active .intro-screen{display:none}
+  .intro-pending .site-header,.intro-pending main,.intro-pending .scroll-progress{visibility:visible}
+  html.intro-active{overflow:auto}
+}
+
+html[data-theme="light"] .intro-departure-tail{stroke:#ffdc7d;filter:drop-shadow(0 0 5px #e9a719)}
+html[data-theme="light"] .intro-sketch-path{filter:drop-shadow(0 0 3px #c98e3d40)}
+html[data-theme="light"] #introStarGlow feFlood{flood-color:#edb12f}
+html[data-theme="light"] :is(#introOrbit,#introAccent,#introUnderline) stop{stop-color:#e6a524}
+html[data-theme="light"] :is(#introOrbit,#introAccent,#introUnderline) stop:last-child{stop-color:#fff8d7}
+html[data-theme="light"] .intro-logo>g[mask]{filter:sepia(1) saturate(2) hue-rotate(350deg)}

@@ -1,0 +1,57 @@
+/* One viewport-sized canvas; all geometry lives in document coordinates. */
+.star-journey{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;contain:strict}
+.star-journey[hidden]{display:none}
+.star-journey.is-intro-handoff{z-index:10000}
+body:has(#caseDialog[open]) > .star-journey{visibility:hidden}
+.journey-revealing .hero-copy{mask-image:linear-gradient(90deg,#000 calc(var(--journey-wipe,0)*(100% + 36px) - 36px),transparent calc(var(--journey-wipe,0)*(100% + 36px)));will-change:mask-image}
+.journey-revealing .hero-copy>*{opacity:var(--journey-reveal,0);translate:0 calc((1 - var(--journey-reveal,0))*8px);will-change:opacity,translate}
+.journey-revealing .hero-copy>h1{translate:none;filter:blur(calc((1 - var(--journey-reveal,0))*1px));will-change:opacity,filter}
+.journey-revealing .portrait-column,.journey-revealing .journey-portrait-silhouette{opacity:var(--journey-portrait,0);mask-image:linear-gradient(to top,#000 0%,#000 calc(var(--journey-portrait,0)*120% - 20%),transparent calc(var(--journey-portrait,0)*120%));will-change:opacity,mask-image}
+.journey-canvas{display:block;width:100%;height:100%;overflow:visible}
+.journey-ribbon-halo{fill:#38b5ff;opacity:.48;filter:url(#journey-soft-glow)}
+.journey-ribbon-band{fill:url(#journey-silver-blue)}
+.journey-ribbon-light{fill:#e1f8ff;opacity:.92}
+.journey-core{fill:#f5fcff}
+.journey-thread{fill:#73ceff;opacity:.44}
+.journey-thread-bright{fill:#a8e7ff;opacity:.65}
+.journey-thread-outer{opacity:.32}
+.journey-thread-faint{opacity:.26}
+.journey-occluders>*{filter:url(#journey-depth-feather)}
+.journey-occluders>.journey-portrait-silhouette,.journey-occluders>.journey-stack-occluders{filter:none}
+.portrait-depth-image{display:none;filter:url(#journey-portrait-alpha)}
+.portrait-depth-0{display:inline}
+html[data-theme="light"] .portrait-depth-0{display:none}
+html[data-theme="light"] .portrait-depth-1{display:inline}
+body:has(#portraitCard.is-sketch) .portrait-depth-image{display:none}
+body:has(#portraitCard.is-sketch) .portrait-depth-2{display:inline}
+html[data-theme="light"] body:has(#portraitCard.is-sketch) .portrait-depth-2{display:none}
+html[data-theme="light"] body:has(#portraitCard.is-sketch) .portrait-depth-3{display:inline}
+.journey-star{fill:#fff;filter:url(#journey-star-glow)}
+.journey-dust{fill:#d8efff}
+.journey-sparkle{fill:#e8f8ff}
+/* Retain the existing stable covers while the shared route wraps their hardware. */
+html[data-star-journey="on"] .project-card .project-visual{transform:none;clip-path:none}
+html[data-theme="light"] .journey-ribbon-halo{fill:#ffbd28;opacity:.54}
+html[data-theme="light"] .journey-ribbon-light{fill:#fff1a9}
+html[data-theme="light"] .journey-core{fill:#fffdf0}
+html[data-theme="light"] .journey-thread{fill:#c99522}
+html[data-theme="light"] .journey-thread-bright{fill:#ffdd67}
+html[data-theme="light"] .journey-dust{fill:#ba7b19}
+html[data-theme="light"] .journey-sparkle{fill:#d38d18}
+html[data-theme="light"] .journey-star{fill:#fffdf2}
+html[data-theme="light"] #journey-star-glow feFlood{flood-color:#f6bd2f}
+html[data-theme="light"] #journey-star-aura stop{stop-color:#f1b92e}
+html[data-theme="light"] #journey-star-aura stop:first-child{stop-color:#fff8ce}
+html[data-theme="light"] :is(#journey-silver-blue,#journey-carry-introOrbit) stop:nth-child(1){stop-color:#dca027}
+html[data-theme="light"] :is(#journey-silver-blue,#journey-carry-introOrbit) stop:nth-child(2){stop-color:#ffe184}
+html[data-theme="light"] :is(#journey-silver-blue,#journey-carry-introOrbit) stop:nth-child(3){stop-color:#ffefb1}
+html[data-theme="light"] :is(#journey-silver-blue,#journey-carry-introOrbit) stop:nth-child(4){stop-color:#fffdf1}
+html[data-theme="light"] .journey-intro-carry>g[mask]{filter:sepia(1) saturate(2) hue-rotate(350deg)}
+html[data-theme="light"] .journey-stack-ribbon path:nth-child(1){stroke:#ffbf21}
+html[data-theme="light"] .journey-stack-ribbon path:nth-child(2){stroke:#edb32a}
+html[data-theme="light"] .journey-stack-ribbon path:nth-child(3){stroke:#ffe9a0}
+html[data-theme="light"] .journey-stack-ribbon path:nth-child(4){stroke:#fffdf2}
+html[data-theme="light"] .journey-stack-ribbon path:nth-child(5){stroke:#e2b748}
+html[data-theme="light"] .journey-stack-ribbon path:nth-child(6){stroke:#f9e4a2}
+@media(prefers-reduced-motion:reduce){.star-journey{display:none}.journey-revealing .hero-copy{mask-image:none}.journey-revealing .hero-copy>*,.journey-revealing .portrait-column{opacity:1;translate:none;filter:none;mask-image:none}}
+@media print{.star-journey{display:none}}

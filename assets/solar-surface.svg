@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="photosphere" cx="35%" cy="29%" r="76%">
+      <stop stop-color="#fff7be"/>
+      <stop offset=".3" stop-color="#ffd345"/>
+      <stop offset=".68" stop-color="#f79416"/>
+      <stop offset=".92" stop-color="#e9770a"/>
+      <stop offset="1" stop-color="#fff2b1"/>
+    </radialGradient>
+    <filter id="granulation" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".036 .062" numOctaves="4" seed="12" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 .83  0 0 0 0 .34  2 0 0 0 -.72"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="plasma" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="turbulence" baseFrequency=".018" numOctaves="3" seed="7" result="flow"/>
+      <feDisplacementMap in="SourceGraphic" in2="flow" scale="19" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="limb">
+      <stop offset=".66" stop-color="#fff9da" stop-opacity="0"/>
+      <stop offset=".94" stop-color="#ffe98f" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#fff7c9" stop-opacity=".92"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="200" fill="url(#photosphere)"/>
+  <circle cx="200" cy="200" r="199" fill="#fff" filter="url(#granulation)" opacity=".75"/>
+  <g fill="none" stroke="#fff5b5" stroke-width="3" stroke-linecap="round" opacity=".82" filter="url(#plasma)">
+    <path d="M35 171C48 95 96 41 176 31M47 209C72 154 61 110 125 73M63 282C23 219 78 201 95 149M104 335C58 299 128 272 97 216M135 363C102 305 174 276 143 240M218 371C161 332 217 309 182 269M268 347C309 307 239 284 283 252M331 284C343 240 299 212 330 163M343 195C370 151 297 98 273 78M273 51C221 75 210 29 164 65M294 125C233 105 248 63 193 91M235 144C194 102 153 119 146 158M105 112C145 75 155 125 183 133M87 261C110 300 156 309 154 345M289 193C251 160 247 198 279 219M219 283C258 287 221 326 257 340"/>
+  </g>
+  <g fill="none" stroke="#b34e08" stroke-width="2" opacity=".62" filter="url(#plasma)">
+    <path d="M34 227C93 207 62 161 117 137S156 68 211 65M63 304C124 264 108 234 163 221M164 356C191 307 161 264 223 236M327 291C271 252 332 221 294 177M347 140C287 156 300 74 236 109"/>
+  </g>
+  <g fill="none" stroke="#fff9d8" stroke-width="1" stroke-linecap="round" opacity=".84">
+    <path d="M56 157C89 77 132 73 172 46M72 242C109 193 128 182 164 169M123 316C157 275 174 263 192 235M253 357C288 327 285 296 313 264M317 191C336 152 300 115 281 91M231 95C203 72 190 104 166 119"/>
+  </g>
+  <circle cx="200" cy="200" r="200" fill="url(#limb)"/>
+</svg>

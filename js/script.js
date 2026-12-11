@@ -1,499 +1,453 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ==========================================
-  // TYPEWRITER EFFECT
-  // ==========================================
-  (function typewriter() {
-    const el = document.getElementById('typewriter');
-    if (!el) return;
+  // Compact mobile navigation
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!expanded));
+    menuToggle.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+    navLinks.classList.toggle('open', !expanded);
+  });
+  document.querySelectorAll('.nav-links a, .nav-actions a').forEach(link => link.addEventListener('click', () => {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    navLinks.classList.remove('open');
+  }));
 
-    const roles = [
-      'Flutter Developer',
-      'Supabase Developer',
-      'Web Developer',
-    ];
-
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    function tick() {
-      const currentRole = roles[roleIndex];
-
-      if (isDeleting) {
-        el.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        el.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-      }
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        isDeleting = true;
-        setTimeout(tick, 2000);
-        return;
-      }
-
-      if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(tick, 500);
-        return;
-      }
-
-      const speed = isDeleting ? 40 : 80;
-      setTimeout(tick, speed);
+  function closeNavigation() {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    navLinks.classList.remove('open');
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeNavigation();
+      menuToggle.focus();
     }
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.nav-shell')) closeNavigation();
+  });
 
-    tick();
-  })();
-
-  // ==========================================
-  // SCROLLSPY NAV
-  // ==========================================
-  (function scrollspy() {
-    const links = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section[id]');
-
-    function updateActive() {
-      const scrollPos = window.scrollY + 120;
-
-      // If the page is scrolled (at or near) all the way to the bottom,
-      // force the last section active. A fixed "+120" look-ahead offset
-      // can never reach a short final section's top when there isn't
-      // enough room left below it to scroll further - without this,
-      // the nav can get stuck on the second-to-last section forever.
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2;
-
-      let current = '';
-
-      if (atBottom && sections.length) {
-        current = sections[sections.length - 1].getAttribute('id');
-      } else {
-        for (let i = 0; i < sections.length; i++) {
-          const top = sections[i].offsetTop;
-          const nextTop = sections[i + 1] ? sections[i + 1].offsetTop : Infinity;
-          if (scrollPos >= top && scrollPos < nextTop) {
-            current = sections[i].getAttribute('id');
-            break;
-          }
-        }
-      }
-
-      links.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-      });
-    }
-
-    window.addEventListener('scroll', updateActive, { passive: true });
-    window.addEventListener('resize', updateActive, { passive: true });
-    updateActive();
-  })();
-
-  // ==========================================
-  // NAV SCROLL EFFECT
-  // ==========================================
-  (function navScroll() {
-    const nav = document.getElementById('navbar');
-
-    function updateNav() {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
-    }
-
-    window.addEventListener('scroll', updateNav, { passive: true });
-    updateNav();
-  })();
-
-  // ==========================================
-  // MOBILE NAV TOGGLE
-  // ==========================================
-  (function mobileNav() {
-    const burger = document.getElementById('burger');
-    const navLinks = document.getElementById('navLinks');
-    const links = navLinks.querySelectorAll('.nav-link');
-
-    if (!burger || !navLinks) return;
-
-    burger.addEventListener('change', () => {
-      navLinks.classList.toggle('open', burger.checked);
-    });
-
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        burger.checked = false;
-        navLinks.classList.remove('open');
+  // Section-aware navigation and reading progress
+  const navItems = [...document.querySelectorAll('.nav-link')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navItems.forEach(link => {
+        const active = link.hash === `#${entry.target.id}`;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
     });
-  })();
-
-  // ==========================================
-  // SMOOTH SCROLL
-  // ==========================================
-  (function smoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', e => {
-        const target = document.querySelector(anchor.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
+  }, { rootMargin: '-34% 0px -55% 0px' });
+  sections.forEach(section => navObserver.observe(section));
+  const progress = document.getElementById('scrollProgress');
+  let scrollQueued = false;
+  function updateScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`;
+      scrollQueued = false;
     });
-  })();
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  window.addEventListener('resize', updateScroll, { passive: true });
+  new ResizeObserver(updateScroll).observe(document.querySelector('main'));
+  updateScroll();
 
-  // ==========================================
-  // PROJECT TABS
-  // ==========================================
-  (function projectTabs() {
-    const tabs = document.querySelectorAll('.project-tab');
-    const contents = document.querySelectorAll('.project-tab-content');
+  // Both base portraits reveal the other version under the pointer.
+  const portrait = document.getElementById('portraitCard');
+  const portraitMode = document.getElementById('portraitMode');
+  const portraitHint = portrait.querySelector('.portrait-hint');
+  const coarsePointer = window.matchMedia('(pointer: coarse)');
+  let sketchMode = false;
+  function updatePortraitMode() {
+    portrait.classList.toggle('is-sketch', sketchMode);
+    portrait.setAttribute('aria-pressed', String(sketchMode));
+    portraitMode.textContent = sketchMode ? 'SKETCH / 02' : 'COLOR / 01';
+    portrait.setAttribute('aria-label', `Switch to ${sketchMode ? 'color' : 'sketch'} portrait`);
+    portraitHint.lastChild.textContent = ` ${coarsePointer.matches ? 'Tap' : 'Move'} for ${sketchMode ? 'color' : 'sketch'}`;
+  }
+  portrait.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const rect = portrait.getBoundingClientRect();
+    portrait.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    portrait.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  });
+  portrait.addEventListener('pointerleave', () => {
+    portrait.style.setProperty('--mx', '50%');
+    portrait.style.setProperty('--my', '50%');
+  });
+  portrait.addEventListener('click', () => {
+    sketchMode = !sketchMode;
+    updatePortraitMode();
+  });
+  coarsePointer.addEventListener('change', updatePortraitMode);
+  updatePortraitMode();
 
-    if (!tabs.length) return;
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-tab');
-
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-
-        contents.forEach(c => c.classList.remove('active'));
-        document.getElementById(`tab-${target}`)?.classList.add('active');
-
-        if (target === 'app') {
-          document.dispatchEvent(new Event('appTabActive'));
-        }
-      });
-    });
-  })();
-
-  // ==========================================
-  // APP PAGES SLIDER (switches between Application 1 / 2 / 3)
-  // ==========================================
-  (function appPagesSlider() {
-    const track = document.getElementById('appPagesTrack');
-    const dots = document.querySelectorAll('.app-page-dot');
-    const prevBtn = document.getElementById('appPagePrev');
-    const nextBtn = document.getElementById('appPageNext');
-    if (!track || !dots.length) return;
-
-    let currentPage = 0;
-    const totalPages = dots.length;
-    const pages = track.querySelectorAll('.app-page');
-    const wrapper = document.querySelector('.app-pages-wrapper');
-
-    function syncWrapperHeight() {
-      if (!wrapper || !pages[currentPage]) return;
-      // Only the active page should determine the visible container height.
-      // Without this, the tallest of the 3 pages (even off-screen ones)
-      // stretches the whole Project section, throwing off scrollspy.
-      wrapper.style.height = `${pages[currentPage].offsetHeight}px`;
+  // Project case studies retain the original screenshots and captions.
+  const cases = {
+    capstone: {
+      eyebrow: 'Desktop web + mobile app \u00b7 Capstone project',
+      title: 'Triple J Gym Management',
+      layout: 'desktop',
+      description: 'Triple J is one gym management app with a desktop administration website and mobile experiences for members and trainers. The web workspace covers check-ins, attendance, memberships, reporting, feedback, and gym insights. The mobile screens begin with sign-in, then show member views followed by the trainer check-in and profile views.',
+      tags: ['Web application', 'Member app', 'Trainer app', 'QR check-in', 'Reports'],
+      slides: [
+        ['assets/capstone/login.jpg', 'Desktop web \u00b7 Administrator sign-in'],
+        ['assets/capstone/dashboard.jpg', 'Desktop web \u00b7 Admin dashboard with check-ins and attendance trends'],
+        ['assets/capstone/member-overview.jpg', 'Desktop web \u00b7 Member activity and distribution overview'],
+        ['assets/capstone/members.jpg', 'Desktop web \u00b7 Member directory and account records'],
+        ['assets/capstone/trainers.jpg', 'Desktop web \u00b7 Trainer directory, specialties, and availability'],
+        ['assets/capstone/memberships.jpg', 'Desktop web \u00b7 Membership plans, renewals, and status'],
+        ['assets/capstone/qr-codes.jpg', 'Desktop web \u00b7 QR codes for enrollment and gym check-in'],
+        ['assets/capstone/enrollments.jpg', 'Desktop web \u00b7 Pending enrollment review and approval'],
+        ['assets/capstone/attendance.jpg', 'Desktop web \u00b7 Member attendance, check-in, and check-out records'],
+        ['assets/capstone/inactive-reports.jpg', 'Desktop web \u00b7 Inactive member and trainer reports'],
+        ['assets/capstone/report-export.jpg', 'Desktop web \u00b7 Report generation and export preview'],
+        ['assets/capstone/feedback.jpg', 'Desktop web \u00b7 Coach feedback and member ratings'],
+        ['assets/capstone/predictions.jpg', 'Desktop web \u00b7 Body-weight trend and member retention estimates'],
+        ['assets/capstone/notifications.jpg', 'Desktop web \u00b7 Announcements and recent notifications'],
+      ],
+      mobileSlides: [
+        ['assets/capstone/mobile-sign-in.jpg', 'Mobile app \u00b7 Sign-in for Triple J accounts'],
+        ['assets/capstone/member-dashboard.jpg', 'Member app \u00b7 Home dashboard and gym activity'],
+        ['assets/capstone/member-settings.jpg', 'Member app \u00b7 Profile, membership, and account settings'],
+        ['assets/capstone/trainer-check-ins.jpg', 'Trainer app \u00b7 Daily check-ins and attendance overview'],
+        ['assets/capstone/trainer-profile.jpg', 'Trainer app \u00b7 Profile, training plan, and preferences']
+      ]
+    },
+    scheduling: {
+      eyebrow: 'Desktop web + mobile \u00b7 Hackathon project',
+      title: 'Global Reciprocal College Scheduling',
+      layout: 'desktop',
+      description: 'A cross-platform scheduling application built with Flutter, Supabase, and Firebase. Teachers can view today’s classes, find available rooms, browse assigned subjects, check their weekly schedule, and receive updates. A built-in messaging feature helps teachers contact admin about absences, changes, and conflicts.',
+      tags: ['Flutter', 'Dart', 'Supabase', 'Firebase'],
+      live: 'https://amcc-8d73f.web.app',
+      slides: [
+        ['assets/scheduling-desktop.jpg', 'Desktop web sign-in page']
+      ],
+      mobileSlides: [
+        ['assets/16.jpg', 'Mobile welcome screen for the scheduling app'],
+        ['assets/17.jpg', 'Teacher and administrator sign-in'],
+        ['assets/18.jpg', 'Teacher dashboard with today’s classes and conflict alerts'],
+        ['assets/19.jpg', 'Available rooms by floor'],
+        ['assets/20.jpg', 'Assigned subjects'],
+        ['assets/21.jpg', 'Weekly teacher schedule'],
+        ['assets/22.jpg', 'Teacher profile'],
+        ['assets/23.jpg', 'Schedule notifications'],
+        ['assets/24.jpg', 'Messages to the administration team']
+      ]
+    },
+    expenses: {
+      eyebrow: 'Mobile app · Personal finance',
+      title: 'Personal Expense Tracker',
+      description: 'A personal finance and journaling app for tracking spending, setting a monthly budget, and reviewing daily entries. The screens bring expense categories, calendar views, mood insights, and spending alerts into one place.',
+      tags: ['Flutter', 'Dart', 'Firebase'],
+      slides: [
+        ['assets/1.jpg', 'Expense Tracker welcome screen'],
+        ['assets/2.jpg', 'Monthly expense overview'],
+        ['assets/3.jpg', 'Spending by category'],
+        ['assets/9.jpg', 'Add an expense'],
+        ['assets/8.jpg', 'Journal entries'],
+        ['assets/7.jpg', 'Journal mood analysis'],
+        ['assets/11.jpg', 'Calendar of expenses and entries'],
+        ['assets/5.jpg', 'Profile and budget settings'],
+        ['assets/6.jpg', 'Dark mode'],
+        ['assets/10.jpg', 'Monthly spending limit alert']
+      ]
+    },
+    products: {
+      eyebrow: 'Mobile screens · Inventory utility',
+      title: 'Product Tracker',
+      description: 'A personal care inventory tracker that helps keep everyday essentials in stock. Add products, track estimated days remaining, organize a shopping checklist, and get reminders when an item is running low.',
+      tags: ['Express', 'Vite.js', 'Supabase'],
+      slides: [
+        ['assets/12.jpg', 'Mobile view · Product dashboard and stock overview'],
+        ['assets/13.jpg', 'Mobile view · Add a personal care product'],
+        ['assets/14.jpg', 'Mobile view · Restock checklist'],
+        ['assets/15.jpg', 'Mobile view · Low-stock reminder']
+      ]
     }
-
-    function updateNavButtons() {
-      if (prevBtn) {
-        if (currentPage === 0) {
-          prevBtn.classList.add('hidden');
-        } else {
-          prevBtn.classList.remove('hidden');
-        }
-      }
-      if (nextBtn) {
-        if (currentPage === totalPages - 1) {
-          nextBtn.classList.add('hidden');
-        } else {
-          nextBtn.classList.remove('hidden');
-        }
-      }
-    }
-
-    function goToPage(index) {
-      if (index < 0 || index >= totalPages) return;
-      currentPage = index;
-      track.style.transform = `translateX(-${currentPage * (100 / totalPages)}%)`;
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentPage);
-      });
-      updateNavButtons();
-      syncWrapperHeight();
-      // Let layout/scrollspy re-check after the height/transform settle.
-      window.dispatchEvent(new Event('scroll'));
-    }
-
-    // Re-sync on resize since page heights change across breakpoints.
-    // (Also doubles as the hook the per-app image carousel below uses
-    // to request a re-measure when a slide's caption changes height.)
-    window.addEventListener('resize', syncWrapperHeight);
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        goToPage(parseInt(dot.dataset.page));
-      });
-    });
-
-    if (prevBtn) prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
-
-    // Re-init when tab becomes active
-    document.addEventListener('appTabActive', () => {
-      goToPage(currentPage);
-    });
-
-    // Touch swipe support
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    if (wrapper) {
-      wrapper.addEventListener('touchstart', e => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      wrapper.addEventListener('touchend', e => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 50) {
-          if (diff > 0) goToPage(currentPage + 1);
-          else goToPage(currentPage - 1);
-        }
-      }, { passive: true });
-
-      // Mouse drag swipe for desktop
-      let mouseDown = false;
-      let mouseStartX = 0;
-
-      wrapper.addEventListener('mousedown', e => {
-        mouseDown = true;
-        mouseStartX = e.clientX;
-        wrapper.style.cursor = 'grabbing';
-      });
-
-      wrapper.addEventListener('mousemove', e => {
-        if (mouseDown) e.preventDefault();
-      });
-
-      wrapper.addEventListener('mouseup', e => {
-        if (!mouseDown) return;
-        mouseDown = false;
-        wrapper.style.cursor = 'grab';
-        const diff = mouseStartX - e.clientX;
-        if (Math.abs(diff) > 50) {
-          if (diff > 0) goToPage(currentPage + 1);
-          else goToPage(currentPage - 1);
-        }
-      });
-
-      wrapper.addEventListener('mouseleave', () => {
-        mouseDown = false;
-        wrapper.style.cursor = 'grab';
-      });
-    }
-
-    goToPage(0);
-  })();
-
-  // ==========================================
-  // APP CAROUSELS (screenshots inside each app page)
-  // ==========================================
-  (function appCarousels() {
-    const carouselConfigs = {
-      app1: {
-        imgId: 'appImage1',
-        dotsId: 'carouselDots1',
-        descId: 'carouselDesc1',
-        screenId: 'appScreen1',
-        slides: [
-          { src: 'assets/16.jpg', label: 'Loading screen for the scheduling app' },
-          { src: 'assets/17.jpg', label: 'Login screen for teachers and admin access' },
-          { src: 'assets/18.jpg', label: 'Teacher dashboard showing today\'s classes and conflict alerts' },
-          { src: 'assets/19.jpg', label: 'Rooms screen displaying available rooms by floor' },
-          { src: 'assets/20.jpg', label: 'Subjects screen listing all assigned subjects' },
-          { src: 'assets/21.jpg', label: 'Full weekly schedule view for the teacher' },
-          { src: 'assets/22.jpg', label: 'Teacher profile screen' },
-          { src: 'assets/23.jpg', label: 'Notifications for conflicts and schedule updates' },
-          { src: 'assets/24.jpg', label: 'Messaging feature to communicate with admin about conflicts and requests' },
-        ],
-      },
-      app2: {
-        imgId: 'appImage2',
-        dotsId: 'carouselDots2',
-        descId: 'carouselDesc2',
-        screenId: 'appScreen2',
-        slides: [
-          { src: 'assets/1.jpg', label: 'Splash screen with a personalized profile picture' },
-          { src: 'assets/2.jpg', label: 'Home dashboard providing a quick overview of finances' },
-          { src: 'assets/3.jpg', label: 'Expense dashboard for tracking spending by category' },
-          { src: 'assets/9.jpg', label: 'Add new expenses that appear on both dashboards' },
-          { src: 'assets/8.jpg', label: 'Journal dashboard listing daily entries' },
-          { src: 'assets/7.jpg', label: 'Auto-generated mood analysis from journal entries' },
-          { src: 'assets/11.jpg', label: 'Calendar view showing expenses and journal entries' },
-          { src: 'assets/5.jpg', label: 'Profile settings for dark mode and monthly budget' },
-          { src: 'assets/6.jpg', label: 'Dark mode view of the application' },
-          { src: 'assets/10.jpg', label: 'Notification shown when the monthly spending limit is reached' },
-        ],
-      },
-      app3: {
-        imgId: 'appImage3',
-        dotsId: 'carouselDots3',
-        descId: 'carouselDesc3',
-        screenId: 'appScreen3',
-        slides: [
-          { src: 'assets/12.jpg', label: 'Dashboard displaying total products, stock status, and product cards' },
-          { src: 'assets/13.jpg', label: 'Add new products for hair care, skincare, body care, and more' },
-          { src: 'assets/14.jpg', label: 'Checklist view to organize and cross off added products' },
-          { src: 'assets/15.jpg', label: 'Restock alerts notifying the user when items need replenishing' },
-        ],
-      },
+  };
+  const dialog = document.getElementById('caseDialog');
+  const dialogTitle = document.getElementById('dialogTitle');
+  const dialogEyebrow = document.getElementById('dialogEyebrow');
+  const dialogDescription = document.getElementById('dialogDescription');
+  const dialogImage = document.getElementById('dialogImage');
+  const galleryCaption = document.getElementById('galleryCaption');
+  const galleryCount = document.getElementById('galleryCount');
+  const dialogTags = document.getElementById('dialogTags');
+  const liveLink = document.getElementById('dialogLiveLink');
+  const platforms = document.getElementById('galleryPlatforms');
+  const previousSlide = document.getElementById('galleryPrev');
+  const nextSlide = document.getElementById('galleryNext');
+  const enlarge = document.getElementById('enlargeScreen');
+  const galleryStatus = document.getElementById('galleryStatus');
+  const retryScreen = document.getElementById('retryScreen');
+  const screenDialog = document.getElementById('screenDialog');
+  const screenImage = document.getElementById('screenImage');
+  const screenTitle = document.getElementById('screenTitle');
+  const actualSize = document.getElementById('screenActualSize');
+  let caseTrigger = null;
+  let savedOverflow = '';
+  let savedScroll = 0;
+  let closingCase = false;
+  let currentPlatform = 'desktop';
+  let activeSlides = [];
+  let currentCase = null;
+  let slideIndex = 0;
+  let deviceKind = 'laptop';
+  const deviceGallery = new window.PortfolioDevices(document.getElementById('deviceCarousel'), enlarge, dialogImage,
+    (index, direction) => showSlide(index, direction));
+  function showSlide(index, direction = index - slideIndex) {
+    if (!currentCase || closingCase) return;
+    slideIndex = (index + activeSlides.length) % activeSlides.length;
+    const [src, caption] = activeSlides[slideIndex];
+    dialogImage.classList.remove('is-portrait');
+    enlarge.disabled = true;
+    enlarge.setAttribute('aria-busy', 'true');
+    galleryStatus.hidden = false;
+    galleryStatus.querySelector('span').textContent = 'Loading screen…';
+    retryScreen.hidden = true;
+    const ready = () => {
+      dialogImage.classList.toggle('is-portrait', dialogImage.naturalHeight > dialogImage.naturalWidth);
+      enlarge.disabled = false;
+      enlarge.removeAttribute('aria-busy');
+      galleryStatus.hidden = true;
     };
-
-    Object.entries(carouselConfigs).forEach(([key, config]) => {
-      const img = document.getElementById(config.imgId);
-      const dots = document.getElementById(config.dotsId);
-      const desc = document.getElementById(config.descId);
-      const screen = document.getElementById(config.screenId);
-      const prevBtn = document.querySelector(`.carousel-prev[data-carousel="${key}"]`);
-      const nextBtn = document.querySelector(`.carousel-next[data-carousel="${key}"]`);
-
-      if (!img || !dots || !desc) return;
-
-      let current = 0;
-
-      function renderDots() {
-        dots.innerHTML = '';
-        config.slides.forEach((_, i) => {
-          const dot = document.createElement('button');
-          dot.className = `carousel-dot${i === current ? ' active' : ''}`;
-          dot.setAttribute('aria-label', `Slide ${i + 1}`);
-          dot.addEventListener('click', () => goTo(i));
-          dots.appendChild(dot);
-        });
-      }
-
-      function updateSlide() {
-        const slide = config.slides[current];
-        img.style.opacity = '0';
-        desc.classList.add('fade');
-
-        setTimeout(() => {
-          img.src = slide.src;
-          img.alt = slide.label;
-          img.style.opacity = '1';
-        }, 150);
-
-        setTimeout(() => {
-          desc.textContent = slide.label;
-          desc.classList.remove('fade');
-          // Captions vary in length, so the page's rendered height can
-          // change between slides even though we're not switching
-          // Application 1/2/3. Reuse the page-slider's resize hook so
-          // the wrapper's fixed height (and scrollspy) stay accurate
-          // instead of clipping a longer caption via overflow:hidden.
-          window.dispatchEvent(new Event('resize'));
-        }, 200);
-
-        renderDots();
-      }
-
-      function goTo(index) {
-        if (index < 0 || index >= config.slides.length) return;
-        current = index;
-        updateSlide();
-      }
-
-      function next() {
-        goTo((current + 1) % config.slides.length);
-      }
-
-      function prev() {
-        goTo((current - 1 + config.slides.length) % config.slides.length);
-      }
-
-      if (prevBtn) prevBtn.addEventListener('click', prev);
-      if (nextBtn) nextBtn.addEventListener('click', next);
-
-      // Touch swipe
-      let touchStartX = 0;
-      let touchEndX = 0;
-
-      if (screen) {
-        screen.addEventListener('touchstart', e => {
-          touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        screen.addEventListener('touchend', e => {
-          touchEndX = e.changedTouches[0].screenX;
-          const diff = touchStartX - touchEndX;
-          if (Math.abs(diff) > 40) {
-            if (diff > 0) next();
-            else prev();
-          }
-        }, { passive: true });
-
-        // Mouse swipe for desktop
-        let mouseDown = false;
-        let mouseStartX = 0;
-
-        screen.addEventListener('mousedown', e => {
-          mouseDown = true;
-          mouseStartX = e.screenX;
-        });
-
-        screen.addEventListener('mousemove', e => {
-          if (mouseDown) e.preventDefault();
-        });
-
-        screen.addEventListener('mouseup', e => {
-          if (!mouseDown) return;
-          mouseDown = false;
-          const diff = mouseStartX - e.screenX;
-          if (Math.abs(diff) > 40) {
-            if (diff > 0) next();
-            else prev();
-          }
-        });
-
-        screen.addEventListener('mouseleave', () => {
-          mouseDown = false;
-        });
-      }
-
-      // Keyboard
-      document.addEventListener('keydown', e => {
-        const tabApp = document.getElementById('tab-app');
-        if (!tabApp || !tabApp.classList.contains('active')) return;
-        if (e.key === 'ArrowLeft') prev();
-        if (e.key === 'ArrowRight') next();
-      });
-
-      // Init
-      goTo(0);
+    dialogImage.onload = ready;
+    dialogImage.onerror = () => {
+      enlarge.removeAttribute('aria-busy');
+      galleryStatus.querySelector('span').textContent = 'This screen could not load.';
+      retryScreen.hidden = false;
+    };
+    dialogImage.src = src;
+    if (dialogImage.complete && dialogImage.naturalWidth) ready();
+    dialogImage.alt = caption;
+    galleryCaption.textContent = caption;
+    galleryCount.textContent = `${String(slideIndex + 1).padStart(2, '0')} / ${String(activeSlides.length).padStart(2, '0')}`;
+    if (dialog.open) deviceGallery.render(activeSlides, slideIndex, deviceKind, direction);
+    if (screenDialog.open) {
+      screenImage.src = src;
+      screenImage.alt = screenTitle.textContent = caption;
+    }
+  }
+  retryScreen.addEventListener('click', () => showSlide(slideIndex));
+  let suppressEnlargeUntil = 0;
+  enlarge.addEventListener('click', () => {
+    if (performance.now() < suppressEnlargeUntil) return;
+    screenImage.src = dialogImage.src;
+    screenImage.alt = screenTitle.textContent = dialogImage.alt;
+    screenDialog.classList.remove('is-actual');
+    actualSize.setAttribute('aria-pressed', 'false');
+    screenDialog.showModal();
+  });
+  actualSize.addEventListener('click', () => {
+    const actual = screenDialog.classList.toggle('is-actual');
+    actualSize.setAttribute('aria-pressed', String(actual));
+    actualSize.textContent = actual ? 'Fit to screen' : 'Actual size';
+  });
+  screenDialog.addEventListener('close', () => {
+    actualSize.textContent = 'Actual size';
+    enlarge.focus({ preventScroll: true });
+  });
+  document.getElementById('screenClose').addEventListener('click', () => screenDialog.close());
+  let touchStart = null;
+  enlarge.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') touchStart = { x: event.clientX, y: event.clientY };
+  });
+  enlarge.addEventListener('pointercancel', () => { touchStart = null; });
+  enlarge.addEventListener('pointerup', event => {
+    if (!touchStart) return;
+    const dx = event.clientX - touchStart.x;
+    const dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showSlide(slideIndex + (dx < 0 ? 1 : -1));
+      // Ignore only the synthetic click belonging to this gesture.
+      suppressEnlargeUntil = performance.now() + 400;
+    }
+  });
+  function selectPlatform(platform) {
+    if (closingCase || (dialog.open && platform === currentPlatform)) return;
+    currentPlatform = platform;
+    activeSlides = platform === 'mobile' ? currentCase.mobileSlides : currentCase.slides;
+    deviceKind = platform === 'mobile' || currentCase === cases.expenses || currentCase === cases.products ? 'phone' : 'laptop';
+    // Platform changes only the media presentation, never the panel's layout.
+    platforms.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.platform === currentPlatform));
     });
-  })();
+    previousSlide.disabled = nextSlide.disabled = activeSlides.length < 2;
+    showSlide(0, 0);
+  }
+  platforms.addEventListener('click', event => {
+    const button = event.target.closest('[data-platform]');
+    if (button && currentCase?.mobileSlides) selectPlatform(button.dataset.platform);
+  });
+  document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
+    currentCase = cases[button.dataset.project];
+    if (!currentCase) return;
+    deviceGallery.lastSrc = null;
+    caseTrigger = button;
+    closingCase = false;
+    savedScroll = window.scrollY;
+    savedOverflow = document.body.style.overflow;
+    platforms.hidden = !currentCase.mobileSlides;
+    dialogTitle.textContent = currentCase.title;
+    dialogEyebrow.textContent = currentCase.eyebrow;
+    dialogDescription.textContent = currentCase.description;
+    dialogTags.replaceChildren(...currentCase.tags.map(tag => { const chip = document.createElement('span'); chip.textContent = tag; return chip; }));
+    if (currentCase.live) { liveLink.href = currentCase.live; liveLink.hidden = false; }
+    else { liveLink.hidden = true; liveLink.removeAttribute('href'); }
+    selectPlatform('desktop');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    deviceGallery.render(activeSlides, slideIndex, deviceKind);
+    deviceGallery.openFrom();
+  }));
+  dialog.addEventListener('close', () => {
+    deviceGallery.stop();
+    document.body.style.overflow = savedOverflow;
+    window.scrollTo({ top: savedScroll, behavior: 'instant' });
+    closingCase = false;
+    dialog.querySelector('.dialog-shell').inert = false;
+    caseTrigger?.focus({ preventScroll: true });
+  });
+  window.addEventListener('resize', () => {
+    if (dialog.open) {
+      deviceGallery.stop();
+      deviceGallery.render(activeSlides, slideIndex, deviceKind);
+    }
+  }, { passive: true });
+  function closeCase() {
+    if (!dialog.open || closingCase) return;
+    closingCase = true;
+    dialog.querySelector('.dialog-shell').inert = true;
+    deviceGallery.stop();
+    if (dialog.open) dialog.close();
+  }
+  dialog.addEventListener('cancel', event => { event.preventDefault(); closeCase(); });
+  document.getElementById('dialogClose').addEventListener('click', closeCase);
+  document.getElementById('galleryPrev').addEventListener('click', () => showSlide(slideIndex - 1));
+  document.getElementById('galleryNext').addEventListener('click', () => showSlide(slideIndex + 1));
+  dialog.addEventListener('click', event => {
+    const rect = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) closeCase();
+  });
+  document.addEventListener('keydown', event => {
+    if (!dialog.open) return;
+    if (screenDialog.open) return;
+    if (dialog.matches('.is-device-opening, .is-device-content-pending, .is-device-content-revealing')) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(slideIndex - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showSlide(slideIndex + 1); }
+  });
 
-  // ==========================================
-  // SCROLL REVEAL (Intersection Observer)
-  // ==========================================
-  (function scrollReveal() {
-    const reveals = document.querySelectorAll('.reveal');
+  // Project filters
+  document.querySelectorAll('.filter-button').forEach(filterButton => filterButton.addEventListener('click', () => {
+    const filter = filterButton.dataset.filter;
+    document.querySelectorAll('.filter-button').forEach(button => {
+      const active = button === filterButton;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('.project-card').forEach(card => {
+      const show = filter === 'all' || card.dataset.kind.split(' ').includes(filter);
+      card.classList.toggle('is-filtered', !show);
+    });
+    document.dispatchEvent(new Event('portfolio:filterchange'));
+  }));
 
-    if (!reveals.length) return;
+  // Accordion
+  document.querySelectorAll('.expertise-trigger').forEach(trigger => trigger.addEventListener('click', () => {
+    const panel = trigger.nextElementSibling;
+    const opening = trigger.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('.expertise-trigger').forEach(other => {
+      other.setAttribute('aria-expanded', 'false');
+      other.nextElementSibling.hidden = true;
+      other.querySelector('.expertise-plus').textContent = '+';
+    });
+    if (opening) {
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      trigger.querySelector('.expertise-plus').textContent = '−';
+    }
+  }));
 
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
+  // Contact motion now comes from the physically simulated Three.js lanyard.
 
-    reveals.forEach(el => observer.observe(el));
-  })();
+  // Contact copy action does not claim to send the message.
+  const copyButton = document.getElementById('copyEmail');
+  const copyStatus = document.getElementById('copyStatus');
+  copyButton.addEventListener('click', async () => {
+    const email = copyButton.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      copyStatus.textContent = 'Copied to clipboard';
+    } catch {
+      window.location.href = `mailto:${email}`;
+      copyStatus.textContent = 'Opening your email app…';
+    }
+    window.setTimeout(() => { copyStatus.textContent = email; }, 2500);
+  });
 
+  // Preserve the original email-form flow without implying a server-side send.
+  const messageDialog = document.getElementById('messageDialog');
+  document.getElementById('openMessage').addEventListener('click', () => messageDialog.showModal());
+  document.getElementById('messageClose').addEventListener('click', () => messageDialog.close());
+  messageDialog.addEventListener('click', event => { if (event.target === messageDialog) messageDialog.close(); });
+  document.getElementById('messageForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(values.get('subject'));
+    const body = encodeURIComponent(`Hi John Paul,\n\n${values.get('message')}\n\nFrom: ${values.get('name')} (${values.get('email')})`);
+    document.getElementById('messageStatus').textContent = 'Opening your email app with this draft…';
+    window.location.href = `mailto:johnpaulhoquiton899@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  // Small CSS starfield; no continuously running canvas loop.
+  const starHost = document.getElementById('contactStars');
+  if (!reduceMotion) {
+    const count = window.matchMedia('(max-width: 700px)').matches ? 54 : 105;
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty('--opacity', `${.18 + Math.random() * .58}`);
+      star.style.setProperty('--duration', `${2.5 + Math.random() * 5}s`);
+      fragment.appendChild(star);
+    }
+    starHost.appendChild(fragment);
+  }
+
+  // Pause decorative strips offscreen and when the tab is hidden.
+  const marquees = [...document.querySelectorAll('.marquee')];
+  const visibleMarquees = new Set();
+  function updateMarquees() {
+    marquees.forEach(element => element.classList.toggle('is-paused',
+      document.hidden || !visibleMarquees.has(element)));
+  }
+  const marqueeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) visibleMarquees.add(entry.target);
+      else visibleMarquees.delete(entry.target);
+    });
+    updateMarquees();
+  });
+  marquees.forEach(element => { element.classList.add('is-paused'); marqueeObserver.observe(element); });
+  document.addEventListener('visibilitychange', updateMarquees);
+
+  document.getElementById('yearNow').textContent = new Date().getFullYear();
 });

@@ -1,566 +1,513 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>John Paul Hoquiton | Portfolio</title>
-  <meta name="description" content="Aspiring Web and Application Developer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="John Paul Hoquiton — web and mobile developer building thoughtful digital experiences.">
+  <title>John Paul Hoquiton — Developer &amp; Designer</title>
+  <script src="js/intro.js"></script>
+  <link rel="stylesheet" href="css/intro.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28' fill='%233DF5C4'%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/scroll.css">
+  <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/devices.css">
+  <link rel="stylesheet" href="css/journey.css">
+  <link rel="stylesheet" href="css/stack.css">
+  <link rel="stylesheet" href="css/about-laser.css">
+  <link rel="stylesheet" href="css/contact-lanyard.css">
+  <link rel="stylesheet" href="js/contact-lanyard.bundle.css">
+  <link rel="stylesheet" href="js/certificates.bundle.css">
+  <link rel="stylesheet" href="css/certificates.css">
 </head>
 <body>
+  <section class="intro-screen" id="introScreen" aria-label="John Paul Hoquiton portfolio introduction">
+    <svg class="intro-logo" viewBox="0 0 1536 1024" role="img" aria-labelledby="introLogoTitle">
+      <title id="introLogoTitle">JPH — John Paul Hoquiton</title>
+      <defs>
+        <linearGradient id="introSilver" x1="0" y1="0" x2=".35" y2="1">
+          <stop stop-color="#e8e1ec"/><stop offset=".45" stop-color="#fffdfd"/><stop offset=".72" stop-color="#f0edf1"/><stop offset="1" stop-color="#ded9e0"/>
+        </linearGradient>
+        <linearGradient id="introAccent" x1="0" y1="1" x2=".6" y2="0">
+          <stop stop-color="#4a77a4"/><stop offset=".5" stop-color="#6b94bd"/><stop offset="1" stop-color="#acc2d9"/>
+        </linearGradient>
+        <linearGradient id="introOrbit" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#4e7dad"/><stop offset=".45" stop-color="#89a9ca"/><stop offset=".8" stop-color="#b7cbdf"/><stop offset="1" stop-color="#fff"/>
+        </linearGradient>
+        <linearGradient id="introUnderline" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#45709b" stop-opacity="0"/><stop offset=".2" stop-color="#749ac1"/><stop offset=".55" stop-color="#dde6f0"/><stop offset=".85" stop-color="#749ac1"/><stop offset="1" stop-color="#fff"/>
+        </linearGradient>
+        <filter id="introGlow" x="-40%" y="-300%" width="180%" height="700%"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="introStarGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feFlood flood-color="#628db9"/><feComposite operator="in" in2="blur"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <path id="introSpark" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+        <path id="introTopRibbon" d="M649 342C744 224 891 205 1015 280C894 224 772 247 649 342Z"/>
+        <path id="introBottomRibbon" d="M580 529C632 658 805 680 930 559C801 665 646 645 580 529Z"/>
+        <linearGradient id="introNameLight" gradientUnits="userSpaceOnUse" x1="-75" y1="0" x2="75" y2="0" gradientTransform="translate(220 0)">
+          <stop stop-color="#fff"/><stop offset=".5" stop-color="#bdbdbd"/><stop offset="1" stop-color="#000"/>
+        </linearGradient>
+        <filter id="introTraceFeather" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+        <path id="introOrbitRoute" d="M649 342C762 238 895 230 1015 280"/>
+        <mask id="introTopReveal" maskUnits="userSpaceOnUse" x="570" y="170" width="510" height="200">
+          <path class="intro-orbit-trace intro-orbit-trace-top" pathLength="1" d="M649 342C762 238 895 230 1015 280"/>
+        </mask>
+        <mask id="introBottomReveal" maskUnits="userSpaceOnUse" x="530" y="495" width="440" height="190">
+          <path class="intro-orbit-trace" pathLength="1" d="M950 540C820 686 633 666 570 515"/>
+        </mask>
+        <mask id="introNameRuleReveal" maskUnits="userSpaceOnUse" x="280" y="655" width="1000" height="130">
+          <rect x="280" y="655" width="1000" height="130" fill="url(#introNameLight)"/>
+        </mask>
+      </defs>
+      <g mask="url(#introTopReveal)">
+        <use href="#introTopRibbon" fill="#6b94bd" filter="url(#introGlow)"/>
+        <use href="#introTopRibbon" fill="url(#introOrbit)"/>
+        <path d="M649 342C762 238 895 230 1015 280" fill="none" stroke="#d7e2ed" stroke-width="1.5"/>
+        <g fill="none" stroke="#749ac1">
+          <path d="M749 219C851 198 946 222 1015 280" opacity=".55"/>
+          <path d="M832 193C901 180 970 229 1015 280" opacity=".45"/>
+          <path d="M690 284C804 244 924 250 1015 280" opacity=".6"/>
+          <path d="M856 214C927 218 976 244 1015 280" stroke="#cad8e7" stroke-width="2"/>
+        </g>
+        <!-- Fixed flecks belong to the reference trails; they do not twinkle or move separately. -->
+        <use href="#introSpark" transform="translate(887.0 244.7) scale(0.85)" fill="#cddbe8" opacity="0.61"/>
+        <use href="#introSpark" transform="translate(829.0 228.7) scale(0.46)" fill="#cddbe8" opacity="0.49"/>
+        <use href="#introSpark" transform="translate(701.9 279.2) scale(0.21)" fill="#cddbe8" opacity="0.51"/>
+        <use href="#introSpark" transform="translate(743.8 245.7) scale(0.23)" fill="#cddbe8" opacity="0.51"/>
+        <use href="#introSpark" transform="translate(849.2 218.1) scale(0.14)" fill="#cddbe8" opacity="0.45"/>
+        <use href="#introSpark" transform="translate(839.9 227.1) scale(0.37)" fill="#cddbe8" opacity="0.75"/>
+        <use href="#introSpark" transform="translate(795.1 223.6) scale(0.37)" fill="#cddbe8" opacity="0.73"/>
+        <use href="#introSpark" transform="translate(788.6 250.2) scale(0.85)" fill="#cddbe8" opacity="0.50"/>
+        <use href="#introSpark" transform="translate(970.2 272.0) scale(0.39)" fill="#cddbe8" opacity="0.83"/>
+        <use href="#introSpark" transform="translate(731.5 272.0) scale(0.37)" fill="#cddbe8" opacity="0.75"/>
+        <use href="#introSpark" transform="translate(786.6 228.0) scale(0.33)" fill="#cddbe8" opacity="0.40"/>
+        <use href="#introSpark" transform="translate(896.9 211.8) scale(0.27)" fill="#cddbe8" opacity="0.59"/>
+        <use href="#introSpark" transform="translate(691.9 296.4) scale(0.29)" fill="#cddbe8" opacity="0.53"/>
+        <use href="#introSpark" transform="translate(963.7 270.3) scale(0.42)" fill="#cddbe8" opacity="0.47"/>
+        <use href="#introSpark" transform="translate(659.1 320.0) scale(0.85)" fill="#cddbe8" opacity="0.41"/>
+        <use href="#introSpark" transform="translate(896.8 223.0) scale(0.16)" fill="#cddbe8" opacity="0.49"/>
+        <use href="#introSpark" transform="translate(791.2 252.8) scale(0.28)" fill="#cddbe8" opacity="0.50"/>
+        <use href="#introSpark" transform="translate(887.1 212.2) scale(0.19)" fill="#cddbe8" opacity="0.69"/>
+        <use href="#introSpark" transform="translate(913.2 219.1) scale(0.14)" fill="#cddbe8" opacity="0.60"/>
+        <use href="#introSpark" transform="translate(879.8 210.2) scale(0.27)" fill="#cddbe8" opacity="0.49"/>
+        <use href="#introSpark" transform="translate(679.8 292.6) scale(0.22)" fill="#cddbe8" opacity="0.58"/>
+        <use href="#introSpark" transform="translate(689.3 304.7) scale(0.85)" fill="#cddbe8" opacity="0.79"/>
+        <use href="#introSpark" transform="translate(889.4 213.4) scale(0.34)" fill="#cddbe8" opacity="0.67"/>
+        <use href="#introSpark" transform="translate(653.1 326.0) scale(0.34)" fill="#cddbe8" opacity="0.83"/>
+        <use href="#introSpark" transform="translate(975.1 262.8) scale(0.32)" fill="#cddbe8" opacity="0.83"/>
+        <use href="#introSpark" transform="translate(723.7 275.2) scale(0.14)" fill="#cddbe8" opacity="0.74"/>
+        <use href="#introSpark" transform="translate(878.8 218.7) scale(0.19)" fill="#cddbe8" opacity="0.61"/>
+        <use href="#introSpark" transform="translate(913.1 220.6) scale(0.23)" fill="#cddbe8" opacity="0.61"/>
+        <use href="#introSpark" transform="translate(741.4 281.2) scale(0.85)" fill="#cddbe8" opacity="0.71"/>
+        <use href="#introSpark" transform="translate(984.4 270.9) scale(0.35)" fill="#cddbe8" opacity="0.49"/>
+        <use href="#introSpark" transform="translate(826.6 230.6) scale(0.28)" fill="#cddbe8" opacity="0.38"/>
+        <use href="#introSpark" transform="translate(947.4 232.1) scale(0.28)" fill="#cddbe8" opacity="0.82"/>
+        <use href="#introSpark" transform="translate(829.5 249.5) scale(0.21)" fill="#cddbe8" opacity="0.58"/>
+        <use href="#introSpark" transform="translate(782.7 237.6) scale(0.25)" fill="#cddbe8" opacity="0.57"/>
+        <use href="#introSpark" transform="translate(944.6 266.9) scale(0.15)" fill="#cddbe8" opacity="0.68"/>
+        <use href="#introSpark" transform="translate(835.1 228.7) scale(0.85)" fill="#cddbe8" opacity="0.37"/>
+        <use href="#introSpark" transform="translate(776.6 239.6) scale(0.24)" fill="#cddbe8" opacity="0.65"/>
+        <use href="#introSpark" transform="translate(778.5 237.9) scale(0.21)" fill="#cddbe8" opacity="0.84"/>
+        <use href="#introSpark" transform="translate(787.1 264.6) scale(0.18)" fill="#cddbe8" opacity="0.68"/>
+        <use href="#introSpark" transform="translate(844.1 240.8) scale(0.29)" fill="#cddbe8" opacity="0.79"/>
+        <use href="#introSpark" transform="translate(855.6 210.9) scale(0.35)" fill="#cddbe8" opacity="0.66"/>
+        <use href="#introSpark" transform="translate(735.9 277.6) scale(0.40)" fill="#cddbe8" opacity="0.49"/>
+        <use href="#introSpark" transform="translate(701.9 280.4) scale(0.85)" fill="#cddbe8" opacity="0.64"/>
+        <use href="#introSpark" transform="translate(805.4 219.4) scale(0.27)" fill="#cddbe8" opacity="0.62"/>
+        <use href="#introSpark" transform="translate(852.6 224.6) scale(0.39)" fill="#cddbe8" opacity="0.69"/>
+        <use href="#introSpark" transform="translate(740.4 258.1) scale(0.43)" fill="#cddbe8" opacity="0.46"/>
+        <use href="#introSpark" transform="translate(806.6 229.3) scale(0.32)" fill="#cddbe8" opacity="0.75"/>
+        <use href="#introSpark" transform="translate(693.2 282.7) scale(0.14)" fill="#cddbe8" opacity="0.41"/>
+        <use href="#introSpark" transform="translate(832.2 232.4) scale(0.44)" fill="#cddbe8" opacity="0.58"/>
+        <use href="#introSpark" transform="translate(833.9 211.8) scale(0.85)" fill="#cddbe8" opacity="0.46"/>
+        <use href="#introSpark" transform="translate(758.3 244.3) scale(0.39)" fill="#cddbe8" opacity="0.56"/>
+        <use href="#introSpark" transform="translate(697.7 294.4) scale(0.17)" fill="#cddbe8" opacity="0.44"/>
+        <use href="#introSpark" transform="translate(862.8 212.6) scale(0.38)" fill="#cddbe8" opacity="0.57"/>
+        <use href="#introSpark" transform="translate(672.5 320.9) scale(0.45)" fill="#cddbe8" opacity="0.72"/>
+        <use href="#introSpark" transform="translate(944.5 265.5) scale(0.21)" fill="#cddbe8" opacity="0.59"/>
+        <use href="#introSpark" transform="translate(909.4 231.3) scale(0.45)" fill="#cddbe8" opacity="0.56"/>
+        <use href="#introSpark" transform="translate(657.6 308.9) scale(0.85)" fill="#cddbe8" opacity="0.56"/>
+        <use href="#introSpark" transform="translate(656.6 332.5) scale(0.46)" fill="#cddbe8" opacity="0.82"/>
+        <use href="#introSpark" transform="translate(995.3 260.1) scale(0.18)" fill="#cddbe8" opacity="0.39"/>
+        <use href="#introSpark" transform="translate(975.8 239.3) scale(0.14)" fill="#cddbe8" opacity="0.68"/>
+        <use href="#introSpark" transform="translate(981.7 264.8) scale(0.14)" fill="#cddbe8" opacity="0.37"/>
+        <use href="#introSpark" transform="translate(936.8 251.7) scale(0.23)" fill="#cddbe8" opacity="0.84"/>
+        <use href="#introSpark" transform="translate(748.4 245.1) scale(0.45)" fill="#cddbe8" opacity="0.38"/>
+        <use href="#introSpark" transform="translate(777.0 233.4) scale(0.85)" fill="#cddbe8" opacity="0.67"/>
+        <use href="#introSpark" transform="translate(821.1 223.8) scale(0.33)" fill="#cddbe8" opacity="0.40"/>
+      </g>
+      <g mask="url(#introBottomReveal)">
+        <use href="#introBottomRibbon" fill="#618cb8" filter="url(#introGlow)"/>
+        <use href="#introBottomRibbon" fill="url(#introOrbit)"/>
+        <path d="M585 539C652 663 812 665 930 559" fill="none" stroke="#e3ebf2" stroke-width="1.6"/>
+        <path d="M580 553C651 678 797 677 891 605" fill="none" stroke="#5382b2" opacity=".4"/>
+        <use href="#introSpark" transform="translate(895.3 596.6) scale(0.80)" fill="#cddbe8" opacity="0.41"/>
+        <use href="#introSpark" transform="translate(764.4 635.8) scale(0.29)" fill="#cddbe8" opacity="0.47"/>
+        <use href="#introSpark" transform="translate(634.1 613.9) scale(0.14)" fill="#cddbe8" opacity="0.85"/>
+        <use href="#introSpark" transform="translate(829.3 617.6) scale(0.30)" fill="#cddbe8" opacity="0.40"/>
+        <use href="#introSpark" transform="translate(619.4 602.1) scale(0.33)" fill="#cddbe8" opacity="0.34"/>
+        <use href="#introSpark" transform="translate(879.5 591.2) scale(0.17)" fill="#cddbe8" opacity="0.57"/>
+        <use href="#introSpark" transform="translate(868.9 603.0) scale(0.28)" fill="#cddbe8" opacity="0.84"/>
+        <use href="#introSpark" transform="translate(741.2 639.1) scale(0.18)" fill="#cddbe8" opacity="0.59"/>
+        <use href="#introSpark" transform="translate(776.3 644.2) scale(0.18)" fill="#cddbe8" opacity="0.31"/>
+        <use href="#introSpark" transform="translate(889.3 598.0) scale(0.80)" fill="#cddbe8" opacity="0.76"/>
+        <use href="#introSpark" transform="translate(847.5 615.4) scale(0.18)" fill="#cddbe8" opacity="0.83"/>
+        <use href="#introSpark" transform="translate(866.0 594.0) scale(0.31)" fill="#cddbe8" opacity="0.58"/>
+        <use href="#introSpark" transform="translate(571.2 572.7) scale(0.32)" fill="#cddbe8" opacity="0.55"/>
+        <use href="#introSpark" transform="translate(649.2 633.8) scale(0.32)" fill="#cddbe8" opacity="0.45"/>
+        <use href="#introSpark" transform="translate(826.0 640.1) scale(0.24)" fill="#cddbe8" opacity="0.62"/>
+        <use href="#introSpark" transform="translate(594.8 577.9) scale(0.38)" fill="#cddbe8" opacity="0.83"/>
+        <use href="#introSpark" transform="translate(877.8 589.1) scale(0.33)" fill="#cddbe8" opacity="0.52"/>
+        <use href="#introSpark" transform="translate(635.7 627.3) scale(0.15)" fill="#cddbe8" opacity="0.34"/>
+        <use href="#introSpark" transform="translate(681.1 623.2) scale(0.80)" fill="#cddbe8" opacity="0.52"/>
+        <use href="#introSpark" transform="translate(776.3 641.8) scale(0.40)" fill="#cddbe8" opacity="0.57"/>
+        <use href="#introSpark" transform="translate(611.9 602.6) scale(0.13)" fill="#cddbe8" opacity="0.66"/>
+        <use href="#introSpark" transform="translate(616.7 603.7) scale(0.25)" fill="#cddbe8" opacity="0.81"/>
+        <use href="#introSpark" transform="translate(606.1 590.5) scale(0.22)" fill="#cddbe8" opacity="0.59"/>
+        <use href="#introSpark" transform="translate(693.6 652.5) scale(0.40)" fill="#cddbe8" opacity="0.82"/>
+        <use href="#introSpark" transform="translate(789.3 648.0) scale(0.29)" fill="#cddbe8" opacity="0.41"/>
+        <use href="#introSpark" transform="translate(619.3 596.0) scale(0.35)" fill="#cddbe8" opacity="0.67"/>
+        <use href="#introSpark" transform="translate(574.6 567.0) scale(0.14)" fill="#cddbe8" opacity="0.59"/>
+        <use href="#introSpark" transform="translate(678.4 632.8) scale(0.80)" fill="#cddbe8" opacity="0.50"/>
+        <use href="#introSpark" transform="translate(699.4 637.5) scale(0.36)" fill="#cddbe8" opacity="0.34"/>
+        <use href="#introSpark" transform="translate(819.1 632.7) scale(0.36)" fill="#cddbe8" opacity="0.39"/>
+        <use href="#introSpark" transform="translate(660.4 639.3) scale(0.41)" fill="#cddbe8" opacity="0.45"/>
+        <use href="#introSpark" transform="translate(690.2 631.7) scale(0.22)" fill="#cddbe8" opacity="0.82"/>
+        <use href="#introSpark" transform="translate(732.6 641.2) scale(0.39)" fill="#cddbe8" opacity="0.65"/>
+        <use href="#introSpark" transform="translate(879.9 603.2) scale(0.25)" fill="#cddbe8" opacity="0.34"/>
+        <use href="#introSpark" transform="translate(730.9 644.1) scale(0.31)" fill="#cddbe8" opacity="0.77"/>
+        <use href="#introSpark" transform="translate(686.6 637.3) scale(0.37)" fill="#cddbe8" opacity="0.82"/>
+        <use href="#introSpark" transform="translate(841.5 613.3) scale(0.80)" fill="#cddbe8" opacity="0.75"/>
+        <use href="#introSpark" transform="translate(790.6 632.8) scale(0.29)" fill="#cddbe8" opacity="0.74"/>
+        <use href="#introSpark" transform="translate(836.0 615.2) scale(0.27)" fill="#cddbe8" opacity="0.66"/>
+        <use href="#introSpark" transform="translate(621.0 614.9) scale(0.36)" fill="#cddbe8" opacity="0.62"/>
+        <use href="#introSpark" transform="translate(886.0 588.8) scale(0.20)" fill="#cddbe8" opacity="0.83"/>
+        <use href="#introSpark" transform="translate(771.1 626.8) scale(0.25)" fill="#cddbe8" opacity="0.47"/>
+        <use href="#introSpark" transform="translate(842.8 634.6) scale(0.16)" fill="#cddbe8" opacity="0.67"/>
+        <use href="#introSpark" transform="translate(852.1 603.3) scale(0.25)" fill="#cddbe8" opacity="0.32"/>
+        <use href="#introSpark" transform="translate(682.8 637.2) scale(0.33)" fill="#cddbe8" opacity="0.45"/>
+        <use href="#introSpark" transform="translate(785.6 641.3) scale(0.80)" fill="#cddbe8" opacity="0.50"/>
+        <use href="#introSpark" transform="translate(733.9 653.0) scale(0.36)" fill="#cddbe8" opacity="0.53"/>
+        <use href="#introSpark" transform="translate(831.1 623.4) scale(0.26)" fill="#cddbe8" opacity="0.42"/>
+      </g>
+      <g id="introOrbitLight" opacity="0"><g transform="translate(-1015 -280)" filter="url(#introStarGlow)">
+        <path d="M1015 276 1038 241 1026 274 1055 280 1025 286 1004 318 1012 289 984 280Z" fill="#fff"/>
+      </g>
+      </g>
+      <defs>
+      <g id="introMarkArtwork">
+        <path class="intro-letter" d="M625 403H677L635 500C620 538 591 553 552 553H449C429 553 424 542 433 529L478 469Q482 463 489 463H518L505 489Q498 502 516 502H552Q574 502 583 481Z"/>
+        <path class="intro-letter" d="M489 387 531 343H879C927 343 947 362 944 397C943 414 937 428 926 441H1046L1086 350H1138L1053 553H997L1028 484H929L900 553H843L878 475C863 482 849 484 832 484H720L690 553H635L685 438H844C870 438 886 425 891 408C897 392 882 387 867 387Z"/>
+        <path d="M1086 350H1138L1113 410 1053 426Z" fill="#263d54"/>
+        <path d="M1086 350H1138L1113 410 1056 420Z" fill="url(#introAccent)"/>
+        <path d="M490 386 531 343H879" fill="none" stroke="#fff" stroke-opacity=".7"/>
+      </g>
+      </defs>
+      <g id="introMarkOutline" aria-hidden="true"><path class="intro-sketch-path" d="M625 403H677L635 500C620 538 591 553 552 553H449C429 553 424 542 433 529L478 469Q482 463 489 463H518L505 489Q498 502 516 502H552Q574 502 583 481Z"/><path class="intro-sketch-path" d="M489 387 531 343H879C927 343 947 362 944 397C943 414 937 428 926 441H1046L1086 350H1138L1053 553H997L1028 484H929L900 553H843L878 475C863 482 849 484 832 484H720L690 553H635L685 438H844C870 438 886 425 891 408C897 392 882 387 867 387Z"/><path class="intro-sketch-path" d="M1086 350H1138L1113 410 1056 420Z"/></g>
+      <defs><clipPath id="introMarkClip"><use href="#introMarkArtwork"/></clipPath></defs>
+      <use id="introMarkVisible" href="#introMarkArtwork" opacity="0"/>
+      <g clip-path="url(#introMarkClip)" aria-hidden="true"><path id="introFinishLight" d="M-100 300H-20L140 580H60Z" fill="#fff" opacity="0"/></g>
+      <g id="introPenTips" aria-hidden="true"></g>
 
-  <!-- NAV -->
-  <nav class="nav" id="navbar">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo">Jeypii</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active"><button class="button" data-text="Home"><span class="actual-text">&nbsp;Home&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Home&nbsp;</span></button></a></li>
-        <li><a href="#about" class="nav-link"><button class="button" data-text="About"><span class="actual-text">&nbsp;About&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;About&nbsp;</span></button></a></li>
-        <li><a href="#service" class="nav-link"><button class="button" data-text="Service"><span class="actual-text">&nbsp;Service&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Service&nbsp;</span></button></a></li>
-        <li><a href="#skills" class="nav-link"><button class="button" data-text="Skills"><span class="actual-text">&nbsp;Skills&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Skills&nbsp;</span></button></a></li>
-        <li><a href="#project" class="nav-link"><button class="button" data-text="Project"><span class="actual-text">&nbsp;Project&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Project&nbsp;</span></button></a></li>
-        <li><a href="#contact" class="nav-link"><button class="button" data-text="Contact"><span class="actual-text">&nbsp;Contact&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;Contact&nbsp;</span></button></a></li>
-      </ul>
-      <label class="burger" for="burger">
-        <input type="checkbox" id="burger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
-    </div>
-  </nav>
+      <g id="introNameArtwork" role="img" aria-label="JOHN PAUL HOQUITON"><g class="intro-name-glyph"><path class="intro-name-fill" d="M359.7918346835474 669.798828125H366.2278099514625V687.017578125Q366.2278099514625 690.39453125 365.5296702613836 692.212890625Q364.59154505284005 694.587890625 362.1262392722488 696.02587890625Q359.6609334916576 697.4638671875 355.6248134083888 697.4638671875Q350.890553635041 697.4638671875 348.3379803931899 695.20947265625Q345.7854071513388 692.955078125 345.7635902860238 688.5947265625L351.85049570889953 688.0009765625Q351.95958003547435 690.3388671875 352.6577197255533 691.3037109375Q353.7049292606717 692.76953125 355.8429820615384 692.76953125Q358.0028517277201 692.76953125 358.8973432056338 691.72119140625Q359.7918346835474 690.6728515625 359.7918346835474 687.3701171875Z"/><path class="intro-name-outline" d="M359.7918346835474 669.798828125H366.2278099514625V687.017578125Q366.2278099514625 690.39453125 365.5296702613836 692.212890625Q364.59154505284005 694.587890625 362.1262392722488 696.02587890625Q359.6609334916576 697.4638671875 355.6248134083888 697.4638671875Q350.890553635041 697.4638671875 348.3379803931899 695.20947265625Q345.7854071513388 692.955078125 345.7635902860238 688.5947265625L351.85049570889953 688.0009765625Q351.95958003547435 690.3388671875 352.6577197255533 691.3037109375Q353.7049292606717 692.76953125 355.8429820615384 692.76953125Q358.0028517277201 692.76953125 358.8973432056338 691.72119140625Q359.7918346835474 690.6728515625 359.7918346835474 687.3701171875Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M390.60413804469556 683.56640625Q390.60413804469556 679.41015625 392.0658680207983 676.58984375Q393.1567112865466 674.51171875 395.0438701362913 672.8603515625Q396.93102898603587 671.208984375 399.1781661134774 670.4111328125Q402.16707666162785 669.3349609375 406.0722955530069 669.3349609375Q413.1409599150561 669.3349609375 417.3843402188171 673.064453125Q421.6277205225781 676.7939453125 421.6277205225781 683.4365234375Q421.6277205225781 690.0234375 417.41706551678953 693.74365234375Q413.20641051100097 697.4638671875 406.1595630142667 697.4638671875Q399.02544805627264 697.4638671875 394.8147930504841 693.76220703125Q390.60413804469556 690.060546875 390.60413804469556 683.56640625ZM397.2582819657604 683.380859375Q397.2582819657604 688.0009765625 399.7672214769815 690.38525390625Q402.27616098820266 692.76953125 406.1377461489518 692.76953125Q409.9993313097009 692.76953125 412.4755455229496 690.40380859375Q414.9517597361983 688.0380859375 414.9517597361983 683.306640625Q414.9517597361983 678.630859375 412.5409961188945 676.330078125Q410.1302325015907 674.029296875 406.1377461489518 674.029296875Q402.14525979631287 674.029296875 399.7017708810366 676.35791015625Q397.2582819657604 678.6865234375 397.2582819657604 683.380859375Z"/><path class="intro-name-outline" d="M390.60413804469556 683.56640625Q390.60413804469556 679.41015625 392.0658680207983 676.58984375Q393.1567112865466 674.51171875 395.0438701362913 672.8603515625Q396.93102898603587 671.208984375 399.1781661134774 670.4111328125Q402.16707666162785 669.3349609375 406.0722955530069 669.3349609375Q413.1409599150561 669.3349609375 417.3843402188171 673.064453125Q421.6277205225781 676.7939453125 421.6277205225781 683.4365234375Q421.6277205225781 690.0234375 417.41706551678953 693.74365234375Q413.20641051100097 697.4638671875 406.1595630142667 697.4638671875Q399.02544805627264 697.4638671875 394.8147930504841 693.76220703125Q390.60413804469556 690.060546875 390.60413804469556 683.56640625ZM397.2582819657604 683.380859375Q397.2582819657604 688.0009765625 399.7672214769815 690.38525390625Q402.27616098820266 692.76953125 406.1377461489518 692.76953125Q409.9993313097009 692.76953125 412.4755455229496 690.40380859375Q414.9517597361983 688.0380859375 414.9517597361983 683.306640625Q414.9517597361983 678.630859375 412.5409961188945 676.330078125Q410.1302325015907 674.029296875 406.1377461489518 674.029296875Q402.14525979631287 674.029296875 399.7017708810366 676.35791015625Q397.2582819657604 678.6865234375 397.2582819657604 683.380859375Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M445.50226071356684 697.0V669.798828125H451.96005284679694V680.5048828125H464.6138347294776V669.798828125H471.0716268627077V697.0H464.6138347294776V685.1064453125H451.96005284679694V697.0Z"/><path class="intro-name-outline" d="M445.50226071356684 697.0V669.798828125H451.96005284679694V680.5048828125H464.6138347294776V669.798828125H471.0716268627077V697.0H464.6138347294776V685.1064453125H451.96005284679694V697.0Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M496.62606568294893 697.0V669.798828125H502.9093228936593L515.9994420826392 687.9638671875V669.798828125H521.9990800442552V697.0H515.51947104571L502.62570364456474 679.26171875V697.0Z"/><path class="intro-name-outline" d="M496.62606568294893 697.0V669.798828125H502.9093228936593L515.9994420826392 687.9638671875V669.798828125H521.9990800442552V697.0H515.51947104571L502.62570364456474 679.26171875V697.0Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M578.8676101278887 697.0V669.798828125H589.2306211524979Q595.1211747875388 669.798828125 596.9101577433662 670.20703125Q599.659082773052 670.8193359375 601.5135163248242 672.86962890625Q603.3679498765963 674.919921875 603.3679498765963 678.1669921875Q603.3679498765963 680.671875 602.2989234761629 682.37890625Q601.2298970757296 684.0859375 599.5827237444496 685.06005859375Q597.9355504131696 686.0341796875 596.2338349186022 686.349609375Q593.9212471952158 686.7392578125 589.5360572669074 686.7392578125H585.3254022611188V697.0ZM585.3254022611188 674.400390625V682.119140625H588.8597344421435Q592.6776858722626 682.119140625 593.9648809258456 681.6923828125Q595.2520759794287 681.265625 595.9829409674801 680.3564453125Q596.7138059555315 679.447265625 596.7138059555315 678.2412109375Q596.7138059555315 676.7568359375 595.6884132857281 675.7919921875Q594.6630206159246 674.8271484375 593.092206313247 674.5859375Q591.9359124515538 674.400390625 588.4452140011591 674.400390625Z"/><path class="intro-name-outline" d="M578.8676101278887 697.0V669.798828125H589.2306211524979Q595.1211747875388 669.798828125 596.9101577433662 670.20703125Q599.659082773052 670.8193359375 601.5135163248242 672.86962890625Q603.3679498765963 674.919921875 603.3679498765963 678.1669921875Q603.3679498765963 680.671875 602.2989234761629 682.37890625Q601.2298970757296 684.0859375 599.5827237444496 685.06005859375Q597.9355504131696 686.0341796875 596.2338349186022 686.349609375Q593.9212471952158 686.7392578125 589.5360572669074 686.7392578125H585.3254022611188V697.0ZM585.3254022611188 674.400390625V682.119140625H588.8597344421435Q592.6776858722626 682.119140625 593.9648809258456 681.6923828125Q595.2520759794287 681.265625 595.9829409674801 680.3564453125Q596.7138059555315 679.447265625 596.7138059555315 678.2412109375Q596.7138059555315 676.7568359375 595.6884132857281 675.7919921875Q594.6630206159246 674.8271484375 593.092206313247 674.5859375Q591.9359124515538 674.400390625 588.4452140011591 674.400390625Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M656.3243715324355 697.0H649.2993409010163L646.5067821407006 690.8212890625H633.7220990661301L631.0822583630192 697.0H624.2317626541196L636.6891927489655 669.798828125H643.5178715925501ZM644.4341799357787 686.23828125 640.0271731421554 676.14453125 635.7074338097921 686.23828125Z"/><path class="intro-name-outline" d="M656.3243715324355 697.0H649.2993409010163L646.5067821407006 690.8212890625H633.7220990661301L631.0822583630192 697.0H624.2317626541196L636.6891927489655 669.798828125H643.5178715925501ZM644.4341799357787 686.23828125 640.0271731421554 676.14453125 635.7074338097921 686.23828125Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M678.5190130941719 669.798828125H684.976805227402V684.53125Q684.976805227402 688.0380859375 685.2167907458667 689.0771484375Q685.631311186851 690.7470703125 687.1912170568712 691.75830078125Q688.7511229268913 692.76953125 691.4564142259471 692.76953125Q694.2053392556329 692.76953125 695.6016186357908 691.81396484375Q696.9978980159486 690.8583984375 697.2815172650432 689.466796875Q697.5651365141377 688.0751953125 697.5651365141377 684.8466796875V669.798828125H704.022928647368V684.0859375Q704.022928647368 688.984375 703.4993238798088 691.0068359375Q702.9757191122495 693.029296875 701.5685312994342 694.4208984375Q700.1613434866189 695.8125 697.8051220326024 696.63818359375Q695.4489005785861 697.4638671875 691.6527660137818 697.4638671875Q687.0712242976389 697.4638671875 684.7040944109649 696.56396484375Q682.336964524291 695.6640625 680.9625020094481 694.22607421875Q679.5880394946053 692.7880859375 679.151702188306 691.2109375Q678.5190130941719 688.873046875 678.5190130941719 684.30859375Z"/><path class="intro-name-outline" d="M678.5190130941719 669.798828125H684.976805227402V684.53125Q684.976805227402 688.0380859375 685.2167907458667 689.0771484375Q685.631311186851 690.7470703125 687.1912170568712 691.75830078125Q688.7511229268913 692.76953125 691.4564142259471 692.76953125Q694.2053392556329 692.76953125 695.6016186357908 691.81396484375Q696.9978980159486 690.8583984375 697.2815172650432 689.466796875Q697.5651365141377 688.0751953125 697.5651365141377 684.8466796875V669.798828125H704.022928647368V684.0859375Q704.022928647368 688.984375 703.4993238798088 691.0068359375Q702.9757191122495 693.029296875 701.5685312994342 694.4208984375Q700.1613434866189 695.8125 697.8051220326024 696.63818359375Q695.4489005785861 697.4638671875 691.6527660137818 697.4638671875Q687.0712242976389 697.4638671875 684.7040944109649 696.56396484375Q682.336964524291 695.6640625 680.9625020094481 694.22607421875Q679.5880394946053 692.7880859375 679.151702188306 691.2109375Q678.5190130941719 688.873046875 678.5190130941719 684.30859375Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M729.8173529860737 697.0V670.021484375H736.2751451193039V692.4169921875H752.3323579911194V697.0Z"/><path class="intro-name-outline" d="M729.8173529860737 697.0V670.021484375H736.2751451193039V692.4169921875H752.3323579911194V697.0Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M806.9973846779412 697.0V669.798828125H813.4551768111714V680.5048828125H826.1089586938521V669.798828125H832.5667508270822V697.0H826.1089586938521V685.1064453125H813.4551768111714V697.0Z"/><path class="intro-name-outline" d="M806.9973846779412 697.0V669.798828125H813.4551768111714V680.5048828125H826.1089586938521V669.798828125H832.5667508270822V697.0H826.1089586938521V685.1064453125H813.4551768111714V697.0Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M856.7467271324805 683.56640625Q856.7467271324805 679.41015625 858.2084571085833 676.58984375Q859.2993003743317 674.51171875 861.1864592240763 672.8603515625Q863.0736180738209 671.208984375 865.3207552012624 670.4111328125Q868.3096657494128 669.3349609375 872.2148846407919 669.3349609375Q879.283549002841 669.3349609375 883.526929306602 673.064453125Q887.770309610363 676.7939453125 887.770309610363 683.4365234375Q887.770309610363 690.0234375 883.5596546045745 693.74365234375Q879.348999598786 697.4638671875 872.3021521020518 697.4638671875Q865.1680371440576 697.4638671875 860.957382138269 693.76220703125Q856.7467271324805 690.060546875 856.7467271324805 683.56640625ZM863.4008710535453 683.380859375Q863.4008710535453 688.0009765625 865.9098105647665 690.38525390625Q868.4187500759876 692.76953125 872.2803352367367 692.76953125Q876.1419203974858 692.76953125 878.6181346107346 690.40380859375Q881.0943488239833 688.0380859375 881.0943488239833 683.306640625Q881.0943488239833 678.630859375 878.6835852066795 676.330078125Q876.2728215893757 674.029296875 872.2803352367367 674.029296875Q868.2878488840979 674.029296875 865.8443599688217 676.35791015625Q863.4008710535453 678.6865234375 863.4008710535453 683.380859375Z"/><path class="intro-name-outline" d="M856.7467271324805 683.56640625Q856.7467271324805 679.41015625 858.2084571085833 676.58984375Q859.2993003743317 674.51171875 861.1864592240763 672.8603515625Q863.0736180738209 671.208984375 865.3207552012624 670.4111328125Q868.3096657494128 669.3349609375 872.2148846407919 669.3349609375Q879.283549002841 669.3349609375 883.526929306602 673.064453125Q887.770309610363 676.7939453125 887.770309610363 683.4365234375Q887.770309610363 690.0234375 883.5596546045745 693.74365234375Q879.348999598786 697.4638671875 872.3021521020518 697.4638671875Q865.1680371440576 697.4638671875 860.957382138269 693.76220703125Q856.7467271324805 690.060546875 856.7467271324805 683.56640625ZM863.4008710535453 683.380859375Q863.4008710535453 688.0009765625 865.9098105647665 690.38525390625Q868.4187500759876 692.76953125 872.2803352367367 692.76953125Q876.1419203974858 692.76953125 878.6181346107346 690.40380859375Q881.0943488239833 688.0380859375 881.0943488239833 683.306640625Q881.0943488239833 678.630859375 878.6835852066795 676.330078125Q876.2728215893757 674.029296875 872.2803352367367 674.029296875Q868.2878488840979 674.029296875 865.8443599688217 676.35791015625Q863.4008710535453 678.6865234375 863.4008710535453 683.380859375Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M937.3669340076975 693.548828125Q939.7449723270289 694.99609375 942.5375310873446 695.849609375L940.1594927680133 699.7275390625Q938.6977627919105 699.3564453125 937.3014834117527 698.70703125Q936.9960472973431 698.5771484375 933.0035609447042 696.294921875Q929.861932339349 697.4638671875 926.0439809092298 697.4638671875Q918.6698804327712 697.4638671875 914.491950724955 693.771484375Q910.3140210171389 690.0791015625 910.3140210171389 683.3994140625Q910.3140210171389 676.73828125 914.5028591576124 673.03662109375Q918.6916972980861 669.3349609375 925.8694459867102 669.3349609375Q932.9817440793893 669.3349609375 937.1487653545479 673.03662109375Q941.3157866297065 676.73828125 941.3157866297065 683.3994140625Q941.3157866297065 686.9248046875 940.1594927680133 689.5966796875Q939.2868181554146 691.6376953125 937.3669340076975 693.548828125ZM932.1745200627355 690.4501953125Q933.4180813856885 689.20703125 934.0398620471651 687.4443359375Q934.6616427086417 685.681640625 934.6616427086417 683.3994140625Q934.6616427086417 678.6865234375 932.2181537933654 676.35791015625Q929.7746648780892 674.029296875 925.8258122560802 674.029296875Q921.8769596340712 674.029296875 919.4225622861375 676.3671875Q916.9681649382037 678.705078125 916.9681649382037 683.3994140625Q916.9681649382037 688.16796875 919.4225622861375 690.53369140625Q921.8769596340712 692.8994140625 925.6294604682455 692.8994140625Q927.0257398484034 692.8994140625 928.2693011713565 692.509765625Q926.3057832930094 691.4150390625 924.2768148187175 690.802734375L926.0876146398598 687.6669921875Q929.272876975845 688.5947265625 932.1745200627355 690.4501953125Z"/><path class="intro-name-outline" d="M937.3669340076975 693.548828125Q939.7449723270289 694.99609375 942.5375310873446 695.849609375L940.1594927680133 699.7275390625Q938.6977627919105 699.3564453125 937.3014834117527 698.70703125Q936.9960472973431 698.5771484375 933.0035609447042 696.294921875Q929.861932339349 697.4638671875 926.0439809092298 697.4638671875Q918.6698804327712 697.4638671875 914.491950724955 693.771484375Q910.3140210171389 690.0791015625 910.3140210171389 683.3994140625Q910.3140210171389 676.73828125 914.5028591576124 673.03662109375Q918.6916972980861 669.3349609375 925.8694459867102 669.3349609375Q932.9817440793893 669.3349609375 937.1487653545479 673.03662109375Q941.3157866297065 676.73828125 941.3157866297065 683.3994140625Q941.3157866297065 686.9248046875 940.1594927680133 689.5966796875Q939.2868181554146 691.6376953125 937.3669340076975 693.548828125ZM932.1745200627355 690.4501953125Q933.4180813856885 689.20703125 934.0398620471651 687.4443359375Q934.6616427086417 685.681640625 934.6616427086417 683.3994140625Q934.6616427086417 678.6865234375 932.2181537933654 676.35791015625Q929.7746648780892 674.029296875 925.8258122560802 674.029296875Q921.8769596340712 674.029296875 919.4225622861375 676.3671875Q916.9681649382037 678.705078125 916.9681649382037 683.3994140625Q916.9681649382037 688.16796875 919.4225622861375 690.53369140625Q921.8769596340712 692.8994140625 925.6294604682455 692.8994140625Q927.0257398484034 692.8994140625 928.2693011713565 692.509765625Q926.3057832930094 691.4150390625 924.2768148187175 690.802734375L926.0876146398598 687.6669921875Q929.272876975845 688.5947265625 932.1745200627355 690.4501953125Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M965.1466930900654 669.798828125H971.6044852232955V684.53125Q971.6044852232955 688.0380859375 971.8444707417601 689.0771484375Q972.2589911827445 690.7470703125 973.8188970527647 691.75830078125Q975.3788029227848 692.76953125 978.0840942218406 692.76953125Q980.8330192515264 692.76953125 982.2292986316843 691.81396484375Q983.6255780118421 690.8583984375 983.9091972609367 689.466796875Q984.1928165100312 688.0751953125 984.1928165100312 684.8466796875V669.798828125H990.6506086432614V684.0859375Q990.6506086432614 688.984375 990.1270038757023 691.0068359375Q989.603399108143 693.029296875 988.1962112953277 694.4208984375Q986.7890234825123 695.8125 984.4328020284959 696.63818359375Q982.0765805744795 697.4638671875 978.2804460096753 697.4638671875Q973.6989042935323 697.4638671875 971.3317744068584 696.56396484375Q968.9646445201845 695.6640625 967.5901820053416 694.22607421875Q966.2157194904987 692.7880859375 965.7793821841994 691.2109375Q965.1466930900654 688.873046875 965.1466930900654 684.30859375Z"/><path class="intro-name-outline" d="M965.1466930900654 669.798828125H971.6044852232955V684.53125Q971.6044852232955 688.0380859375 971.8444707417601 689.0771484375Q972.2589911827445 690.7470703125 973.8188970527647 691.75830078125Q975.3788029227848 692.76953125 978.0840942218406 692.76953125Q980.8330192515264 692.76953125 982.2292986316843 691.81396484375Q983.6255780118421 690.8583984375 983.9091972609367 689.466796875Q984.1928165100312 688.0751953125 984.1928165100312 684.8466796875V669.798828125H990.6506086432614V684.0859375Q990.6506086432614 688.984375 990.1270038757023 691.0068359375Q989.603399108143 693.029296875 988.1962112953277 694.4208984375Q986.7890234825123 695.8125 984.4328020284959 696.63818359375Q982.0765805744795 697.4638671875 978.2804460096753 697.4638671875Q973.6989042935323 697.4638671875 971.3317744068584 696.56396484375Q968.9646445201845 695.6640625 967.5901820053416 694.22607421875Q966.2157194904987 692.7880859375 965.7793821841994 691.2109375Q965.1466930900654 688.873046875 965.1466930900654 684.30859375Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M1016.0741462716128 697.0V669.798828125H1022.5319384048429V697.0Z"/><path class="intro-name-outline" d="M1016.0741462716128 697.0V669.798828125H1022.5319384048429V697.0Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M1054.6968874155189 697.0V674.400390625H1045.2065510035084V669.798828125H1070.6231990954445V674.400390625H1061.154679548749V697.0Z"/><path class="intro-name-outline" d="M1054.6968874155189 697.0V674.400390625H1045.2065510035084V669.798828125H1070.6231990954445V674.400390625H1061.154679548749V697.0Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M1092.2942358896219 683.56640625Q1092.2942358896219 679.41015625 1093.7559658657246 676.58984375Q1094.8468091314728 674.51171875 1096.7339679812176 672.8603515625Q1098.621126830962 671.208984375 1100.8682639584038 670.4111328125Q1103.8571745065542 669.3349609375 1107.762393397933 669.3349609375Q1114.8310577599823 669.3349609375 1119.0744380637434 673.064453125Q1123.3178183675043 676.7939453125 1123.3178183675043 683.4365234375Q1123.3178183675043 690.0234375 1119.1071633617157 693.74365234375Q1114.8965083559272 697.4638671875 1107.849660859193 697.4638671875Q1100.715545901199 697.4638671875 1096.5048908954104 693.76220703125Q1092.2942358896219 690.060546875 1092.2942358896219 683.56640625ZM1098.9483798106867 683.380859375Q1098.9483798106867 688.0009765625 1101.4573193219078 690.38525390625Q1103.966258833129 692.76953125 1107.827843993878 692.76953125Q1111.689429154627 692.76953125 1114.1656433678759 690.40380859375Q1116.6418575811244 688.0380859375 1116.6418575811244 683.306640625Q1116.6418575811244 678.630859375 1114.2310939638205 676.330078125Q1111.8203303465168 674.029296875 1107.827843993878 674.029296875Q1103.8353576412392 674.029296875 1101.391868725963 676.35791015625Q1098.9483798106867 678.6865234375 1098.9483798106867 683.380859375Z"/><path class="intro-name-outline" d="M1092.2942358896219 683.56640625Q1092.2942358896219 679.41015625 1093.7559658657246 676.58984375Q1094.8468091314728 674.51171875 1096.7339679812176 672.8603515625Q1098.621126830962 671.208984375 1100.8682639584038 670.4111328125Q1103.8571745065542 669.3349609375 1107.762393397933 669.3349609375Q1114.8310577599823 669.3349609375 1119.0744380637434 673.064453125Q1123.3178183675043 676.7939453125 1123.3178183675043 683.4365234375Q1123.3178183675043 690.0234375 1119.1071633617157 693.74365234375Q1114.8965083559272 697.4638671875 1107.849660859193 697.4638671875Q1100.715545901199 697.4638671875 1096.5048908954104 693.76220703125Q1092.2942358896219 690.060546875 1092.2942358896219 683.56640625ZM1098.9483798106867 683.380859375Q1098.9483798106867 688.0009765625 1101.4573193219078 690.38525390625Q1103.966258833129 692.76953125 1107.827843993878 692.76953125Q1111.689429154627 692.76953125 1114.1656433678759 690.40380859375Q1116.6418575811244 688.0380859375 1116.6418575811244 683.306640625Q1116.6418575811244 678.630859375 1114.2310939638205 676.330078125Q1111.8203303465168 674.029296875 1107.827843993878 674.029296875Q1103.8353576412392 674.029296875 1101.391868725963 676.35791015625Q1098.9483798106867 678.6865234375 1098.9483798106867 683.380859375Z"/></g><g class="intro-name-glyph"><path class="intro-name-fill" d="M1147.235992289123 697.0V669.798828125H1153.5192494998334L1166.6093686888134 687.9638671875V669.798828125H1172.6090066504291V697.0H1166.1293976518841L1153.2356302507387 679.26171875V697.0Z"/><path class="intro-name-outline" d="M1147.235992289123 697.0V669.798828125H1153.5192494998334L1166.6093686888134 687.9638671875V669.798828125H1172.6090066504291V697.0H1166.1293976518841L1153.2356302507387 679.26171875V697.0Z"/></g></g>
+      <g mask="url(#introNameRuleReveal)">
+        <path d="M290 723H1225V731H290Z" fill="url(#introUnderline)" filter="url(#introGlow)"/>
+        <path d="M290 727Q748 722 1225 727Q764 732 290 727Z" fill="url(#introUnderline)"/>
+        <path d="M305 727H1225" stroke="url(#introUnderline)" stroke-width="1.5"/>
+        <g fill="none" stroke="#789dc3">
+          <path d="M913 716Q1097 708 1225 727Q1105 746 943 752" opacity=".55"/>
+          <path d="M975 712Q1141 714 1225 727Q1146 746 1024 758" opacity=".45"/>
+          <path d="M972 739Q1114 728 1225 727" stroke="#cad8e7" opacity=".7"/>
+        </g>
+        <use href="#introSpark" transform="translate(1045.6 720.6) scale(0.70)" fill="#cddbe8" opacity="0.72"/>
+        <use href="#introSpark" transform="translate(1000.5 729.5) scale(0.32)" fill="#cddbe8" opacity="0.63"/>
+        <use href="#introSpark" transform="translate(1030.3 744.3) scale(0.26)" fill="#cddbe8" opacity="0.72"/>
+        <use href="#introSpark" transform="translate(963.0 746.0) scale(0.35)" fill="#cddbe8" opacity="0.47"/>
+        <use href="#introSpark" transform="translate(1137.1 738.8) scale(0.25)" fill="#cddbe8" opacity="0.67"/>
+        <use href="#introSpark" transform="translate(909.7 719.4) scale(0.31)" fill="#cddbe8" opacity="0.67"/>
+        <use href="#introSpark" transform="translate(925.0 748.6) scale(0.14)" fill="#cddbe8" opacity="0.72"/>
+        <use href="#introSpark" transform="translate(1196.5 729.5) scale(0.18)" fill="#cddbe8" opacity="0.67"/>
+        <use href="#introSpark" transform="translate(1174.5 725.4) scale(0.70)" fill="#cddbe8" opacity="0.51"/>
+        <use href="#introSpark" transform="translate(1098.1 737.4) scale(0.10)" fill="#cddbe8" opacity="0.69"/>
+        <use href="#introSpark" transform="translate(1089.6 739.3) scale(0.13)" fill="#cddbe8" opacity="0.48"/>
+        <use href="#introSpark" transform="translate(1089.9 741.0) scale(0.21)" fill="#cddbe8" opacity="0.77"/>
+        <use href="#introSpark" transform="translate(1056.6 743.9) scale(0.35)" fill="#cddbe8" opacity="0.29"/>
+        <use href="#introSpark" transform="translate(942.8 728.2) scale(0.24)" fill="#cddbe8" opacity="0.64"/>
+        <use href="#introSpark" transform="translate(1078.7 728.4) scale(0.15)" fill="#cddbe8" opacity="0.49"/>
+        <use href="#introSpark" transform="translate(1218.1 726.3) scale(0.15)" fill="#cddbe8" opacity="0.55"/>
+        <use href="#introSpark" transform="translate(933.5 748.2) scale(0.70)" fill="#cddbe8" opacity="0.51"/>
+        <use href="#introSpark" transform="translate(898.0 735.6) scale(0.28)" fill="#cddbe8" opacity="0.57"/>
+        <use href="#introSpark" transform="translate(950.2 752.9) scale(0.13)" fill="#cddbe8" opacity="0.26"/>
+        <use href="#introSpark" transform="translate(956.3 750.2) scale(0.24)" fill="#cddbe8" opacity="0.61"/>
+        <use href="#introSpark" transform="translate(1000.0 729.4) scale(0.21)" fill="#cddbe8" opacity="0.35"/>
+        <use href="#introSpark" transform="translate(1079.0 727.7) scale(0.35)" fill="#cddbe8" opacity="0.68"/>
+        <use href="#introSpark" transform="translate(937.1 753.6) scale(0.13)" fill="#cddbe8" opacity="0.76"/>
+        <use href="#introSpark" transform="translate(1027.2 743.6) scale(0.24)" fill="#cddbe8" opacity="0.48"/>
+        <use href="#introSpark" transform="translate(996.4 736.5) scale(0.70)" fill="#cddbe8" opacity="0.54"/>
+        <use href="#introSpark" transform="translate(913.7 735.5) scale(0.23)" fill="#cddbe8" opacity="0.71"/>
+        <use href="#introSpark" transform="translate(929.1 723.1) scale(0.12)" fill="#cddbe8" opacity="0.47"/>
+        <use href="#introSpark" transform="translate(1017.1 729.3) scale(0.12)" fill="#cddbe8" opacity="0.76"/>
+        <use href="#introSpark" transform="translate(889.7 745.6) scale(0.16)" fill="#cddbe8" opacity="0.52"/>
+        <use href="#introSpark" transform="translate(1010.6 734.1) scale(0.13)" fill="#cddbe8" opacity="0.37"/>
+        <use href="#introSpark" transform="translate(903.4 745.9) scale(0.11)" fill="#cddbe8" opacity="0.62"/>
+        <use href="#introSpark" transform="translate(965.8 720.3) scale(0.32)" fill="#cddbe8" opacity="0.66"/>
+        <use href="#introSpark" transform="translate(920.2 725.6) scale(0.70)" fill="#cddbe8" opacity="0.66"/>
+        <use href="#introSpark" transform="translate(979.0 743.6) scale(0.25)" fill="#cddbe8" opacity="0.55"/>
+        <use href="#introSpark" transform="translate(973.7 736.0) scale(0.33)" fill="#cddbe8" opacity="0.30"/>
+        <use href="#introSpark" transform="translate(1040.3 732.9) scale(0.10)" fill="#cddbe8" opacity="0.41"/>
+        <use href="#introSpark" transform="translate(941.0 742.6) scale(0.28)" fill="#cddbe8" opacity="0.60"/>
+        <use href="#introSpark" transform="translate(1015.0 743.3) scale(0.31)" fill="#cddbe8" opacity="0.63"/>
+        <use href="#introSpark" transform="translate(889.7 722.5) scale(0.31)" fill="#cddbe8" opacity="0.36"/>
+        <use href="#introSpark" transform="translate(1080.9 742.2) scale(0.18)" fill="#cddbe8" opacity="0.49"/>
+        <use href="#introSpark" transform="translate(1001.3 735.8) scale(0.70)" fill="#cddbe8" opacity="0.44"/>
+        <use href="#introSpark" transform="translate(944.1 753.8) scale(0.20)" fill="#cddbe8" opacity="0.77"/>
+        <use href="#introSpark" transform="translate(1021.5 722.5) scale(0.15)" fill="#cddbe8" opacity="0.48"/>
+        <use href="#introSpark" transform="translate(1216.6 728.2) scale(0.13)" fill="#cddbe8" opacity="0.45"/>
+      </g>
+      <g id="introRuleLight" opacity="0"><g transform="translate(-1225 -727)">
+        <path d="M1222 724 1234 706 1229 723 1250 727 1228 731 1215 750 1219 732 1198 727Z" fill="#fff" filter="url(#introStarGlow)"/>
+      </g></g>
+    </svg>
+  </section>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-bg">
-      <div class="grid-overlay"></div>
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-    </div>
-    <div class="hero-content">
-      <p class="hero-eyebrow"> WEBSITE &amp; MOBILE DEVELOPER</p>
-      <h1 class="hero-name">John Paul<br>Hoquiton</h1>
-      <div class="hero-typewrap">
-        <span class="hero-type-label">I build </span>
-        <span class="hero-typewriter" id="typewriter"></span>
-        <span class="hero-type-cursor">|</span>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="John Paul Hoquiton, home"><svg class="nav-logo" viewBox="424 342 714 212" aria-hidden="true" focusable="false"><defs><linearGradient id="navSilver" x1="0" y1="0" x2=".35" y2="1">
+          <stop stop-color="#e8e1ec"/><stop offset=".45" stop-color="#fffdfd"/><stop offset=".72" stop-color="#f0edf1"/><stop offset="1" stop-color="#ded9e0"/>
+        </linearGradient><linearGradient id="navAccent" x1="0" y1="1" x2=".6" y2="0">
+          <stop stop-color="#4a77a4"/><stop offset=".5" stop-color="#6b94bd"/><stop offset="1" stop-color="#acc2d9"/>
+        </linearGradient></defs><g id="navMarkArtwork">
+        <path class="intro-letter" d="M625 403H677L635 500C620 538 591 553 552 553H449C429 553 424 542 433 529L478 469Q482 463 489 463H518L505 489Q498 502 516 502H552Q574 502 583 481Z"/>
+        <path class="intro-letter" d="M489 387 531 343H879C927 343 947 362 944 397C943 414 937 428 926 441H1046L1086 350H1138L1053 553H997L1028 484H929L900 553H843L878 475C863 482 849 484 832 484H720L690 553H635L685 438H844C870 438 886 425 891 408C897 392 882 387 867 387Z"/>
+        <path class="nav-accent-shadow" d="M1086 350H1138L1113 410 1053 426Z" fill="#263d54"/>
+        <path class="nav-accent" d="M1086 350H1138L1113 410 1056 420Z" fill="url(#navAccent)"/>
+        <path d="M490 386 531 343H879" fill="none" stroke="#fff" stroke-opacity=".7"/>
+      </g></svg></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#work">Work</a>
+        <a class="nav-link" href="#stack">Stack</a>
+        <a class="nav-link" href="#approach">Expertise</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#certificates">Cert</a>
       </div>
-      <p class="hero-tagline">Passionate about creating responsive, modern web and mobile applications.</p>
-      <div class="hero-ctas">
-        <a href="#project" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+      <div class="nav-actions" role="group" aria-label="Social links and CV">
+        <a class="nav-social" href="https://github.com/JohnPaul010505" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.3.93.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.09v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+        </a>
+        <a class="nav-social" href="https://www.facebook.com/jphouiton" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12A12 12 0 1 0 10.125 23.855V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.687.235 2.687.235v2.953h-1.514c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.386A12.003 12.003 0 0 0 24 12Z"/></svg>
+        </a>
+        <a class="nav-contact" id="openCv" href="assets/Hoquiton_CV.pdf" aria-haspopup="dialog" aria-controls="cvDialog">CV <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-    <a href="#about" class="scroll-chevron" aria-label="Scroll down">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M6 9l6 6 6-6"/>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-inner page-width">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Web &amp; mobile developer <span class="eyebrow-year">· 2026</span></p>
+          <h1 id="heroTitle"><em>John Paul Hoquiton.</em></h1>
+          <p class="hero-role">I make <span id="roleText">useful digital products!</span></p>
+          <p class="hero-intro">Thoughtful web and mobile experiences, built with care from the first sketch to the final interaction.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="portrait-column">
+          <div class="portrait-meta"><span>JP — 001</span><span>Portrait study</span></div>
+          <button class="portrait-card" id="portraitCard" type="button" aria-label="Switch to sketch portrait" aria-pressed="false">
+            <img class="portrait-photo" id="portraitPhoto" src="assets/portrait-transparent.png" alt="Portrait of John Paul Hoquiton" width="1254" height="1254">
+            <img class="portrait-photo portrait-sunglasses" src="assets/portrait-sunglasses-transparent.png" alt="" aria-hidden="true" decoding="async" width="1254" height="1254">
+            <span class="portrait-sketch" aria-hidden="true">
+              <img src="assets/portrait-sketch-transparent.png" alt="" width="1254" height="1254">
+              <img class="portrait-sunglasses" src="assets/portrait-sketch-sunglasses-transparent.png" alt="" decoding="async" width="1254" height="1254">
+            </span>
+            <span class="portrait-caption"><span class="portrait-hint"><i></i> Move for sketch</span><span id="portraitMode">COLOR / 01</span></span>
+            <span class="portrait-crosshair" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+      <a href="#work" class="hero-scroll"><span>Scroll to explore</span><i aria-hidden="true"></i></a>
+      <span class="hero-index" aria-hidden="true">01 / 06</span>
+    </section>
+
+    <section class="work-section section-pad" id="work" aria-labelledby="workTitle">
+      <div class="page-width work-layout">
+        <aside class="work-intro">
+        <div class="section-heading reveal">
+          <div><h2 id="workTitle">Featured<br><em>studies.</em></h2></div>
+          <p class="heading-aside">A few things made for real people<br> and the problems they face.</p>
+        </div>
+        <div class="work-filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All work <span>04</span></button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web <span>03</span></button>
+          <button class="filter-button" type="button" data-filter="mobile" aria-pressed="false">Mobile <span>04</span></button>
+        </div>
+        <nav class="study-index" aria-label="Jump to a featured study">
+          <a href="#study-capstone"><span>01</span><span>Triple J Gym</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#study-scheduling"><span>02</span><span>College Scheduling</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#study-expenses"><span>03</span><span>Expense Tracker</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#study-products"><span>04</span><span>Product Tracker</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </nav>
+        </aside>
+        <div class="work-feed">
+        <div class="project-grid">
+          <article class="project-card project-card-featured reveal" data-kind="web mobile" id="study-capstone">
+            <button class="project-open" type="button" data-project="capstone" aria-label="Open Triple J Gym Management capstone case study">
+              <span class="project-visual device-scene"><span class="visual-chip">Web + mobile</span><span class="device-hardware device-laptop"><img src="assets/capstone/login.jpg" alt="Triple J administrator sign-in inside a laptop" loading="lazy" draggable="false"></span><span class="device-hardware device-phone"><img src="assets/capstone/mobile-sign-in.jpg" alt="Triple J mobile sign-in screen inside an iPhone-style frame" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Capstone project</span><span>01 / 04</span></span><span class="featured-project-details"><span class="project-card-title">Triple J<br> <em>Gym Management</em></span><span class="featured-project-summary">One gym management app with desktop tools and dedicated member and trainer mobile views.<span class="project-detail-link">Explore the case study ↗</span></span></span><span class="project-card-foot"><span>Desktop web &#183; Member + trainer mobile</span><span>19 screens</span></span></span>
+            </button>
+          </article>
+
+          <article class="project-card project-card-featured project-card-scheduling reveal" data-kind="web mobile" id="study-scheduling">
+            <button class="project-open" type="button" data-project="scheduling" aria-label="Open Global Reciprocal College Scheduling case study">
+              <span class="project-visual device-scene"><span class="visual-chip">Web + mobile</span><span class="device-hardware device-laptop "><img src="assets/scheduling-desktop.jpg" alt="College scheduling website inside a laptop" loading="lazy" draggable="false"></span><span class="device-hardware device-phone "><img src="assets/18.jpg" alt="Teacher dashboard inside a phone" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Hackathon project</span><span>02 / 04</span></span><span class="featured-project-details"><span class="project-card-title">Global Reciprocal<br> <em>College Scheduling</em></span><span class="featured-project-summary">A scheduling system for teachers and administrators, available on web and mobile.<span class="project-detail-link">Explore the case study &#8599;</span></span></span><span class="project-card-foot"><span>Desktop web &#183; Mobile app &#183; Live updates</span><span>10 screens</span></span></span>
+            </button>
+          </article>
+          <article class="project-card reveal" data-kind="mobile" id="study-expenses">
+            <button class="project-open" type="button" data-project="expenses" aria-label="Open Personal Expense Tracker case study">
+              <span class="project-visual device-scene device-scene-phone"><span class="visual-chip">Mobile app</span><span class="device-hardware device-phone"><img src="assets/1.jpg" alt="Expense Tracker welcome screen inside a phone" loading="lazy" draggable="false"></span><span class="device-hardware device-phone device-companion"><img src="assets/2.jpg" alt="Expense Tracker monthly overview inside a phone" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Personal finance</span><span>03 / 04</span></span><span class="project-card-title">Personal Expense<br> <em>Tracker</em></span><span class="project-card-foot"><span>Budgets &#183; Journaling</span><span class="project-arrow">&#8599;</span></span></span>
+            </button>
+          </article>
+          <article class="project-card reveal" data-kind="web mobile" id="study-products">
+            <button class="project-open" type="button" data-project="products" aria-label="Open Product Tracker case study">
+              <span class="project-visual device-scene device-scene-phone"><span class="visual-chip">Mobile screens</span><span class="device-hardware device-phone"><img src="assets/12.jpg" alt="Product Tracker dashboard inside an iPhone-style frame" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Inventory utility</span><span>04 / 04</span></span><span class="project-card-title">Product<br> <em>Tracker</em></span><span class="project-card-foot"><span>Stock · Restock reminders</span><span class="project-arrow" aria-hidden="true">↗</span></span></span>
+            </button>
+          </article>
+        </div>
+        <p class="work-footnote reveal"><span class="mono-mark">↳</span> Select a study to explore screens and details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-section section-pad" id="stack" aria-labelledby="stackTitle">
+      <svg class="stack-stars" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g fill="currentColor"><circle cx="69" cy="88" r="1"/><circle cx="216" cy="175" r=".65"/><circle cx="374" cy="68" r="1"/><circle cx="481" cy="227" r=".7"/><circle cx="568" cy="102" r="1.2"/><circle cx="684" cy="48" r=".6"/><circle cx="781" cy="142" r=".9"/><circle cx="927" cy="71" r="1"/><circle cx="1087" cy="119" r=".7"/><circle cx="1276" cy="56" r="1.2"/><circle cx="1394" cy="203" r=".8"/><circle cx="118" cy="443" r=".65"/><circle cx="319" cy="535" r=".9"/><circle cx="545" cy="412" r=".7"/><circle cx="632" cy="617" r="1"/><circle cx="843" cy="547" r=".7"/><circle cx="1049" cy="639" r=".9"/><circle cx="1207" cy="512" r="1"/><circle cx="1353" cy="429" r=".7"/><circle cx="1412" cy="651" r="1"/></g>
+        <g fill="none" stroke="currentColor" stroke-width=".6"><path d="M1165 219v8m-4-4h8"/><path d="M514 566v6m-3-3h6"/><path d="M907 304v5m-2.5-2.5h5"/></g>
       </svg>
-    </a>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-grid">
-        <div class="about-image reveal">
-          <div class="avatar-frame">
-            <img src="assets/me.jpg" alt="John Paul Hoquiton" class="avatar-img">
-          </div>
+      <div class="stack-horizon" aria-hidden="true"></div>
+      <div class="page-width stack-layout">
+        <div class="stack-copy">
+          <h2 id="stackTitle"><span>My</span>&nbsp;<span>Development</span><em>Stack.</em></h2>
+          <p>A practical toolkit for shaping ideas into working products.</p>
         </div>
-        <div class="about-text reveal">
-          <p class="about-bio">
-            I'm a passionate developer focused on building responsive web and mobile applications.
-            I specialize in Flutter, Supabase, Firebase, and modern web technologies, with a growing
-            interest in full-stack development.
-          </p>
-          <div class="about-highlights">
-            <div class="highlight-chip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              <span>Flutter</span>
-            </div>
-            <div class="highlight-chip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              <span>Supabase</span>
-            </div>
-            <div class="highlight-chip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              <span>Responsive Web</span>
-            </div>
-            <div class="highlight-chip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              <span>UI/UX Design</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICE -->
-  <section class="section" id="service">
-    <div class="container">
-      <h2 class="section-title">What I Do</h2>
-      <div class="service-grid">
-        <div class="service-card reveal">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="2" y="3" width="20" height="14" rx="2"/>
-              <path d="M8 21h8M12 17v4"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Web Development</h3>
-          <p class="service-desc">Responsive, fast websites built with clean HTML, CSS, and JavaScript.</p>
-        </div>
-        <div class="service-card reveal">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="4" y="4" width="16" height="16" rx="3"/>
-              <path d="M9 9h6v6H9z"/>
-              <path d="M14 15l3 3M15 14l2 2"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Mobile App Development</h3>
-          <p class="service-desc">Cross-platform mobile apps using Flutter with native-grade performance.</p>
-        </div>
-        <div class="service-card reveal">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Backend &amp; Database</h3>
-          <p class="service-desc">Scalable backend setup with Supabase and Firebase for auth, storage, and real-time data.</p>
-        </div>
-        <div class="service-card reveal">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
-            </svg>
-          </div>
-          <h3 class="service-title">UI/UX Design</h3>
-          <p class="service-desc">Clean, user-centered interfaces with modern design principles.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <div class="container">
-      <h2 class="section-title">Technologies</h2>
-      <div class="skills-grid">
-        <div class="skill-tile reveal" style="transition-delay: 0ms">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="skill-img">
-          <span class="skill-name">HTML</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 80ms">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="skill-img">
-          <span class="skill-name">CSS</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 160ms">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-img">
-          <span class="skill-name">JavaScript</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 240ms">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter" class="skill-img">
-          <span class="skill-name">Flutter</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 320ms">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" alt="Supabase" class="skill-img">
-          <span class="skill-name">Supabase</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 400ms">
-          <img src="assets/firebase.png" alt="Firebase" class="skill-img">
-          <span class="skill-name">Firebase</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 480ms">
-          <img src="assets/react.png" alt="React" class="skill-img">
-          <span class="skill-name">React</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 560ms">
-          <img src="assets/vitejs.png" alt="Vite.js" class="skill-img">
-          <span class="skill-name">Vite.js</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 640ms">
-          <img src="assets/github.png" alt="GitHub" class="skill-img github-icon">
-          <span class="skill-name">GitHub</span>
-        </div>
-        <div class="skill-tile reveal" style="transition-delay: 720ms">
-          <img src="assets/dart.png" alt="Dart" class="skill-img">
-          <span class="skill-name">Dart</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECT -->
-  <section class="section" id="project">
-    <div class="container">
-      <h2 class="section-title">Featured Work</h2>
-
-      <div class="project-tabs">
-        <button class="project-tab active" data-tab="website">Website</button>
-        <button class="project-tab" data-tab="app">Application</button>
-      </div>
-
-      <!-- Website Tab -->
-      <div class="project-tab-content active" id="tab-website">
-        <div class="project-card reveal">
-          <div class="browser-mockup">
-            <div class="browser-bar">
-              <div class="browser-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="browser-url">amcc-8d73f.web.app</div>
-            </div>
-            <div class="browser-content">
-              <div class="browser-overlay">
-                <a href="https://amcc-8d73f.web.app" target="_blank" rel="noopener noreferrer" class="overlay-icon" aria-label="Visit live site">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" y1="14" x2="21" y2="3"/>
-                  </svg>
-                </a>
-              </div>
-              <iframe src="https://amcc-8d73f.web.app" title="Global Reciprocal College Scheduling" loading="lazy" class="browser-iframe"></iframe>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Global Reciprocal College Scheduling(Hackathon)</h3>
-            <p class="project-desc">
-              A cross-platform scheduling application built with Flutter, Supabase, and Firebase,
-              designed to manage college class schedules with real-time updates and
-              collaborative features.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">Flutter</span>
-              <span class="project-tag">Dart</span>
-              <span class="project-tag">Firebase</span>
-            </div>
-            <a href="https://amcc-8d73f.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Visit Live Site
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M7 17l9.2-9.2M17 17V7H7"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-       </div>
-
-      <!-- Application Tab -->
-      <div class="project-tab-content" id="tab-app">
-
-        <!-- Page Dots -->
-        <div class="app-page-dots" id="appPageDots">
-          <button class="app-page-dot active" data-page="0" aria-label="Application 1"></button>
-          <button class="app-page-dot" data-page="1" aria-label="Application 2"></button>
-          <button class="app-page-dot" data-page="2" aria-label="Application 3"></button>
-        </div>
-
-        <!-- Page Navigation -->
-        <div class="app-page-nav">
-          <button class="app-page-nav-btn app-page-prev" id="appPagePrev" aria-label="Previous application">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 4l-8 8 8 8"/>
-            </svg>
-          </button>
-          <button class="app-page-nav-btn app-page-next" id="appPageNext" aria-label="Next application">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 4l8 8-8 8"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Pages Track -->
-        <div class="app-pages-wrapper">
-          <div class="app-pages-track" id="appPagesTrack">
-
-            <!-- PAGE 1: Teacher Scheduling -->
-            <div class="app-page">
-              <span class="app-page-label">Application 1</span>
-              <div class="app-showcase">
-                <div class="app-carousel">
-                  <button class="carousel-arrow carousel-prev" data-carousel="app1" aria-label="Previous">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                  </button>
-
-                  <div class="iphone-frame iphone-16-pro-max">
-                    <div class="iphone-screen" id="appScreen1">
-                      <div class="iphone-notch"></div>
-                      <div class="iphone-top-bar">
-                        <span class="iphone-time">9:41</span>
-                        <div class="iphone-status-icons">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path d="M3 20h18V2L3 20z"></path></svg>
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path fill-rule="evenodd" d="M3 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V5.25zm17.5 4.5a.75.75 0 01.75.75v3a.75.75 0 01-.75.75h-1.5v-4.5h1.5z" clip-rule="evenodd"></path></svg>
-                        </div>
-                      </div>
-                      <img id="appImage1" src="assets/16.jpg" alt="Teacher Scheduling App" class="app-screen-img" draggable="false">
-                    </div>
-                    <span class="iphone-btn-left-top"></span>
-                    <span class="iphone-btn-left-bottom"></span>
-                    <span class="iphone-btn-right"></span>
-                  </div>
-
-                  <button class="carousel-arrow carousel-next" data-carousel="app1" aria-label="Next">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                  </button>
-                </div>
-
-                <div class="carousel-dots" id="carouselDots1"></div>
-                <div class="carousel-description" id="carouselDesc1"></div>
-              </div>
-
-              <div class="project-info">
-                <h3 class="project-title">Global Reciprocal College Scheduling</h3>
-                <p class="project-desc">
-                  A teacher scheduling app that displays today's classes and highlights conflicts
-                  in real time. Teachers can view available rooms by floor, browse their assigned
-                  subjects, check their full weekly schedule, and receive notifications about
-                  schedule changes. A built-in messaging feature lets teachers communicate with
-                  admin to report absences, request changes, or resolve conflicts.
-                </p>
-                <div class="project-tags">
-                  <span class="project-tag">Flutter</span>
-                  <span class="project-tag">Dart</span>
-                  <span class="project-tag">Firebase</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- PAGE 2: Expense Tracker -->
-            <div class="app-page">
-              <span class="app-page-label">Application 2</span>
-              <div class="app-showcase">
-                <div class="app-carousel">
-                  <button class="carousel-arrow carousel-prev" data-carousel="app2" aria-label="Previous">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                  </button>
-
-                  <div class="iphone-frame iphone-16-pro-max">
-                    <div class="iphone-screen" id="appScreen2">
-                      <div class="iphone-notch"></div>
-                      <div class="iphone-top-bar">
-                        <span class="iphone-time">9:41</span>
-                        <div class="iphone-status-icons">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path d="M3 20h18V2L3 20z"></path></svg>
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path fill-rule="evenodd" d="M3 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V5.25zm17.5 4.5a.75.75 0 01.75.75v3a.75.75 0 01-.75.75h-1.5v-4.5h1.5z" clip-rule="evenodd"></path></svg>
-                        </div>
-                      </div>
-                      <img id="appImage2" src="assets/1.jpg" alt="Expense Tracker Screenshot" class="app-screen-img" draggable="false">
-                    </div>
-                    <span class="iphone-btn-left-top"></span>
-                    <span class="iphone-btn-left-bottom"></span>
-                    <span class="iphone-btn-right"></span>
-                  </div>
-
-                  <button class="carousel-arrow carousel-next" data-carousel="app2" aria-label="Next">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                  </button>
-                </div>
-
-                <div class="carousel-dots" id="carouselDots2"></div>
-                <div class="carousel-description" id="carouselDesc2"></div>
-              </div>
-
-              <div class="project-info">
-                <h3 class="project-title">Kasandra's Personal Expense Tracker</h3>
-                <p class="project-desc">
-                  A personal finance tracker that helps users monitor their monthly expenses
-                  while offering a built in journal to record daily thoughts and experiences.
-                  Features an interactive calendar, spending tracking, and budget notifications.
-                </p>
-                <div class="project-tags">
-                  <span class="project-tag">Flutter</span>
-                  <span class="project-tag">Dart</span>
-                  <span class="project-tag">Firebase</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- PAGE 3: Product Tracker -->
-            <div class="app-page">
-              <span class="app-page-label">Application 3</span>
-              <div class="app-showcase">
-                <div class="app-carousel">
-                  <button class="carousel-arrow carousel-prev" data-carousel="app3" aria-label="Previous">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                  </button>
-
-                  <div class="iphone-frame iphone-16-pro-max">
-                    <div class="iphone-screen" id="appScreen3">
-                      <div class="iphone-notch"></div>
-                      <div class="iphone-top-bar">
-                        <span class="iphone-time">9:41</span>
-                        <div class="iphone-status-icons">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path d="M3 20h18V2L3 20z"></path></svg>
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="iphone-icon"><path fill-rule="evenodd" d="M3 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V5.25zm17.5 4.5a.75.75 0 01.75.75v3a.75.75 0 01-.75.75h-1.5v-4.5h1.5z" clip-rule="evenodd"></path></svg>
-                        </div>
-                      </div>
-                      <img id="appImage3" src="assets/12.jpg" alt="Product Tracker Screenshot" class="app-screen-img" draggable="false">
-                    </div>
-                    <span class="iphone-btn-left-top"></span>
-                    <span class="iphone-btn-left-bottom"></span>
-                    <span class="iphone-btn-right"></span>
-                  </div>
-
-                  <button class="carousel-arrow carousel-next" data-carousel="app3" aria-label="Next">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                  </button>
-                </div>
-
-                <div class="carousel-dots" id="carouselDots3"></div>
-                <div class="carousel-description" id="carouselDesc3"></div>
-              </div>
-
-              <div class="project-info">
-                <h3 class="project-title">Product Tracker</h3>
-                <p class="project-desc">
-                 This application is a personal inventory tracker that helps users monitor how much longer their everyday products  haircare, 
-                 skincare, body care, oral care, cleaning supplies, and more — will last before running out.
-                 Users log each product once with its purchase date, quantity, and how many days it typically lasts, 
-                 and the app automatically calculates the days remaining and flags its status as in-stock, low-stock, 
-                 or out-of-stock, surfacing restock alerts through a notification bell the moment a product crosses its 
-                 personalized reminder threshold. A built-in checklist doubles as a shopping list, auto-populated from items 
-                 running low, while search, filters, sorting, and summary cards let users quickly see what needs attention 
-                 helping them stay ahead of restocking instead of discovering they're out of shampoo mid-shower.
-                </p>
-                <div class="project-tags">
-                  <span class="project-tag">Express</span>
-                  <span class="project-tag">ViteJs</span>
-                  <span class="project-tag">Supabase</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="container">
-      <h2 class="section-title">Get In Touch</h2>
-      <div class="contact-grid">
-        <div class="iphone-frame iphone-16-pro-max reveal">
-          <div class="iphone-screen">
-            <div class="bg"></div>
-            <div class="blob"></div>
-            <form class="contact-form" id="contactForm" action="mailto:johnpaulhoquiton899@gmail.com" method="POST" enctype="text/plain">
-              <div class="form-group">
-                <input type="text" id="formName" class="form-input" placeholder=" " required>
-                <label for="formName" class="form-label">Name</label>
-              </div>
-              <div class="form-group">
-                <input type="email" id="formEmail" class="form-input" placeholder=" " required>
-                <label for="formEmail" class="form-label">Email</label>
-              </div>
-              <div class="form-group">
-                <textarea id="formMessage" class="form-input form-textarea" placeholder=" " rows="4" required></textarea>
-                <label for="formMessage" class="form-label">Message</label>
-              </div>
-              <button type="submit" class="submit-btn">
-                <div class="submit-outline"></div>
-                <div class="submit-state submit-state--default">
-                  <div class="submit-icon">
-                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <g style="filter: url(#submitShadow)">
-                        <path d="M14.2199 21.63C13.0399 21.63 11.3699 20.8 10.0499 16.83L9.32988 14.67L7.16988 13.95C3.20988 12.63 2.37988 10.96 2.37988 9.78001C2.37988 8.61001 3.20988 6.93001 7.16988 5.60001L15.6599 2.77001C17.7799 2.06001 19.5499 2.27001 20.6399 3.35001C21.7299 4.43001 21.9399 6.21001 21.2299 8.33001L18.3999 16.82C17.0699 20.8 15.3999 21.63 14.2199 21.63ZM7.63988 7.03001C4.85988 7.96001 3.86988 9.06001 3.86988 9.78001C3.86988 10.5 4.85988 11.6 7.63988 12.52L10.1599 13.36C10.3799 13.43 10.5599 13.61 10.6299 13.83L11.4699 16.35C12.3899 19.13 13.4999 20.12 14.2199 20.12C14.9399 20.12 16.0399 19.13 16.9699 16.35L19.7999 7.86001C20.3099 6.32001 20.2199 5.06001 19.5699 4.41001C18.9199 3.76001 17.6599 3.68001 16.1299 4.19001L7.63988 7.03001Z" fill="currentColor"></path>
-                        <path d="M10.11 14.4C9.92005 14.4 9.73005 14.33 9.58005 14.18C9.29005 13.89 9.29005 13.41 9.58005 13.12L13.16 9.53C13.45 9.24 13.93 9.24 14.22 9.53C14.51 9.82 14.51 10.3 14.22 10.59L10.64 14.18C10.5 14.33 10.3 14.4 10.11 14.4Z" fill="currentColor"></path>
-                      </g>
-                      <defs>
-                        <filter id="submitShadow">
-                          <fedropshadow dx="0" dy="1" stdDeviation="0.6" flood-opacity="0.5"></fedropshadow>
-                        </filter>
-                      </defs>
-                    </svg>
-                  </div>
-                  <p>
-                    <span style="--i:0">S</span><span style="--i:1">e</span><span style="--i:2">n</span><span style="--i:3">d</span>
-                    <span style="--i:4">M</span><span style="--i:5">e</span><span style="--i:6">s</span><span style="--i:7">s</span>
-                    <span style="--i:8">a</span><span style="--i:9">g</span><span style="--i:10">e</span>
-                  </p>
-                </div>
-                <div class="submit-state submit-state--sent">
-                  <div class="submit-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="1em" width="1em" stroke-width="0.5px" stroke="black">
-                      <g style="filter: url(#submitShadow)">
-                        <path fill="currentColor" d="M12 22.75C6.07 22.75 1.25 17.93 1.25 12C1.25 6.07 6.07 1.25 12 1.25C17.93 1.25 22.75 6.07 22.75 12C22.75 17.93 17.93 22.75 12 22.75ZM12 2.75C6.9 2.75 2.75 6.9 2.75 12C2.75 17.1 6.9 21.25 12 21.25C17.1 21.25 21.25 17.1 21.25 12C21.25 6.9 17.1 2.75 12 2.75Z"></path>
-                        <path fill="currentColor" d="M10.5795 15.5801C10.3795 15.5801 10.1895 15.5001 10.0495 15.3601L7.21945 12.5301C6.92945 12.2401 6.92945 11.7601 7.21945 11.4701C7.50945 11.1801 7.98945 11.1801 8.27945 11.4701L10.5795 13.7701L15.7195 8.6301C16.0095 8.3401 16.4895 8.3401 16.7795 8.6301C17.0695 8.9201 17.0695 9.4001 16.7795 9.6901L11.1095 15.3601C10.9695 15.5001 10.7795 15.5801 10.5795 15.5801Z"></path>
-                      </g>
-                    </svg>
-                  </div>
-                  <p>
-                    <span style="--i:5">S</span><span style="--i:6">e</span><span style="--i:7">n</span><span style="--i:8">t</span>
-                  </p>
-                </div>
-              </button>
-            </form>
-          </div>
-        </div>
-        <div class="contact-info reveal">
-          <p class="contact-cta">
-            Every great project starts with a conversation.
-            Whether you have a question, an idea,
-            or just want to say hello, don't hesitate to reach out.
-            Let's create something incredible together.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">&copy; John Paul Hoquiton.</p>
-      <div class="footer-social">
-        <a href="https://github.com/JohnPaul010505" aria-label="GitHub" target="_blank" rel="noopener noreferrer" class="social-icon github">
-          <span class="social-tooltip">JohnPaul010505</span>
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        <div class="stack-orbit" id="stackOrbit">
+          <svg class="stack-orbit-lines" width="100%" height="100%" aria-hidden="true" focusable="false">
+            <ellipse class="stack-orbit-echo" cx="50%" cy="50%" rx="46%" ry="37%"/>
+            <ellipse class="stack-orbit-echo" cx="50%" cy="50%" rx="34%" ry="27%"/>
+            <ellipse class="stack-orbit-echo" cx="50%" cy="50%" rx="27%" ry="22%"/>
+            <ellipse class="stack-orbit-echo" cx="50%" cy="50%" rx="20%" ry="17%"/>
+            <ellipse class="stack-orbit-line" cx="50%" cy="50%" rx="43%" ry="34%"/>
+            <ellipse class="stack-orbit-filament" cx="50%" cy="50%" rx="42.5%" ry="33.5%"/>
           </svg>
-        </a>
-        <a href="https://www.facebook.com/jphouiton" aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="social-icon facebook">
-          <span class="social-tooltip">John Paul</span>
-          <svg viewBox="0 0 320 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/>
-          </svg>
-        </a>
-        <a href="mailto:johnpaulhoquiton899@gmail.com" aria-label="Email" target="_blank" class="social-icon email">
-          <span class="social-tooltip">johnpaulhoquiton899@gmail.com</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-        </a>
+          <div class="stack-core" aria-label="Technology stack"><div class="stack-crystal" id="stackCrystal" aria-hidden="true"></div><span>Tech <em>Stack</em></span></div>
+          <ul class="stack-satellites" aria-label="Technologies in my development stack">
+            <li class="stack-satellite" data-stack-index="0"><span class="stack-emblem"><svg class="stack-logo" viewBox="23 3 275 314" aria-hidden="true" focusable="false"><image href="assets/html.png" width="320" height="320"/></svg></span><span class="stack-satellite-name">HTML</span><span class="stack-satellite-category">Structure</span></li>
+            <li class="stack-satellite" data-stack-index="1"><span class="stack-emblem"><svg class="stack-logo" viewBox="65 46 317 355" aria-hidden="true" focusable="false"><image href="assets/css.png" width="447" height="447"/></svg></span><span class="stack-satellite-name">CSS</span><span class="stack-satellite-category">Presentation</span></li>
+            <li class="stack-satellite" data-stack-index="2"><span class="stack-emblem"><svg class="stack-logo" viewBox="197 31 274 310" aria-hidden="true" focusable="false"><image href="assets/javascript.png" width="668" height="374"/></svg></span><span class="stack-satellite-name">JavaScript</span><span class="stack-satellite-category">Interaction</span></li>
+            <li class="stack-satellite" data-stack-index="3"><span class="stack-emblem"><svg class="stack-logo" viewBox="62 41 334 418" aria-hidden="true" focusable="false"><image href="assets/flutter.png" width="500" height="500"/></svg></span><span class="stack-satellite-name">Flutter + Dart</span><span class="stack-satellite-category">Mobile</span></li>
+            <li class="stack-satellite" data-stack-index="4"><span class="stack-emblem"><svg class="stack-logo" viewBox="8 1 484 498" aria-hidden="true" focusable="false"><image href="assets/supabase.png" width="500" height="500"/></svg></span><span class="stack-satellite-name">Supabase</span><span class="stack-satellite-category">Data</span></li>
+            <li class="stack-satellite" data-stack-index="5"><span class="stack-emblem"><svg class="stack-logo" viewBox="0 0 446 560" aria-hidden="true" focusable="false"><image href="assets/firebase.png" width="446" height="560"/></svg></span><span class="stack-satellite-name">Firebase</span><span class="stack-satellite-category">Platform</span></li>
+            <li class="stack-satellite" data-stack-index="6"><span class="stack-emblem"><svg class="stack-logo" viewBox="13 37 420 373" aria-hidden="true" focusable="false"><image href="assets/react.png" width="447" height="447"/></svg></span><span class="stack-satellite-name">React</span><span class="stack-satellite-category">UI</span></li>
+            <li class="stack-satellite" data-stack-index="7"><span class="stack-emblem"><svg class="stack-logo" viewBox="11 1 481 483" aria-hidden="true" focusable="false"><image href="assets/vitejs.png" width="503" height="496"/></svg></span><span class="stack-satellite-name">Vite</span><span class="stack-satellite-category">Tooling</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="expertise-section section-pad" id="approach" aria-labelledby="expertiseTitle">
+      <div class="page-width expertise-layout">
+        <div class="expertise-intro reveal"><p class="eyebrow">What I do</p><h2 id="expertiseTitle">Good ideas,<br><em>made useful.</em></h2><p>I enjoy the whole path from a clear interface to the systems that make it work.</p><a class="text-link" href="#contact">Have a project in mind? <span aria-hidden="true">↗</span></a></div>
+        <div class="expertise-list">
+          <article class="expertise-item reveal"><button class="expertise-trigger" type="button" id="expertiseTrigger1" aria-controls="expertisePanel1" aria-expanded="true"><span class="expertise-num">01</span><span class="expertise-name">Web development</span><span class="expertise-plus" aria-hidden="true">−</span></button><div class="expertise-panel" id="expertisePanel1" role="region" aria-labelledby="expertiseTrigger1"><p>Responsive websites and practical web apps, built with clean structure and careful interactions.</p><span>HTML · CSS · JavaScript · React</span></div></article>
+          <article class="expertise-item reveal"><button class="expertise-trigger" type="button" id="expertiseTrigger2" aria-controls="expertisePanel2" aria-expanded="false"><span class="expertise-num">02</span><span class="expertise-name">Mobile applications</span><span class="expertise-plus" aria-hidden="true">+</span></button><div class="expertise-panel" id="expertisePanel2" role="region" aria-labelledby="expertiseTrigger2" hidden><p>Cross-platform Flutter apps with clear navigation, useful states, and real product workflows.</p><span>Flutter · Dart · Firebase</span></div></article>
+          <article class="expertise-item reveal"><button class="expertise-trigger" type="button" id="expertiseTrigger3" aria-controls="expertisePanel3" aria-expanded="false"><span class="expertise-num">03</span><span class="expertise-name">Backend &amp; data</span><span class="expertise-plus" aria-hidden="true">+</span></button><div class="expertise-panel" id="expertisePanel3" role="region" aria-labelledby="expertiseTrigger3" hidden><p>Connected application features with authentication, storage, and real-time data.</p><span>Supabase · Firebase</span></div></article>
+          <article class="expertise-item reveal"><button class="expertise-trigger" type="button" id="expertiseTrigger4" aria-controls="expertisePanel4" aria-expanded="false"><span class="expertise-num">04</span><span class="expertise-name">Interface design</span><span class="expertise-plus" aria-hidden="true">+</span></button><div class="expertise-panel" id="expertisePanel4" role="region" aria-labelledby="expertiseTrigger4" hidden><p>Simple, user-centered layouts that help people understand what to do next.</p><span>UI · UX · Prototyping</span></div></article>
+        </div>
+      </div>
+      <div class="type-ribbon marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span></div><div class="marquee-group"><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span></div></div></div>
+    </section>
+
+    <section class="about-section section-pad" id="about" aria-labelledby="aboutTitle">
+      <div class="about-laser-mount" id="aboutLaserFlow" aria-hidden="true"></div>
+      <div class="page-width about-layout">
+        <div class="about-statement reveal"><p class="eyebrow">A bit about me</p><h2 id="aboutTitle">Technology is the medium.<br><em>People are the point.</em></h2><p class="about-body">I’m John Paul, a web and mobile developer interested in making digital tools feel clear, responsive, and genuinely helpful. I work across Flutter, Supabase, Firebase, and modern web technologies, and I’m growing my practice in full-stack development.</p><div class="about-skills"><span>Flutter</span><span>Supabase</span><span>Responsive web</span><span>UI / UX</span></div></div>
+        <div class="id-card-wrap reveal"><div class="id-card" id="idCard"><div class="id-card-top"><span>FIELD NOTES / 001</span><span>Jeypi—26</span></div><div class="id-card-mark">Jeypi<span>.</span></div><div class="id-card-rule"></div><div class="id-card-name">John Paul Hoquiton</div><div class="id-card-role">Web &amp; Mobile Developer</div><div class="id-card-bottom"><span>BUILD WITH INTENT</span><span class="id-card-stamp">01</span></div></div><p class="id-card-caption">Curious by nature. Developer by practice.</p></div>
+      </div>
+    </section>
+
+    <section class="certificates-section" id="certificates" aria-labelledby="certificatesTitle">
+      <div class="archive-shell">
+        <header class="archive-heading">
+          <p class="eyebrow">My credentials</p>
+          <h2 id="certificatesTitle">CERTIFICATIONS &amp; <em>ACHIEVEMENTS</em></h2>
+          <p class="archive-subtitle">A collection of learning milestones, professional training, and technical achievements.</p>
+        </header>
+        <div id="certificateArchive"><p class="archive-load-note">Opening the certificate archive…</p></div>
+        <noscript><p class="archive-load-note">Enable JavaScript to browse the interactive certificate archive.</p></noscript>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-stars" id="contactStars" aria-hidden="true"></div>
+      <div class="contact-marquee marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>LET’S MAKE SOMETHING MATTER</span></div><div class="marquee-group"><span>LET’S MAKE SOMETHING MATTER</span></div></div></div>
+      <div class="page-width contact-content reveal">
+        <p class="eyebrow"><span class="status-dot"></span> Open to good ideas</p>
+        <h2 id="contactTitle">Let’s build your next<br><em>digital product.</em></h2>
+        <p class="contact-copy">Have a project, a question, or an interesting problem?<br> I’d be happy to hear about it.</p>
+        <div class="contact-lanyard-mount" id="contactLanyard" aria-label="Interactive JPH contact lanyard"></div>
+        <div class="contact-actions"><a class="button button-light" href="mailto:johnpaulhoquiton899@gmail.com?subject=Let%E2%80%99s%20work%20together">Email me <span aria-hidden="true">↗</span></a><button class="button button-outline" id="openMessage" type="button">Write a message</button><button class="button button-outline" id="copyEmail" type="button" data-email="johnpaulhoquiton899@gmail.com">Copy email</button></div>
+        <p class="contact-email" id="copyStatus" aria-live="polite">johnpaulhoquiton899@gmail.com</p>
+      </div>
+      <footer class="site-footer page-width"><span>© <span id="yearNow"></span> John Paul Hoquiton</span><span>Designed with curiosity. Built with care.</span><a href="#home">Back to top ↑</a></footer>
+    </section>
+  </main>
+
+  <dialog class="case-dialog" id="caseDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell"><div class="dialog-top"><span class="eyebrow" id="dialogEyebrow">Case study</span><button class="dialog-close" id="dialogClose" type="button" aria-label="Close case study">×</button></div><div class="gallery-platforms" id="galleryPlatforms" role="group" aria-label="Project platform" hidden><button type="button" data-platform="desktop" aria-pressed="true">Desktop web</button><button type="button" data-platform="mobile" aria-pressed="false">Mobile app</button></div><div class="dialog-content"><div class="dialog-gallery"><div class="device-carousel" id="deviceCarousel" role="group" aria-roledescription="carousel" aria-label="Project screens"><button class="gallery-image-button" id="enlargeScreen" type="button" aria-label="Enlarge project screenshot"><img id="dialogImage" src="assets/18.jpg" alt=""><span class="enlarge-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> Enlarge screen</span></button></div><div class="gallery-status" id="galleryStatus" role="status" hidden><span></span><button id="retryScreen" type="button" hidden>Try again</button></div><div class="gallery-controls"><button id="galleryPrev" type="button" aria-label="Previous image">←</button><span id="galleryCount" aria-live="polite">01 / 09</span><button id="galleryNext" type="button" aria-label="Next image">→</button></div><p id="galleryCaption"></p></div><div class="dialog-copy"><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-tags" id="dialogTags"></div><a class="text-link dialog-live-link" id="dialogLiveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit live project <span aria-hidden="true">↗</span></a></div></div></div>
+  </dialog>
+  <dialog class="screen-dialog" id="screenDialog" aria-labelledby="screenTitle">
+    <div class="screen-toolbar"><p id="screenTitle">Project screenshot</p><div><button id="screenActualSize" class="button button-quiet" type="button" aria-pressed="false">Actual size</button><button class="dialog-close" id="screenClose" type="button" aria-label="Close enlarged screenshot">&#215;</button></div></div>
+    <div class="screen-viewport"><img id="screenImage" alt=""></div>
+  </dialog>
+  <dialog class="case-dialog message-dialog" id="messageDialog" aria-labelledby="messageTitle">
+    <div class="dialog-shell"><div class="dialog-top"><span class="eyebrow">Say hello</span><button class="dialog-close" id="messageClose" type="button" aria-label="Close message form">×</button></div><div class="message-heading"><h2 id="messageTitle">Start a <em>conversation.</em></h2><p>This form opens your email app with a draft for you to review and send.</p></div><form class="message-form" id="messageForm"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label><label>Subject<input name="subject" required></label><label>Your message<textarea name="message" rows="5" required></textarea></label><div class="message-submit-row"><button class="button button-light" type="submit">Open email draft <span aria-hidden="true">↗</span></button><p id="messageStatus" aria-live="polite"></p></div></form></div>
+  </dialog>
+  <dialog class="case-dialog cv-dialog" id="cvDialog" aria-labelledby="cvTitle">
+    <div class="dialog-shell">
+      <div class="dialog-top"><span class="eyebrow">Curriculum vitae · PDF / 01 page</span><button class="dialog-close" id="cvClose" type="button" aria-label="Close CV preview">×</button></div>
+      <div class="dialog-content">
+        <a class="cv-preview" href="assets/Hoquiton_CV.pdf" target="_blank" rel="noopener" aria-label="Open full-size CV PDF in a new tab"><img src="assets/cv-page-1.png" alt="Preview of John Paul Hoquiton's one-page CV. Open the PDF to read the full document." width="1012" height="1432" loading="lazy"><span>Open full-size PDF <span aria-hidden="true">↗</span></span></a>
+        <div class="dialog-copy"><p class="eyebrow">John Paul Hoquiton</p><h2 id="cvTitle">A closer look<br> at my <em>experience.</em></h2><p>Explore my education, skills, and projects. Keep a copy for a closer look or a future conversation.</p><a class="button button-light cv-download" href="assets/Hoquiton_CV.pdf" download="Hoquiton_CV.pdf">Download CV <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
-  </footer>
-
-  <script src="js/script.js"></script>
+  </dialog>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/MotionPathPlugin.min.js" defer></script>
+  <script src="js/stack-orbit.js" defer></script>
+  <script src="js/stack-crystal-loader.js" defer></script>
+  <script src="js/journey.js" defer></script>
+  <script src="js/atmosphere.js" defer></script>
+  <script src="js/devices.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/cv.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/about-laser-loader.js" defer></script>
+  <script src="js/contact-lanyard-loader.js" defer></script>
+  <script src="js/certificates-loader.js" defer></script>
 </body>
 </html>

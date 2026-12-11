@@ -1,0 +1,236 @@
+'use strict';
+
+// Start before the first paint. Without JavaScript the portfolio remains visible.
+(() => {
+  const root = document.documentElement;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches) return;
+
+  root.classList.add('intro-active', 'intro-pending');
+  let background = [];
+  let complete = false;
+  let flyer, timeline;
+  const faded = new Map();
+
+  function releaseControls() {
+    document.removeEventListener('keydown', onKeyDown);
+    motion.removeEventListener('change', onMotionChange);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    window.removeEventListener('resize', skip);
+  }
+
+  function finish() {
+    if (complete) return;
+    complete = true;
+    window.clearTimeout(failsafe);
+    flyer?.remove();
+    const screen = document.getElementById('introScreen');
+    const restoreFocus = screen?.contains(document.activeElement);
+    root.classList.remove('intro-active', 'intro-pending', 'intro-leaving', 'intro-revealing');
+    background.forEach(([element, wasInert]) => { element.inert = wasInert; });
+    if (screen) screen.hidden = true;
+    faded.forEach((opacity, element) => { element.style.opacity = opacity; });
+    faded.clear();
+    if (restoreFocus) document.getElementById('main')?.focus({ preventScroll: true });
+    document.dispatchEvent(new Event('portfolio:intro-finished'));
+  }
+
+  function skip() {
+    timeline?.kill();
+    window.PortfolioJourney?.skipEntrance();
+    finish();
+    releaseControls();
+  }
+  function onKeyDown(event) {
+    if (event.key === 'Escape') skip();
+  }
+  function onMotionChange(event) {
+    if (event.matches) skip();
+  }
+  function onVisibilityChange() {
+    timeline?.paused(document.hidden);
+  }
+
+  // An intro must never trap the visitor if another script or resource fails.
+  const failsafe = window.setTimeout(skip, 7500);
+  window.addEventListener('pageshow', event => { if (event.persisted) skip(); });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (complete) return;
+    const screen = document.getElementById('introScreen');
+    const { gsap } = window;
+    if (!screen || !gsap) { skip(); return; }
+
+    background = [...document.body.children]
+      .filter(element => element !== screen && element.tagName !== 'SCRIPT')
+      .map(element => [element, element.inert]);
+    background.forEach(([element]) => { element.inert = true; });
+    document.addEventListener('keydown', onKeyDown);
+    motion.addEventListener('change', onMotionChange);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('resize', skip, { once: true });
+    const route = document.getElementById('introOrbitRoute');
+    const orbitLight = document.getElementById('introOrbitLight');
+    const ruleLight = document.getElementById('introRuleLight');
+    const nameLight = document.getElementById('introNameLight');
+    const mark = document.getElementById('introMarkVisible');
+    const outline = document.getElementById('introMarkOutline');
+    const tips = document.getElementById('introPenTips');
+    const traces = [...screen.querySelectorAll('.intro-orbit-trace')];
+    if (!route || !orbitLight || !ruleLight || !nameLight || !mark || !outline || !tips) {
+      skip();
+      return;
+    }
+
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const smooth = value => { const p = clamp(value); return p * p * (3 - 2 * p); };
+    // Match the existing CSS timing curves without a second animation clock.
+    const bezier = (x1, y1, x2, y2) => progress => {
+      if (progress <= 0 || progress >= 1) return clamp(progress);
+      const coordinate = (t, a, b) => 3*(1-t)*(1-t)*t*a + 3*(1-t)*t*t*b + t*t*t;
+      let low = 0, high = 1, t = progress;
+      for (let i = 0; i < 16; i++) {
+        if (coordinate(t, x1, x2) < progress) low = t;
+        else high = t;
+        t = (low + high) / 2;
+      }
+      return coordinate(t, y1, y2);
+    };
+    const rememberOpacity = element => {
+      if (!faded.has(element)) faded.set(element, element.style.opacity);
+      return element;
+    };
+    function prepare(path, delay, duration, name = false) {
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = `${length} ${length}`;
+      path.style.strokeDashoffset = length;
+      const tip = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      tip.setAttribute('r', name ? '1.6' : '3.4');
+      tip.setAttribute('class', 'intro-pen-tip');
+      tip.setAttribute('opacity', '0');
+      tips.append(tip);
+      return { path, length, delay, duration, tip };
+    }
+    const outlines = [...outline.querySelectorAll('path')].map((path, i) =>
+      prepare(path, [100, 340, 860][i], [930, 1000, 480][i]));
+    const glyphs = [...screen.querySelectorAll('.intro-name-glyph')];
+    const nameOutlines = glyphs.map((glyph, i) => prepare(glyph.querySelector('.intro-name-outline'), 1900 + i * 28, 260, true));
+    const length = route.getTotalLength();
+    const end = route.getPointAtLength(length);
+    const beforeEnd = route.getPointAtLength(length - 1);
+    const endAngle = Math.atan2(end.y - beforeEnd.y, end.x - beforeEnd.x);
+    function draw(item, elapsed) {
+      const progress = clamp((elapsed - item.delay) / item.duration);
+      item.path.style.strokeDashoffset = item.length * (1 - progress);
+      item.path.style.opacity = progress > 0 ? '1' : '0';
+      if (progress > 0 && progress < 1) {
+        const point = item.path.getPointAtLength(item.length * progress);
+        item.tip.setAttribute('cx', point.x);
+        item.tip.setAttribute('cy', point.y);
+        item.tip.setAttribute('opacity', Math.min(1, progress * 12, (1 - progress) * 12));
+      } else item.tip.setAttribute('opacity', '0');
+    }
+    function paint(elapsed) {
+      outlines.forEach(item => draw(item, elapsed));
+      nameOutlines.forEach(item => draw(item, elapsed));
+      const fill = smooth((elapsed - 1510) / 440);
+      mark.setAttribute('opacity', fill);
+      const sheen = document.getElementById('introFinishLight');
+      sheen.setAttribute('transform', `translate(${400 + fill * 800} 0)`);
+      sheen.setAttribute('opacity', String(Math.sin(fill * Math.PI) * .3));
+      outline.setAttribute('opacity', 1 - fill * .88);
+      glyphs.forEach((glyph, i) => {
+        const nameFill = smooth((elapsed - 2600 - i * 8) / 220);
+        glyph.querySelector('.intro-name-fill').style.opacity = nameFill;
+        glyph.querySelector('.intro-name-outline').style.strokeOpacity = 1 - nameFill * .9;
+      });
+      // Original star route, duration, easing, and trail are preserved.
+      const progress = clamp((elapsed - 500) / 1700);
+      const eased = 1 - Math.pow(1 - progress, 2.4);
+      const distance = eased * length;
+      const point = route.getPointAtLength(distance);
+      const ahead = route.getPointAtLength(Math.min(length, distance + 1));
+      const behind = route.getPointAtLength(Math.max(0, distance - 1));
+      const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) - endAngle) * 180 / Math.PI;
+      const visible = Math.min(1, progress / .12);
+      const ruleX = 290 + eased * 935;
+      const settle = Math.max(0, (progress - .72) / .28);
+
+      traces.forEach(trace => {
+        trace.style.strokeDashoffset = 1 - eased;
+        trace.style.opacity = visible;
+      });
+      nameLight.setAttribute('gradientTransform', `translate(${ruleX - 20 + settle * 130} 0)`);
+      orbitLight.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle})`);
+      orbitLight.setAttribute('opacity', String(visible));
+      ruleLight.setAttribute('transform', `translate(${ruleX} 727)`);
+      ruleLight.setAttribute('opacity', String(visible));
+      screen.dataset.introTime = String(Math.round(elapsed));
+    }
+
+    function dockMark() {
+      if (complete) return;
+      const mark = document.getElementById('introMarkVisible');
+      const wordmark = document.getElementById('navMarkArtwork');
+      if (!mark || !wordmark) { skip(); return; }
+      // Measure both ends in viewport coordinates; no guessed navbar offsets.
+      const bounds = mark.getBoundingClientRect();
+      const artwork = mark.getBBox();
+      root.classList.add('intro-leaving');
+      const target = wordmark.getBoundingClientRect();
+      const scale = Math.min(target.width / bounds.width, target.height / bounds.height);
+      const dx = target.left + target.width / 2 - (bounds.left + bounds.width / 2);
+      const dy = target.top + target.height / 2 - (bounds.top + bounds.height / 2);
+      flyer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      flyer.classList.add('intro-flyer');
+      flyer.setAttribute('aria-hidden', 'true');
+      flyer.setAttribute('viewBox', `${artwork.x} ${artwork.y} ${artwork.width} ${artwork.height}`);
+      Object.assign(flyer.style, { left: `${bounds.left}px`, top: `${bounds.top}px`, width: `${bounds.width}px`, height: `${bounds.height}px` });
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#introMarkArtwork');
+      flyer.appendChild(use);
+      document.body.appendChild(flyer);
+      const flight = { progress: 0 };
+      timeline.to(flight, { progress: 1, duration: 1.1, ease: bezier(.65, 0, .25, 1),
+        onUpdate: () => {
+          const p = flight.progress;
+          flyer.style.transform = `translate(${dx*p}px, ${dy*p}px) scale(${1+(scale-1)*p})`;
+        }
+      }, 3.34);
+      const artworkGroups = [...screen.querySelectorAll('.intro-logo > g:not(#introOrbitLight)')];
+      artworkGroups.forEach(rememberOpacity);
+      timeline.to(artworkGroups, { opacity: 0, duration: .5, ease: bezier(.25, .1, .25, 1) }, 3.34);
+      timeline.to(rememberOpacity(screen), { opacity: 0, duration: .65, ease: bezier(.42, 0, .58, 1) }, 3.34);
+      const navMark = rememberOpacity(wordmark.closest('.wordmark'));
+      timeline.set(navMark, { opacity: 0 }, 3.34);
+      timeline.to(navMark, { opacity: 1, duration: .2112, ease: 'none' }, 4.0888);
+      root.classList.remove('intro-pending');
+      root.classList.add('intro-revealing');
+      const matrix = screen.querySelector('.intro-logo').getScreenCTM();
+      if (matrix && window.PortfolioJourney) {
+        // Pass the original C's exact screen coordinates to the shared ribbon.
+        // The logo keeps its existing docking flight while this star continues.
+        const project = (x, y) => {
+          const point = new DOMPoint(x, y).matrixTransform(matrix);
+          return { x: point.x, y: point.y };
+        };
+        window.PortfolioJourney.start({
+          arc: [[950,540],[820,686],[633,666],[570,515],
+            [548,462],[592,394],[649,342],[762,238],[895,230],[1015,280]].map(([x,y]) => project(x,y)),
+          scale: Math.hypot(matrix.a, matrix.b), matrix: [matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f],
+          width: innerWidth, height: innerHeight
+        }, timeline, 3.34);
+      }
+    }
+
+    paint(0);
+    const clock = { elapsed: 0 };
+    timeline = gsap.timeline({ paused: true, onComplete: releaseControls });
+    timeline.to(clock, { elapsed: 3050, duration: 3.05, ease: 'none', onUpdate: () => paint(clock.elapsed) }, .08);
+    // The 210ms artwork hold, docking flight, hero handoff and splash release
+    // all share this clock. Hiding the splash does not stop the hero sequence.
+    timeline.call(dockMark, [], 3.34);
+    timeline.call(finish, [], 4.44);
+    if (!document.hidden) timeline.play(0);
+  }, { once: true });
+})();

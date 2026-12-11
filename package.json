@@ -1,0 +1,32 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "John Paul Hoquiton portfolio; React Bits LaserFlow is bundled for the About card",
+  "scripts": {
+    "build:laser-flow": "esbuild js/laser-flow-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=js/laser-flow.bundle.js",
+    "build:stack-crystal": "esbuild js/stack-crystal-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=js/stack-crystal.bundle.js",
+    "build:contact-lanyard": "esbuild js/contact-lanyard-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=js/contact-lanyard.bundle.js",
+    "build:certificates": "esbuild js/certificates-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=js/certificates.bundle.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JohnPaul010505/portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JohnPaul010505/portfolio/issues"
+  },
+  "homepage": "https://github.com/JohnPaul010505/portfolio#readme",
+  "dependencies": {
+    "ogl": "^1.0.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}

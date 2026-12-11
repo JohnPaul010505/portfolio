@@ -1,0 +1,178 @@
+/* About is a single lighting environment: Laser Flow spans the section and
+   uses the identity card as its landing surface. */
+.about-section{
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:clamp(680px,86svh,900px);
+  overflow:hidden;
+  isolation:isolate;
+  padding-block:clamp(112px,13vh,160px) clamp(88px,9vh,124px);
+  background:
+    radial-gradient(circle at 10% 18%,#a9d3f18a 0 1px,transparent 1.6px),
+    radial-gradient(circle at 31% 72%,#c6e3ff70 0 1px,transparent 1.6px),
+    radial-gradient(circle at 58% 14%,#b8d9f080 0 1px,transparent 1.6px),
+    radial-gradient(circle at 91% 26%,#b9dcfa80 0 1px,transparent 1.6px),
+    radial-gradient(circle at 83% 82%,#b4d8f16b 0 1px,transparent 1.6px),
+    radial-gradient(ellipse at 78% 48%,#1b354d8c,transparent 48%),
+    radial-gradient(ellipse at 8% 14%,#172a3c70,transparent 43%),
+    linear-gradient(120deg,#090e14 8%,#101a24 68%,#0a0d12);
+}
+#about{scroll-margin-top:-110px}
+
+html[data-theme="light"] .about-section{
+  background:
+    radial-gradient(circle at 10% 18%,#c28a4380 0 1px,transparent 1.6px),
+    radial-gradient(circle at 31% 72%,#c8985680 0 1px,transparent 1.6px),
+    radial-gradient(circle at 58% 14%,#d3a15d8a 0 1px,transparent 1.6px),
+    radial-gradient(circle at 91% 26%,#d2a35b80 0 1px,transparent 1.6px),
+    radial-gradient(circle at 83% 82%,#c5924e70 0 1px,transparent 1.6px),
+    radial-gradient(ellipse at 78% 48%,#ffdda454,transparent 48%),
+    radial-gradient(ellipse at 50% 100%,#ffd28b52,transparent 53%),
+    linear-gradient(120deg,#fbf7ef 8%,#faf2e5 68%,#fbf7ef);
+}
+
+.about-laser-mount{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,.58) 38%,#000 69%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,.58) 38%,#000 69%);
+}
+.about-laser-canvas,
+.about-laser-canvas canvas{
+  position:absolute!important;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.about-layout{
+  position:relative;
+  z-index:1;
+  width:min(calc(100% - var(--pad) - var(--pad)),1120px);
+  grid-template-columns:minmax(0,1.22fr) minmax(300px,.88fr);
+  align-items:center;
+  gap:clamp(44px,6vw,88px);
+}
+.about-statement{min-width:0}
+.about-statement .eyebrow{margin-bottom:clamp(18px,2vw,26px)}
+.about-statement h2{
+  max-width:100%;
+  font-size:clamp(42px,4.5vw,72px);
+  line-height:.92;
+  text-wrap:balance;
+}
+.about-body{
+  max-width:62ch;
+  margin:clamp(20px,2.1vw,28px) 0 21px;
+  line-height:1.76;
+}
+.about-skills{row-gap:9px}
+.id-card-wrap{
+  width:min(100%,420px);
+  max-width:420px;
+  justify-self:center;
+  perspective:none;
+}
+
+/* Keep the existing field-note card quiet and steady beneath the light. */
+#about .id-card-wrap .id-card,
+#about .id-card-wrap:hover .id-card{
+  z-index:1;
+  transform:none;
+  transition:none;
+  border-color:#c2d8e314;
+  border-radius:9px;
+  background:linear-gradient(145deg,#17232db8,#111920ad 72%,#16212ab8);
+  box-shadow:0 14px 42px #00000016;
+}
+#about .id-card::after{display:none}
+#about .id-card-rule{background:#ffffff16}
+.id-card-caption{
+  position:relative;
+  z-index:1;
+  margin:16px 0 0;
+  text-align:center;
+  color:#e7f0f8;
+  line-height:1.6;
+  text-wrap:balance;
+  text-shadow:0 1px 7px #06101de6,0 0 16px #06101dc2;
+}
+html[data-theme="light"] #about .id-card-wrap .id-card,
+html[data-theme="light"] #about .id-card-wrap:hover .id-card{
+  color:#302a23;
+  --accent:#ad460b;
+  border-color:#765e3b18;
+  background:linear-gradient(145deg,#fffaf0c9,#f8f0e1a8 72%,#fff9ecc2);
+  box-shadow:0 14px 38px #76582b0d;
+}
+html[data-theme="light"] #about .id-card-top,
+html[data-theme="light"] #about .id-card-bottom{color:#756b5d}
+html[data-theme="light"] #about .id-card-rule{background:#5d4a331a}
+html[data-theme="light"] #about .id-card-role{color:#655b4f}
+html[data-theme="light"] #about .id-card-stamp{border-color:#94724550;color:#73572f}
+html[data-theme="light"] #about .id-card-caption{color:#433a2f;text-shadow:0 1px 8px #fff9}
+
+/* A compact two-column treatment bridges desktop and phone layouts. */
+@media (min-width:768px) and (max-width:1023px){
+  .about-section{
+    min-height:clamp(760px,100svh,900px);
+    padding-block:120px 96px;
+  }
+  .about-layout{
+    width:min(calc(100% - var(--pad) - var(--pad)),900px);
+    grid-template-columns:minmax(0,1fr) minmax(250px,.78fr);
+    gap:clamp(28px,4vw,44px);
+  }
+  .about-statement h2{font-size:clamp(39px,5.2vw,54px)}
+  .about-body{font-size:15px;line-height:1.72}
+  .id-card-wrap{max-width:360px}
+}
+
+/* Phone layout follows the reading order instead of shrinking the columns. */
+@media (max-width:767px){
+  .about-section{
+    display:block;
+    min-height:0;
+    padding-block:clamp(154px,20vh,196px) clamp(136px,30vw,194px);
+  }
+  .about-layout{
+    width:min(calc(100% - var(--pad) - var(--pad)),560px);
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(38px,9vw,58px);
+  }
+  .about-statement .eyebrow{margin-bottom:22px}
+  .about-statement h2{
+    max-width:100%;
+    font-size:clamp(43px,11.9vw,78px);
+    line-height:.9;
+    text-wrap:pretty;
+  }
+  .about-body{
+    max-width:min(45ch,calc(100% - 24px));
+    margin:clamp(22px,6vw,30px) 0 22px;
+    font-size:clamp(15px,4.15vw,18px);
+    line-height:1.72;
+  }
+  .about-skills{gap:9px}
+  .about-skills span{padding:7px 10px;font-size:11px}
+  .id-card-wrap{width:100%;max-width:520px;justify-self:center}
+  #about .id-card-wrap .id-card,
+  #about .id-card-wrap:hover .id-card{
+    min-height:clamp(248px,68vw,316px);
+    padding:clamp(20px,5.4vw,30px);
+  }
+  .id-card-mark{font-size:clamp(58px,13vw,78px)}
+  .id-card-name{font-size:clamp(21px,5.8vw,27px)}
+  .id-card-caption{margin-top:17px;font-size:clamp(11px,3vw,13px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .about-laser-canvas{animation:none!important}
+}
