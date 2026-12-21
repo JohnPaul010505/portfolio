@@ -50,6 +50,14 @@
 .gallery-platforms button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
 .gallery-controls button:disabled{opacity:.3;cursor:default}
 
+/* Repository links stay with the selected case study, alongside its live demo. */
+#caseDialog .dialog-project-links{display:flex;align-items:center;flex-wrap:wrap;gap:16px;grid-column:1/-1;margin-top:18px}
+#caseDialog .dialog-project-links .dialog-live-link{margin:0}
+.dialog-repository-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--text);transition:color .2s,border-color .2s,background-color .2s}
+.dialog-repository-link svg{width:22px;height:22px;fill:currentColor}
+.dialog-repository-link:hover{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.dialog-repository-link[hidden]{display:none}
+
 /* The CV shares the case-study shell; the original PDF remains one click away. */
 .hero-socials{flex-wrap:wrap;gap:10px;margin-top:24px}
 .hero-socials .button{font-size:13px;transition:transform .25s var(--motion),border-color .2s,color .2s}

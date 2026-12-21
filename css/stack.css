@@ -1,19 +1,51 @@
 /* One orbital diagram. Its movement is driven by the shared journey clock. */
 .stack-section{
+  --bg:#071019;
+  --text:#edf4fa;
+  --muted:#afbfce;
+  --accent:#a8cae6;
+  --line:#809fbb30;
   position:relative;
   isolation:isolate;
   padding-block:clamp(96px,9vw,142px);
   overflow:hidden;
-  background:radial-gradient(ellipse at 75% 43%,#152d4a66,transparent 57%),var(--bg);
+  color:var(--text);
+  color-scheme:dark;
+  background:
+    radial-gradient(ellipse at 73% 43%,#18334c9c,transparent 53%),
+    radial-gradient(ellipse at 48% 105%,#173c5566,transparent 55%),
+    linear-gradient(125deg,#050b12 8%,#09141f 60%,#060d15);
 }
-.stack-stars{position:absolute;inset:0;width:100%;height:100%;color:#b8d6f5;opacity:.42;pointer-events:none;z-index:-1}
+.stack-section::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 81% 21%,#5996ba12,transparent 32%),
+    radial-gradient(ellipse at 54% 73%,#3675a315,transparent 44%),
+    radial-gradient(ellipse at 22% 46%,#050b12a6,transparent 44%);
+}
+.stack-stars{position:absolute;inset:0;width:100%;height:100%;color:#b8d6f5;opacity:.5;pointer-events:none;z-index:-1}
 .stack-horizon{
   position:absolute;z-index:-1;pointer-events:none;
-  left:-20%;bottom:-285px;width:155%;height:380px;
-  border-top:1px solid #8dc5f86b;border-radius:50%;
-  transform:rotate(-7deg);
-  background:radial-gradient(ellipse at 58% 0%,#43678c35,transparent 44%),#070b11;
-  box-shadow:0 -16px 54px #70b5f20d,0 -2px 12px #8bcfff18;
+  left:-15%;bottom:-318px;width:140%;height:420px;
+  border-top:1px solid #abd9f69e;border-radius:50%;
+  transform:rotate(-4deg);
+  background:
+    radial-gradient(ellipse at 56% 0%,#79b6d84d,transparent 35%),
+    radial-gradient(ellipse at 27% 16%,#31526b63,transparent 31%),
+    linear-gradient(180deg,#12283b,#08131f 28%,#040a11 65%);
+  box-shadow:0 -2px 9px #b7e4ff42,0 -12px 38px #5aabe42b,0 -35px 85px #3079b01c,inset 0 8px 22px #a3d8f51a;
+}
+.stack-horizon::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    repeating-radial-gradient(ellipse at 45% -80%,transparent 0 29px,#91bddc09 31px 33px,transparent 37px 67px),
+    radial-gradient(ellipse at 68% 12%,#78a9c31c,transparent 29%);
+  mask-image:linear-gradient(#000,transparent 45%);
+}
+.stack-horizon::after{
+  content:"";position:absolute;left:39%;top:-2px;width:30%;height:2px;border-radius:50%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#d4edffb3,transparent);
+  box-shadow:0 0 15px 3px #82c8f245;
 }
 .stack-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.85fr);align-items:center;gap:clamp(36px,4vw,64px)}
 .stack-copy{position:relative;z-index:2;min-width:0}
@@ -60,18 +92,48 @@
 .stack-satellite[data-stack-index="5"]{--stack-x:calc(20.2588cqw - 5cqh);--stack-y:calc(26.49cqh + 6.321cqw)}
 .stack-satellite[data-stack-index="6"]{--stack-x:calc(50cqw - 7.07cqh);--stack-y:16.74cqh}
 .stack-satellite[data-stack-index="7"]{--stack-x:calc(79.7412cqw - 5cqh);--stack-y:calc(26.49cqh - 6.321cqw)}
-/* A daylight solar system: the same orbit and clock, a warmer material palette. */
+/* One landscape and composition, with a warm daylight palette in light mode. */
 html[data-theme="light"] .stack-section{
-  background:radial-gradient(ellipse at 74% 48%,#ffda8b27,transparent 48%),
-    radial-gradient(ellipse at 55% 100%,#ffcd7c42,transparent 48%),#fbf7ef;
+  --bg:#fbf7ef;
+  --text:#302c27;
+  --muted:#625b50;
+  --accent:#ad460b;
+  --line:#a78b6138;
+  color-scheme:light;
+  background:
+    radial-gradient(ellipse at 73% 43%,#dbb86d30,transparent 53%),
+    radial-gradient(ellipse at 48% 105%,#c8b49329,transparent 55%),
+    linear-gradient(125deg,#fbf7ef 8%,#f6f0e5 60%,#eee5d6);
 }
-html[data-theme="light"] .stack-stars{color:#bb7c28;opacity:.47}
-html[data-theme="light"] .stack-orbit::before{background:radial-gradient(ellipse,#ffcf6b45 0%,#ffdc9d17 46%,transparent 70%)}
+html[data-theme="light"] .stack-section::before{
+  background:
+    radial-gradient(ellipse at 81% 21%,#bd976718,transparent 32%),
+    radial-gradient(ellipse at 54% 73%,#d1a15a14,transparent 44%),
+    radial-gradient(ellipse at 22% 46%,#fffdf58c,transparent 44%);
+}
+html[data-theme="light"] .stack-stars{color:#9d6b35}
+html[data-theme="light"] .stack-horizon{
+  border-top-color:#c5a45f9e;
+  background:
+    radial-gradient(ellipse at 56% 0%,#ffe9ad80,transparent 35%),
+    radial-gradient(ellipse at 27% 16%,#c5ae8863,transparent 31%),
+    linear-gradient(180deg,#e8d9bf,#d1c1a8 28%,#aea18d 65%);
+  box-shadow:0 -2px 9px #fff4ce66,0 -12px 38px #d8b46930,0 -35px 85px #c59d541c,inset 0 8px 22px #fff4d64d;
+}
+html[data-theme="light"] .stack-horizon::before{
+  background:
+    repeating-radial-gradient(ellipse at 45% -80%,transparent 0 29px,#fff7df70 31px 33px,transparent 37px 67px),
+    radial-gradient(ellipse at 68% 12%,#f3ddb34a,transparent 29%);
+}
+html[data-theme="light"] .stack-horizon::after{
+  background:linear-gradient(90deg,transparent,#fff8df,transparent);
+  box-shadow:0 0 15px 3px #e8c97945;
+}
+html[data-theme="light"] .stack-orbit::before{background:radial-gradient(ellipse,#d5a74326 0%,#d1b06b13 42%,transparent 68%)}
 html[data-theme="light"] .stack-orbit-line{stroke:#d9a229a6}
 html[data-theme="light"] .stack-orbit-filament{stroke:#f0c36080}
 html[data-theme="light"] .stack-orbit-echo{stroke:#c7933654}
-html[data-theme="light"] .stack-satellite-category{color:#6a5843;text-shadow:0 1px 4px #fffdf3}
-html[data-theme="light"] .stack-satellite-name{text-shadow:0 1px 5px #fffdf5}
+html[data-theme="light"] .stack-satellite-category{color:var(--muted)}
 html[data-theme="light"] .stack-satellite .stack-logo{filter:drop-shadow(0 3px 4px #80531816)}
 html[data-theme="light"] .stack-emblem{background:linear-gradient(145deg,#fff,#fffaf2);border-color:#e5d9c9;box-shadow:inset 0 1px 2px #fff,0 8px 18px #78582e22,0 2px 4px #78582e12}
 html[data-theme="light"] .stack-core{
@@ -82,16 +144,6 @@ html[data-theme="light"] .stack-core{
 html[data-theme="light"] .stack-core::before{inset:-5%;border-color:#efba4c59;transform:none;box-shadow:0 0 12px #ffe4a34d}
 html[data-theme="light"] .stack-core span{z-index:2;color:#3b2b12;text-shadow:0 1px 5px #fff2ac,0 0 15px #ffe69ab3}
 html[data-theme="light"] .stack-core em{color:#63360a}
-html[data-theme="light"] .stack-horizon{
-  left:-14%;width:142%;bottom:-300px;height:410px;transform:rotate(-3deg);
-  border-top:2px solid #fff9df;
-  background:radial-gradient(ellipse at 53% 0%,#fffce5 0%,#f7d89e80 16%,transparent 48%),
-    radial-gradient(ellipse at 17% 9%,#fff6e4 0%,transparent 26%),
-    radial-gradient(ellipse at 78% 25%,#eadac2 0%,transparent 38%),linear-gradient(#eadfce,#c8c4bc 70%);
-  box-shadow:0 -3px 10px #fff8ce,0 -11px 38px #ffc95688,0 -28px 85px #ffdf9a50,inset 0 13px 30px #fff9e680;
-}
-html[data-theme="light"] .stack-horizon::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-radial-gradient(ellipse at 42% -60%,transparent 0 15px,#fff5dd55 18px 22px,transparent 30px 52px);opacity:.7;pointer-events:none}
-html[data-theme="light"] .stack-horizon::after{content:"";position:absolute;left:35%;top:-24px;width:33%;height:60px;border-radius:50%;background:#fffbe1;filter:blur(24px);opacity:.8;pointer-events:none}
 @media(min-width:801px){.stack-section{min-height:min(820px,100svh);display:grid;align-items:center}}
 @media(max-width:1100px){
   .stack-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.65fr);gap:36px}
@@ -113,7 +165,7 @@ html[data-theme="light"] .stack-horizon::after{content:"";position:absolute;left
   .stack-core span{font-size:clamp(20px,3.7vw,28px)}
   .stack-satellite .stack-logo{width:39px;height:39px}
   .stack-emblem{border-radius:14px}
-  .stack-horizon{bottom:-300px;left:-60%;width:230%}
+  .stack-horizon{bottom:-350px;left:-55%;width:210%}
 }
 @media(max-width:480px){
   .stack-layout{gap:19px}

@@ -99,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     capstone: {
       eyebrow: 'Desktop web + mobile app \u00b7 Capstone project',
       title: 'Triple J Gym Management',
+      repository: 'https://github.com/JohnPaul010505/capstsh.git',
       layout: 'desktop',
       description: 'Triple J is one gym management app with a desktop administration website and mobile experiences for members and trainers. The web workspace covers check-ins, attendance, memberships, reporting, feedback, and gym insights. The mobile screens begin with sign-in, then show member views followed by the trainer check-in and profile views.',
       tags: ['Web application', 'Member app', 'Trainer app', 'QR check-in', 'Reports'],
@@ -129,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scheduling: {
       eyebrow: 'Desktop web + mobile \u00b7 Hackathon project',
       title: 'Global Reciprocal College Scheduling',
+      repository: 'https://github.com/JohnPaul010505/amcfinals.git',
       layout: 'desktop',
       description: 'A cross-platform scheduling application built with Flutter, Supabase, and Firebase. Teachers can view today’s classes, find available rooms, browse assigned subjects, check their weekly schedule, and receive updates. A built-in messaging feature helps teachers contact admin about absences, changes, and conflicts.',
       tags: ['Flutter', 'Dart', 'Supabase', 'Firebase'],
@@ -151,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     expenses: {
       eyebrow: 'Mobile app · Personal finance',
       title: 'Personal Expense Tracker',
+      repository: 'https://github.com/JohnPaul010505/14.git',
       description: 'A personal finance and journaling app for tracking spending, setting a monthly budget, and reviewing daily entries. The screens bring expense categories, calendar views, mood insights, and spending alerts into one place.',
       tags: ['Flutter', 'Dart', 'Firebase'],
       slides: [
@@ -169,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     products: {
       eyebrow: 'Mobile screens · Inventory utility',
       title: 'Product Tracker',
+      repository: 'https://github.com/JohnPaul010505/Product_trackerV2.git',
       description: 'A personal care inventory tracker that helps keep everyday essentials in stock. Add products, track estimated days remaining, organize a shopping checklist, and get reminders when an item is running low.',
       tags: ['Express', 'Vite.js', 'Supabase'],
       slides: [
@@ -188,6 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryCount = document.getElementById('galleryCount');
   const dialogTags = document.getElementById('dialogTags');
   const liveLink = document.getElementById('dialogLiveLink');
+  const repositoryLink = document.getElementById('dialogRepositoryLink');
   const platforms = document.getElementById('galleryPlatforms');
   const previousSlide = document.getElementById('galleryPrev');
   const nextSlide = document.getElementById('galleryNext');
@@ -309,6 +314,12 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogTags.replaceChildren(...currentCase.tags.map(tag => { const chip = document.createElement('span'); chip.textContent = tag; return chip; }));
     if (currentCase.live) { liveLink.href = currentCase.live; liveLink.hidden = false; }
     else { liveLink.hidden = true; liveLink.removeAttribute('href'); }
+    repositoryLink.hidden = !currentCase.repository;
+    if (currentCase.repository) {
+      repositoryLink.href = currentCase.repository;
+      repositoryLink.setAttribute('aria-label', `View ${currentCase.title} on GitHub (opens in a new tab)`);
+      repositoryLink.title = `View ${currentCase.title} on GitHub`;
+    } else repositoryLink.removeAttribute('href');
     selectPlatform('desktop');
     dialog.showModal();
     dialog.scrollTop = 0;

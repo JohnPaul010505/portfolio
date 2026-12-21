@@ -791,9 +791,10 @@ const Lanyard = ({
     canvas.id = 'contactLanyardCanvas';
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.visibility = 'hidden';
-    // A viewport-sized canvas lets the badge leave its layout slot during drag.
-    // The slot still controls its resting size and position in the Contact flow.
-    document.body.appendChild(canvas);
+    // Keep full-viewport dragging, with the canvas below Contact's text layer.
+    const contactSection = container.closest('.contact-section');
+    const strapAnchor = contactSection?.querySelector('.contact-marquee');
+    (contactSection || document.body).appendChild(canvas);
     container.dataset.webgl = 'ready';
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -816,7 +817,8 @@ const Lanyard = ({
     const backTexture = makeCanvasTexture(backCanvas, anisotropy);
     const strapTexture = makeCanvasTexture(strapCanvas, anisotropy);
     strapTexture.wrapS = THREE.ClampToEdgeWrapping;
-    strapTexture.wrapT = THREE.RepeatWrapping;
+    // Keep one branded panel above the clasp; extend its plain fabric at the top.
+    strapTexture.wrapT = THREE.ClampToEdgeWrapping;
     const grain = buildGrainTexture();
     const weave = buildWeaveTexture();
     const foilUniforms = {
@@ -886,8 +888,9 @@ const Lanyard = ({
     const controls = [];
     const mouth = new THREE.Vector3();
     const tuck = new THREE.Vector3();
+    const anchorLead = new THREE.Vector3();
     const curve = new THREE.CatmullRomCurve3(controls, false, 'centripetal');
-    const view = { width: 1, height: 1, pageLeft: 0, pageTop: 0, screenWidth: 1, screenHeight: 1 };
+    const view = { width: 1, height: 1, pageLeft: 0, pageTop: 0, anchorOffset: 16, screenWidth: 1, screenHeight: 1 };
     let layout = cardLayout('portrait', 0.3);
     let applied = {};
     let strapScale = STRAP_WIDTH;
@@ -952,9 +955,8 @@ const Lanyard = ({
       foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-      // Keep the attachment below the Contact copy now that the canvas no
-      // longer clips the portion above the layout slot.
-      const anchorY = viewHeight / 2 - viewHeight * 16 / view.height;
+      // Extend the actual simulated strap to the divider without moving the badge.
+      const anchorY = viewHeight / 2 - viewHeight * view.anchorOffset / view.height;
       const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
       sim.anchor.set(anchorX, anchorY, 0);
@@ -981,7 +983,7 @@ const Lanyard = ({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${view.anchorOffset}`;
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
@@ -1068,7 +1070,11 @@ const Lanyard = ({
       mouth.copy(hang).addScaledVector(axis, reach);
       tuck.copy(hang).addScaledVector(axis, EYELET_RADIUS + CLAMP_BODY * 0.35);
       controls.length = 0;
-      for (let i = 0; i <= guide; i++) controls.push(sim.nodes[i]);
+      // A short vertical lead keeps the fabric seated in the horizontal divider.
+      const leadLength = Math.min(strapScale * 0.65, sim.rest * 0.25);
+      anchorLead.copy(sim.anchor).y -= leadLength;
+      controls.push(sim.nodes[0], anchorLead);
+      for (let i = 1; i <= guide; i++) controls.push(sim.nodes[i]);
       controls.push(mouth, tuck);
       curve.updateArcLengths();
       for (let i = 0; i < SAMPLES; i++) curve.getPointAt(i / (SAMPLES - 1), points[i]);
@@ -1094,6 +1100,8 @@ const Lanyard = ({
         const angle = -sim.twist * Math.pow(Math.min(1, i / (SAMPLES - 1) / held), 1.3);
         facing.crossVectors(tangent, side);
         across.copy(side).multiplyScalar(Math.cos(angle)).addScaledVector(facing, Math.sin(angle));
+        const rootBlend = THREE.MathUtils.smoothstep(i / (SAMPLES - 1) * length, 0, leadLength);
+        across.lerp(scratch.a.set(1, 0, 0), 1 - rootBlend).normalize();
         facing.crossVectors(tangent, across);
         const p = points[i];
         const v = (1 - i / (SAMPLES - 1)) * repeats;
@@ -1319,6 +1327,7 @@ const Lanyard = ({
       const rect = container.getBoundingClientRect();
       view.pageLeft = rect.left + window.scrollX;
       view.pageTop = rect.top + window.scrollY;
+      view.anchorOffset = strapAnchor ? strapAnchor.getBoundingClientRect().bottom - rect.top : 16;
       view.screenWidth = document.documentElement.clientWidth;
       view.screenHeight = window.innerHeight;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, clamp(settingsRef.current.pixelRatio, 1, 2)));
@@ -1329,6 +1338,8 @@ const Lanyard = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
+    if (strapAnchor) resizeObserver.observe(strapAnchor);
+    if (contactSection) resizeObserver.observe(contactSection.querySelector('.contact-content'));
     resizeObserver.observe(document.querySelector('main') || document.body);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;

@@ -1,0 +1,89 @@
+/* Keep the existing pill's layout; only its inline size changes. */
+.nav-shell {
+  --nav-duration: 420ms;
+  --nav-ease: cubic-bezier(.4, 0, .2, 1);
+  position: relative;
+}
+
+.nav-toggle {
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  flex: 0 0 auto;
+}
+
+.nav-controls > * { flex-shrink: 0; }
+
+.nav-shell[data-nav-ready] {
+  width: var(--nav-expanded-width);
+  transition: width var(--nav-duration) var(--nav-ease),
+    padding var(--nav-duration) var(--nav-ease),
+    gap var(--nav-duration) var(--nav-ease),
+    border-color var(--nav-duration), box-shadow var(--nav-duration);
+}
+
+.nav-shell[data-nav-ready] .nav-controls {
+  width: var(--nav-controls-width);
+  opacity: 1;
+  transform: none;
+  transform-origin: left center;
+  transition: width var(--nav-duration) var(--nav-ease),
+    opacity 240ms ease 100ms, transform var(--nav-duration) var(--nav-ease),
+    visibility 0s;
+}
+
+.nav-toggle .nav-logo { transition: filter var(--nav-duration) ease; }
+
+/* At rest, let CSS handle responsive sizing immediately without waiting for JS. */
+.nav-shell[data-nav-expanded="true"]:not([data-nav-moving]) { width: max-content; }
+.nav-shell[data-nav-expanded="true"]:not([data-nav-moving]) .nav-controls { width: max-content; }
+
+.nav-shell[data-nav-expanded="false"] {
+  width: var(--nav-compact-width);
+  padding-inline: 16px;
+  gap: 0;
+  border-color: color-mix(in srgb, #9ccdec 35%, var(--line));
+  box-shadow: 0 8px 35px #00000014, 0 0 22px #87cfff16, inset 0 0 12px #87cfff08;
+}
+
+.nav-shell[data-nav-expanded="false"] .nav-controls {
+  width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-8px) scale(.97);
+  transition: width var(--nav-duration) var(--nav-ease),
+    opacity 170ms ease, transform var(--nav-duration) var(--nav-ease),
+    visibility 0s 170ms;
+}
+
+.nav-shell[data-nav-expanded="false"] .nav-logo {
+  filter: drop-shadow(0 0 6px #b4e1ff70);
+}
+
+/* Clip the folding controls only during motion. The mobile dropdown stays free. */
+.nav-shell[data-nav-moving] { overflow: clip; }
+.nav-shell[data-nav-moving] .nav-controls { pointer-events: none; }
+.nav-shell[data-nav-measuring],
+.nav-shell[data-nav-measuring] .nav-controls { transition: none !important; }
+.nav-shell[data-nav-measuring][data-nav-expanded="true"] { width: max-content; }
+.nav-shell[data-nav-measuring][data-nav-expanded="true"] .nav-controls { width: max-content; }
+
+@media (max-width: 700px) {
+  .nav-controls { gap: 5px; }
+  .nav-shell[data-nav-expanded="true"]:not([data-nav-moving]) { width: calc(100% - 24px); }
+  .nav-shell[data-nav-measuring][data-nav-expanded="true"] { width: calc(100% - 24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-shell, .nav-controls, .nav-toggle .nav-logo { transition: none !important; }
+}

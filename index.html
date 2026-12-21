@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="js/contact-lanyard.bundle.css">
   <link rel="stylesheet" href="js/certificates.bundle.css">
   <link rel="stylesheet" href="css/certificates.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/theme-switch.css">
 </head>
 <body>
   <section class="intro-screen" id="introScreen" aria-label="John Paul Hoquiton portfolio introduction">
@@ -277,7 +279,7 @@
 
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
-      <a class="wordmark" href="#home" aria-label="John Paul Hoquiton, home"><svg class="nav-logo" viewBox="424 342 714 212" aria-hidden="true" focusable="false"><defs><linearGradient id="navSilver" x1="0" y1="0" x2=".35" y2="1">
+      <button class="wordmark nav-toggle" id="navToggle" type="button" aria-label="Minimize navigation" aria-expanded="true" aria-controls="navControls" title="Minimize navigation"><svg class="nav-logo" viewBox="424 342 714 212" aria-hidden="true" focusable="false"><defs><linearGradient id="navSilver" x1="0" y1="0" x2=".35" y2="1">
           <stop stop-color="#e8e1ec"/><stop offset=".45" stop-color="#fffdfd"/><stop offset=".72" stop-color="#f0edf1"/><stop offset="1" stop-color="#ded9e0"/>
         </linearGradient><linearGradient id="navAccent" x1="0" y1="1" x2=".6" y2="0">
           <stop stop-color="#4a77a4"/><stop offset=".5" stop-color="#6b94bd"/><stop offset="1" stop-color="#acc2d9"/>
@@ -287,7 +289,8 @@
         <path class="nav-accent-shadow" d="M1086 350H1138L1113 410 1053 426Z" fill="#263d54"/>
         <path class="nav-accent" d="M1086 350H1138L1113 410 1056 420Z" fill="url(#navAccent)"/>
         <path d="M490 386 531 343H879" fill="none" stroke="#fff" stroke-opacity=".7"/>
-      </g></svg></a>
+      </g></svg></button>
+      <div class="nav-controls" id="navControls">
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation"><span></span><span></span></button>
       <div class="nav-links" id="navLinks">
         <a class="nav-link active" href="#home">Home</a>
@@ -297,7 +300,38 @@
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#certificates">Cert</a>
       </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+      <button class="theme-toggle bb8-toggle" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Dark theme" title="Switch to light theme">
+      <span class="bb8-toggle__container" aria-hidden="true">
+        <span class="bb8-toggle__scenery">
+          <span class="bb8-toggle__star"></span>
+          <span class="bb8-toggle__star"></span>
+          <span class="bb8-toggle__star"></span>
+          <span class="bb8-toggle__star"></span>
+          <span class="bb8-toggle__star"></span>
+          <span class="bb8-toggle__star"></span>
+          <span class="bb8-toggle__star"></span>
+          <span class="tatto-1"></span>
+          <span class="tatto-2"></span>
+          <span class="gomrassen"></span>
+          <span class="hermes"></span>
+          <span class="chenini"></span>
+          <span class="bb8-toggle__cloud"></span>
+          <span class="bb8-toggle__cloud"></span>
+          <span class="bb8-toggle__cloud"></span>
+        </span>
+        <span class="bb8">
+          <span class="bb8__head-container">
+            <span class="bb8__antenna"></span>
+            <span class="bb8__antenna"></span>
+            <span class="bb8__head"></span>
+          </span>
+          <span class="bb8__body"></span>
+        </span>
+        <span class="artificial__hidden">
+          <span class="bb8__shadow"></span>
+        </span>
+      </span>
+    </button>
       <div class="nav-actions" role="group" aria-label="Social links and CV">
         <a class="nav-social" href="https://github.com/JohnPaul010505" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.3.93.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.09v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
@@ -306,6 +340,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12A12 12 0 1 0 10.125 23.855V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.687.235 2.687.235v2.953h-1.514c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.386A12.003 12.003 0 0 0 24 12Z"/></svg>
         </a>
         <a class="nav-contact" id="openCv" href="assets/Hoquiton_CV.pdf" aria-haspopup="dialog" aria-controls="cvDialog">CV <span aria-hidden="true">↗</span></a>
+      </div>
       </div>
     </nav>
   </header>
@@ -477,7 +512,7 @@
   </main>
 
   <dialog class="case-dialog" id="caseDialog" aria-labelledby="dialogTitle">
-    <div class="dialog-shell"><div class="dialog-top"><span class="eyebrow" id="dialogEyebrow">Case study</span><button class="dialog-close" id="dialogClose" type="button" aria-label="Close case study">×</button></div><div class="gallery-platforms" id="galleryPlatforms" role="group" aria-label="Project platform" hidden><button type="button" data-platform="desktop" aria-pressed="true">Desktop web</button><button type="button" data-platform="mobile" aria-pressed="false">Mobile app</button></div><div class="dialog-content"><div class="dialog-gallery"><div class="device-carousel" id="deviceCarousel" role="group" aria-roledescription="carousel" aria-label="Project screens"><button class="gallery-image-button" id="enlargeScreen" type="button" aria-label="Enlarge project screenshot"><img id="dialogImage" src="assets/18.jpg" alt=""><span class="enlarge-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> Enlarge screen</span></button></div><div class="gallery-status" id="galleryStatus" role="status" hidden><span></span><button id="retryScreen" type="button" hidden>Try again</button></div><div class="gallery-controls"><button id="galleryPrev" type="button" aria-label="Previous image">←</button><span id="galleryCount" aria-live="polite">01 / 09</span><button id="galleryNext" type="button" aria-label="Next image">→</button></div><p id="galleryCaption"></p></div><div class="dialog-copy"><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-tags" id="dialogTags"></div><a class="text-link dialog-live-link" id="dialogLiveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit live project <span aria-hidden="true">↗</span></a></div></div></div>
+    <div class="dialog-shell"><div class="dialog-top"><span class="eyebrow" id="dialogEyebrow">Case study</span><button class="dialog-close" id="dialogClose" type="button" aria-label="Close case study">×</button></div><div class="gallery-platforms" id="galleryPlatforms" role="group" aria-label="Project platform" hidden><button type="button" data-platform="desktop" aria-pressed="true">Desktop web</button><button type="button" data-platform="mobile" aria-pressed="false">Mobile app</button></div><div class="dialog-content"><div class="dialog-gallery"><div class="device-carousel" id="deviceCarousel" role="group" aria-roledescription="carousel" aria-label="Project screens"><button class="gallery-image-button" id="enlargeScreen" type="button" aria-label="Enlarge project screenshot"><img id="dialogImage" src="assets/18.jpg" alt=""><span class="enlarge-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> Enlarge screen</span></button></div><div class="gallery-status" id="galleryStatus" role="status" hidden><span></span><button id="retryScreen" type="button" hidden>Try again</button></div><div class="gallery-controls"><button id="galleryPrev" type="button" aria-label="Previous image">←</button><span id="galleryCount" aria-live="polite">01 / 09</span><button id="galleryNext" type="button" aria-label="Next image">→</button></div><p id="galleryCaption"></p></div><div class="dialog-copy"><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-tags" id="dialogTags"></div><div class="dialog-project-links"><a class="dialog-repository-link" id="dialogRepositoryLink" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub (opens in a new tab)" title="View on GitHub" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.3.93.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.09v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a><a class="text-link dialog-live-link" id="dialogLiveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit live project <span aria-hidden="true">↗</span></a></div></div></div></div>
   </dialog>
   <dialog class="screen-dialog" id="screenDialog" aria-labelledby="screenTitle">
     <div class="screen-toolbar"><p id="screenTitle">Project screenshot</p><div><button id="screenActualSize" class="button button-quiet" type="button" aria-pressed="false">Actual size</button><button class="dialog-close" id="screenClose" type="button" aria-label="Close enlarged screenshot">&#215;</button></div></div>
@@ -503,6 +538,7 @@
   <script src="js/journey.js" defer></script>
   <script src="js/atmosphere.js" defer></script>
   <script src="js/devices.js" defer></script>
+  <script src="js/navigation.js" defer></script>
   <script src="js/script.js" defer></script>
   <script src="js/cv.js" defer></script>
   <script src="js/scroll.js" defer></script>

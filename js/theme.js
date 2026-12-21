@@ -18,7 +18,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.getElementById('themeToggle');
-    const icon = button.querySelector('.theme-icon');
     const metaColor = document.querySelector('meta[name="theme-color"]');
     const portraitPhoto = document.getElementById('portraitPhoto');
     const sunglasses = [...document.querySelectorAll('.portrait-sunglasses')];
@@ -28,9 +27,8 @@
       root.dataset.theme = theme;
       const isLight = theme === 'light';
       const label = `Switch to ${isLight ? 'dark' : 'light'} theme`;
-      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-checked', String(!isLight));
       button.title = label;
-      icon.textContent = isLight ? '\u263e' : '\u263c';
       metaColor.content = isLight ? '#fbf7ef' : '#0a0a0b';
       portraitPhoto.alt = `Portrait of John Paul Hoquiton${isLight ? ' wearing black sunglasses' : ''}`;
       // Canvas pixels must be repainted before the new snapshot is captured.
@@ -84,10 +82,6 @@
           pseudoElement: '::view-transition-new(root)',
           fill: 'both'
         });
-        icon.animate([
-          { transform: 'rotate(-90deg) scale(.7)' },
-          { transform: 'rotate(0deg) scale(1)' }
-        ], { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
         await reveal.finished;
         await settled;
       } catch {
