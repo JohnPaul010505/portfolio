@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "John Paul Hoquiton portfolio; React Bits LaserFlow is bundled for the About card",
   "scripts": {
+    "build:styles": "esbuild css/site.css --bundle --minify --external:*.svg --external:*.png --external:*.jpg --external:*.webp --external:*.woff2 --outfile=css/site.bundle.css",
     "build:laser-flow": "esbuild js/laser-flow-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=js/laser-flow.bundle.js",
     "build:stack-crystal": "esbuild js/stack-crystal-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=js/stack-crystal.bundle.js",
     "build:contact-lanyard": "esbuild js/contact-lanyard-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=js/contact-lanyard.bundle.js",

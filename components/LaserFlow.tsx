@@ -77,6 +77,7 @@ precision highp float;
 out vec4 outColor;
 uniform vec2 uResolution;
 uniform float uDpr;
+uniform float uDetail;
 uniform float uScale;
 uniform float uTime;
 uniform float uBeamX;
@@ -131,6 +132,7 @@ float fbm(vec2 p) {
   float a = 0.5;
   mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
   for (int i = 0; i < 5; i++) {
+    if (float(i) >= uDetail) break;
     v += a * noise(p);
     p = m * p;
     a *= 0.5;
@@ -580,6 +582,7 @@ export const LaserFlow = ({
       uniforms = locate(gl, program, [
         'uResolution',
         'uDpr',
+        'uDetail',
         'uScale',
         'uTime',
         'uBeamX',
@@ -622,7 +625,9 @@ export const LaserFlow = ({
     probe.width = 1;
     probe.height = 1;
     const probeContext = probe.getContext('2d', { willReadFrequently: true });
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduce = motion.matches;
+    const quality = () => (window as any).PortfolioPerformance?.quality || 'full';
     const state = {
       time: 0,
       introTime: settingsRef.current.intro && !reduce ? 0 : INTRO_END,
@@ -643,6 +648,7 @@ export const LaserFlow = ({
     };
     let raf = 0;
     let last = 0;
+    let resolutionScale = 1, slowFrames = 0;
     let visible = true;
     let alive = true;
 
@@ -742,7 +748,10 @@ export const LaserFlow = ({
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
       const s = settingsRef.current;
-      const baseDpr = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const tier = quality();
+      const budget = (tier === 'full' ? Infinity : tier === 'low' ? 140000 : 300000) * resolutionScale * resolutionScale;
+      const baseDpr = Math.min(s.dpr || window.devicePixelRatio || 1, tier === 'full' ? 2 : 1,
+        Math.sqrt(budget / (width * height)));
       const longest = Math.max(width, height) * baseDpr;
       const ratio = longest > MAX_RENDER_DIM ? (baseDpr * MAX_RENDER_DIM) / longest : baseDpr;
       const pixelWidth = Math.max(1, Math.round(width * ratio));
@@ -824,6 +833,7 @@ export const LaserFlow = ({
       gl.useProgram(program);
       gl.uniform2f(uniforms.uResolution, width, height);
       gl.uniform1f(uniforms.uDpr, state.ratio);
+      gl.uniform1f(uniforms.uDetail, quality() === 'full' ? 5 : 3);
       gl.uniform1f(uniforms.uScale, scale);
       gl.uniform1f(uniforms.uTime, state.time);
       gl.uniform1f(uniforms.uBeamX, beamX);
@@ -863,6 +873,15 @@ export const LaserFlow = ({
     const frame = (now: number) => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
+      if (quality() !== 'full' && last && now - last < 32) { raf = requestAnimationFrame(frame); return; }
+      if (quality() !== 'full' && last && ready) {
+        slowFrames = now - last > 48 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames >= 12 && resolutionScale > .45) {
+          resolutionScale = Math.max(.45, resolutionScale * .8);
+          slowFrames = 0;
+          resize();
+        }
+      }
       if (!ready) {
         if (!gl.isContextLost() && !linked()) {
           raf = requestAnimationFrame(frame);
@@ -933,6 +952,7 @@ export const LaserFlow = ({
       if (document.hidden) { cancelAnimationFrame(raf); raf = 0; return; }
       wake();
     };
+    const onQuality = () => { reduce = motion.matches; resize(); last = 0; wake(); };
     const onLayout = () => {
       if (!alive) return;
       state.layoutDirty = true;
@@ -946,7 +966,7 @@ export const LaserFlow = ({
       if (visible) {
         last = 0;
         wake();
-      }
+      } else { cancelAnimationFrame(raf); raf = 0; last = 0; }
     });
     intersection.observe(container);
     // Both card and section move together while scrolling. Their relative
@@ -957,6 +977,7 @@ export const LaserFlow = ({
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener('portfolio:qualitychange', onQuality);
 
     const release = () => {
       if (gl.isContextLost()) return;
@@ -979,6 +1000,7 @@ export const LaserFlow = ({
       window.removeEventListener('pointermove', onPointerMove);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('portfolio:qualitychange', onQuality);
       gl.deleteTexture(revealTexture);
       gl.deleteBuffer(buffer);
       gl.deleteVertexArray(vao);

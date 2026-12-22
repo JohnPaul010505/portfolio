@@ -35,7 +35,7 @@
         svg.querySelectorAll(`[fill="url(#${id})"]`).forEach(paint => paint.setAttribute('fill', `url(#${node.id})`));
       });
       [...svg.children].filter(node => node.tagName === 'circle' && +node.getAttribute('r') < 2).forEach((star, i) => {
-        if (i % 3) return;
+        if (i % (window.PortfolioPerformance?.compact ? 6 : 3)) return;
         star.classList.add('ambient-star');
         star.style.setProperty('--duration', `${4 + i % 5}s`);
         star.style.setProperty('--delay', `${-(i % 11)}s`);

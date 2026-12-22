@@ -1217,7 +1217,9 @@ const CrystalizedBall = ({
       stirring = 0;
     };
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motion.matches;
+    const quality = () => (window as any).PortfolioPerformance?.quality || 'full';
     const random = seeded(913);
 
     let width = 1;
@@ -1245,7 +1247,9 @@ const CrystalizedBall = ({
     const applyResize = () => {
       width = Math.max(1, container.clientWidth);
       height = Math.max(1, container.clientHeight);
-      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+      const tier = quality();
+      const budget = tier === 'full' ? PIXEL_BUDGET : tier === 'low' ? 160000 : 300000;
+      renderer.dpr = Math.min(window.devicePixelRatio || 1, tier === 'full' ? 2 : 1.25, Math.sqrt(budget / (width * height)));
       renderer.setSize(width, height);
       sceneTarget.setSize(gl.canvas.width, gl.canvas.height);
     };
@@ -1270,6 +1274,8 @@ const CrystalizedBall = ({
 
     const frame = (now: number) => {
       raf = 0;
+      if (!alive || !visible || document.hidden) return;
+      if (quality() !== 'full' && now - last < 32 && !resizePending) { raf = requestAnimationFrame(frame); return; }
       if (resizePending) {
         resizePending = false;
         applyResize();
@@ -1458,7 +1464,7 @@ const CrystalizedBall = ({
     };
 
     const start = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -1471,6 +1477,7 @@ const CrystalizedBall = ({
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (!visible || document.hidden || !settingsRef.current?.interactive || reducedMotion) return;
       const spot = locate(e);
       if (spot.inside && !pointer.inside) pointer.fresh = true;
       pointer.x = spot.x;
@@ -1480,6 +1487,7 @@ const CrystalizedBall = ({
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (!visible || document.hidden) return;
       const s = settingsRef.current;
       const spot = locate(e);
       if (!s || !s.interactive || reducedMotion || !spot.inside) return;
@@ -1515,8 +1523,10 @@ const CrystalizedBall = ({
     };
 
     const onVisibility = () => {
-      if (!document.hidden) start();
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else start();
     };
+    const onQuality = () => { reducedMotion = motion.matches; resize(); };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
@@ -1524,12 +1534,13 @@ const CrystalizedBall = ({
     window.addEventListener('pointerup', onPointerUp, { passive: true });
     window.addEventListener('blur', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener('portfolio:qualitychange', onQuality);
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      start();
+      if (visible) start(); else { cancelAnimationFrame(raf); raf = 0; }
     });
     intersectionObserver.observe(container);
 
@@ -1548,6 +1559,7 @@ const CrystalizedBall = ({
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('blur', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('portfolio:qualitychange', onQuality);
       wakeRef.current = null;
       disposeDust();
       disposeTarget(sceneTarget);

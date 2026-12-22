@@ -21,7 +21,7 @@
       return rect;
     });
   });
-  let geometry, active = false, visible = false, inspecting = false;
+  let geometry, active = false, visible = false, inspecting = false, lastRendered;
   let runningIntent = false, ramp;
   let lengths = [], sizes = [];
   const notify = () => document.dispatchEvent(new Event('portfolio:stack-motion'));
@@ -39,6 +39,7 @@
     return { x: x * Math.cos(tilt) - y * Math.sin(tilt), y: x * Math.sin(tilt) + y * Math.cos(tilt) };
   }
   function measure() {
+    lastRendered = undefined;
     const b = element.getBoundingClientRect();
     geometry = { bounds: { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }, masks };
     const curves = [], step = tau / 8, handle = 4 / 3 * Math.tan(step / 4);
@@ -84,7 +85,8 @@
     return whole + (low + (part-lengths[low]) / Math.max(.00001,lengths[high]-lengths[low])) / 512;
   }
   function render(turns) {
-    if (!geometry) return;
+    if (!geometry || turns === lastRendered) return;
+    lastRendered = turns;
     const b = geometry.bounds;
     element.style.setProperty('--solar-turn', `${((turns % 1 + 1) % 1) * 360}deg`);
     items.forEach((item, i) => {

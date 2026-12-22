@@ -28,6 +28,10 @@
   let bendLimits = [];
   let started = false, ready = false, refreshing = false, frame = 0, refreshTimer;
   let geometryKey = '', renderKey = '', entranceFinished = false;
+  let lastRibbonFrame = 0;
+  let routeSamples = [];
+  const sampleStep = 2;
+  const quality = () => window.PortfolioPerformance?.quality || 'full';
   const depthTargets = new Map();
   const movingDevices = new Map();
   const heroSpan = 360;
@@ -221,7 +225,7 @@
     ['portrait-transparent', 'portrait-sunglasses-transparent', 'portrait-sketch-transparent', 'portrait-sketch-sunglasses-transparent'].forEach((asset, index) => {
       silhouette.append(svg('image', {
         class: `portrait-depth-image portrait-depth-${index}`,
-        href: `assets/${asset}.png`,
+        href: `assets/optimized/${asset}-800.webp`,
         x: (w - imageW) * position[0], y: (h - imageH) * position[1],
         width: imageW, height: imageH, preserveAspectRatio: 'none'
       }));
@@ -258,18 +262,22 @@
   function pointAt(distance, angle = false) {
     const node = stations.at(-1);
     if (node?.id === 'stack' && distance > node.to) distance = node.from + (distance-node.from) % (node.to-node.from);
-    return motionPath.getPositionOnPath(rawPath, clamp(distance / routeLength), angle);
+    if (!routeSamples.length) return motionPath.getPositionOnPath(rawPath, clamp(distance / routeLength), angle);
+    const at = clamp(distance / routeLength) * (routeSamples.length - 1);
+    const i = Math.min(routeSamples.length - 2, Math.floor(at)), t = at - i;
+    const a = routeSamples[i], b = routeSamples[i + 1];
+    const nx = mix(a.nx, b.nx, t), ny = mix(a.ny, b.ny, t);
+    return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), nx, ny,
+      angle: angle ? Math.atan2(-nx, ny) * 180 / Math.PI : 0 };
   }
   function samples(from, to, count) {
     return Array.from({ length: count }, (_, i) => {
-      const p = pointAt(mix(from, to, i / (count - 1)), true);
-      const a = p.angle * Math.PI / 180;
-      return { ...p, nx: -Math.sin(a), ny: Math.cos(a) };
+      return pointAt(mix(from, to, i / (count - 1)));
     });
   }
   function cacheBendLimits() {
     // A shared, softened curvature envelope keeps offset filaments continuous
-    // across Bézier joins and the front/back rendering boundary.
+    // across Bezier joins and the front/back rendering boundary.
     const count = Math.ceil(routeLength / 8) + 1;
     const curvature = Array.from({ length: count }, (_, i) => {
       const distance = i / (count - 1) * routeLength;
@@ -304,11 +312,17 @@
     return mix(limits[i], limits[Math.min(i + 1, limits.length - 1)], index - i);
   }
   function strip(points, width, bias = 0) {
-    const edge = sign => points.map((p, i) => {
-      const half = width(i / (points.length - 1));
-      return { x: p.x + (sign + bias) * p.nx * half, y: p.y + (sign + bias) * p.ny * half };
-    });
-    return [...edge(1), ...edge(-1).reverse()].map((p, i) => `${i ? 'L' : 'M'}${xy(p)}`).join('') + 'Z';
+    const halves = points.map((_, i) => width(i / (points.length - 1)));
+    let path = '';
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i], half = halves[i] * (1 + bias);
+      path += `${i ? 'L' : 'M'}${(p.x + p.nx * half).toFixed(2)} ${(p.y + p.ny * half).toFixed(2)}`;
+    }
+    for (let i = points.length - 1; i >= 0; i--) {
+      const p = points[i], half = halves[i] * (-1 + bias);
+      path += `L${(p.x + p.nx * half).toFixed(2)} ${(p.y + p.ny * half).toFixed(2)}`;
+    }
+    return path + 'Z';
   }
 
   function measure() {
@@ -422,6 +436,15 @@
     rawPath = [route];
     motionPath.cacheRawPathMeasurements(rawPath, 32);
     routeLength = rawPath.totalLength;
+    // Cache immutable route positions/normals once per layout. Scrolling only
+    // interpolates these samples instead of traversing Bezier curves repeatedly.
+    routeSamples = [];
+    const sampleCount = Math.ceil(routeLength / (quality() === 'full' ? sampleStep : 5));
+    for (let i = 0; i <= sampleCount; i++) {
+      const p = motionPath.getPositionOnPath(rawPath, i / sampleCount, true);
+      const angle = p.angle * Math.PI / 180;
+      routeSamples.push({ x: p.x, y: p.y, nx: -Math.sin(angle), ny: Math.cos(angle) });
+    }
     cacheBendLimits();
     const stackNode = stations.find(node => node.id === 'stack');
     if (stackNode) {
@@ -568,7 +591,8 @@
     ribbonLayers.forEach(({ side, paths }) => {
       const shapes = paths.map(() => []);
       ranges[side].forEach(([from, to]) => {
-        const points = samples(from, to, Math.max(3, Math.min(260, Math.ceil((to - from) / 5) + 1)));
+        const budget = quality() === 'full' ? [260, 5] : quality() === 'low' ? [80, 10] : [130, 7];
+        const points = samples(from, to, Math.max(3, Math.min(budget[0], Math.ceil((to - from) / budget[1]) + 1)));
         const progress = p => clamp((mix(from, to, p) - state.tail) / span);
         const join = p => entryStops ? smooth((mix(from, to, p) - entryStops.origin) / 50) : 1;
         points.forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); });
@@ -622,9 +646,19 @@
     };
   }
 
-  function render() {
+  function render(now = performance.now()) {
     frame = 0;
     if (!ready || !started || !enabled() || document.hidden) { layer.hidden = true; return; }
+    const last = stations.at(-1);
+    if (entranceFinished && last && scrollY > last.bounds.y + last.bounds.h + 100) {
+      layer.hidden = true;
+      stack?.setActive(false);
+      return;
+    }
+    // The page scrolls at the browser's cadence. Compact devices redraw the
+    // decorative SVG at 30 Hz so filters and masks do not consume every frame.
+    if (quality() !== 'full' && now - lastRibbonFrame < 32) { queue(); return; }
+    lastRibbonFrame = now;
     paintScene(null);
   }
   function paintScene(dialogState) {
@@ -792,9 +826,9 @@
     entrySource = source?.arc ? source : null;
     if (entrySource && scrollY <= 40) {
       preserveIntroArtwork();
-      root.classList.add('journey-revealing');
+      if (!window.PortfolioPerformance?.compact) root.classList.add('journey-revealing');
       layer.classList.add('is-intro-handoff');
-      [...revealRows, portraitColumn].forEach(element => {
+      (window.PortfolioPerformance?.compact ? [] : [...revealRows, portraitColumn]).forEach(element => {
         staged.set(element, element.inert);
         element.inert = true;
       });
@@ -824,14 +858,14 @@
     introTimeline.to(entrance, { blend: 1, duration: entranceDuration,
       ease: 'none', onUpdate: queue, onComplete: finishEntrance }, position);
     const offsets = [0, .04, .15, .28, .42];
-    revealRows.forEach((row, i) => {
+    (window.PortfolioPerformance?.compact ? [] : revealRows).forEach((row, i) => {
       row.style.setProperty('--journey-reveal', 0);
       introTimeline.to(row, { '--journey-reveal': 1, duration: i === 1 ? .7 : .55,
         ease: 'power3.out', onComplete: () => {
           if (staged.has(row)) row.inert = staged.get(row);
         } }, position + beats[0] + offsets[i]);
     });
-    root.style.setProperty('--journey-portrait', 0);
+    root.style.setProperty('--journey-portrait', window.PortfolioPerformance?.compact ? 1 : 0);
     introTimeline.to(root, { '--journey-portrait': 1, duration: 1.5, ease: 'power2.inOut',
       onComplete: () => {
         if (staged.has(portraitColumn)) portraitColumn.inert = staged.get(portraitColumn);

@@ -14,6 +14,11 @@
     document.head.appendChild(script);
   };
 
+  if (window.PortfolioPerformance?.loadWhenVisible) {
+    window.PortfolioPerformance.loadWhenVisible(mount, load, 520);
+    return;
+  }
+
   if (!('IntersectionObserver' in window)) {
     load();
     return;

@@ -10,6 +10,11 @@
     };
     document.head.append(script);
   };
+  if (window.PortfolioPerformance?.loadWhenVisible) {
+    window.PortfolioPerformance.loadWhenVisible(mount, load, 600);
+    return;
+  }
+
   if (!('IntersectionObserver' in window)) { load(); return; }
   const observer = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); load(); }

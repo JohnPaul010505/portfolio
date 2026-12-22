@@ -4,6 +4,7 @@
 (() => {
   const root = document.documentElement;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = window.PortfolioPerformance?.compact;
   if (motion.matches) return;
 
   root.classList.add('intro-active', 'intro-pending');
@@ -17,6 +18,8 @@
     motion.removeEventListener('change', onMotionChange);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     window.removeEventListener('resize', skip);
+    window.removeEventListener('touchstart', skip);
+    window.removeEventListener('wheel', skip);
   }
 
   function finish() {
@@ -52,7 +55,7 @@
   }
 
   // An intro must never trap the visitor if another script or resource fails.
-  const failsafe = window.setTimeout(skip, 7500);
+  const failsafe = window.setTimeout(skip, compact ? 2400 : 7500);
   window.addEventListener('pageshow', event => { if (event.persisted) skip(); });
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -69,6 +72,9 @@
     motion.addEventListener('change', onMotionChange);
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('resize', skip, { once: true });
+    // A visitor's scroll intent always takes priority over the splash.
+    window.addEventListener('touchstart', skip, { passive: true, once: true });
+    window.addEventListener('wheel', skip, { passive: true, once: true });
     const route = document.getElementById('introOrbitRoute');
     const orbitLight = document.getElementById('introOrbitLight');
     const ruleLight = document.getElementById('introRuleLight');
@@ -121,6 +127,8 @@
     const endAngle = Math.atan2(end.y - beforeEnd.y, end.x - beforeEnd.x);
     function draw(item, elapsed) {
       const progress = clamp((elapsed - item.delay) / item.duration);
+      if (item.lastProgress === progress) return;
+      item.lastProgress = progress;
       item.path.style.strokeDashoffset = item.length * (1 - progress);
       item.path.style.opacity = progress > 0 ? '1' : '0';
       if (progress > 0 && progress < 1) {
@@ -130,7 +138,14 @@
         item.tip.setAttribute('opacity', Math.min(1, progress * 12, (1 - progress) * 12));
       } else item.tip.setAttribute('opacity', '0');
     }
+    const fills = glyphs.map(glyph => glyph.querySelector('.intro-name-fill'));
+    const strokes = glyphs.map(glyph => glyph.querySelector('.intro-name-outline'));
+    const paintedFills = [];
+    let lastPaint = -Infinity;
     function paint(elapsed) {
+      const now = performance.now();
+      if (compact && elapsed < 3050 && now - lastPaint < 32) return;
+      lastPaint = now;
       outlines.forEach(item => draw(item, elapsed));
       nameOutlines.forEach(item => draw(item, elapsed));
       const fill = smooth((elapsed - 1510) / 440);
@@ -141,8 +156,10 @@
       outline.setAttribute('opacity', 1 - fill * .88);
       glyphs.forEach((glyph, i) => {
         const nameFill = smooth((elapsed - 2600 - i * 8) / 220);
-        glyph.querySelector('.intro-name-fill').style.opacity = nameFill;
-        glyph.querySelector('.intro-name-outline').style.strokeOpacity = 1 - nameFill * .9;
+        if (paintedFills[i] === nameFill) return;
+        paintedFills[i] = nameFill;
+        fills[i].style.opacity = nameFill;
+        strokes[i].style.strokeOpacity = 1 - nameFill * .9;
       });
       // Original star route, duration, easing, and trail are preserved.
       const progress = clamp((elapsed - 500) / 1700);
@@ -226,6 +243,7 @@
     paint(0);
     const clock = { elapsed: 0 };
     timeline = gsap.timeline({ paused: true, onComplete: releaseControls });
+    if (compact) timeline.timeScale(2.6);
     timeline.to(clock, { elapsed: 3050, duration: 3.05, ease: 'none', onUpdate: () => paint(clock.elapsed) }, .08);
     // The 210ms artwork hold, docking flight, hero handoff and splash release
     // all share this clock. Hiding the splash does not stop the hero sequence.

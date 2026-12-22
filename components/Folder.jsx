@@ -893,7 +893,9 @@ const Folder = ({
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduce = motion.matches;
+    let visible = true, alive = true;
 
     const spring = value => ({ value, velocity: 0 });
     const state = {
@@ -1093,6 +1095,7 @@ const Folder = ({
 
     const frame = now => {
       state.raf = 0;
+      if (!alive || !visible || document.hidden) { state.last = 0; return; }
       const s = settingsRef.current;
       const { g: geometry } = s;
       ensureItems(s.count);
@@ -1294,17 +1297,19 @@ const Folder = ({
           }
         }
         busy = integrate(item.x, target.x, omega, damping, dt) || busy;
-        busy = integrate(item.y, target.y, omega, damping, dt) || busy;
         if (!geometry.book && item.layer === 'inside') {
           const tilt = (item.r.value * Math.PI) / 180;
           const reach =
             ((geometry.docW * Math.abs(Math.sin(tilt)) + geometry.docH * Math.abs(Math.cos(tilt))) * item.s.value) / 2;
           const floor = geometry.tabH + geometry.h - 2 * geometry.scale - reach;
+          // A spring cannot settle if its destination is below the pocket floor.
+          target.y = Math.min(target.y, floor);
+          busy = integrate(item.y, target.y, omega, damping, dt) || busy;
           if (item.y.value > floor) {
             item.y.value = floor;
             if (item.y.velocity > 0) item.y.velocity *= -0.25;
           }
-        }
+        } else busy = integrate(item.y, target.y, omega, damping, dt) || busy;
         busy = integrate(item.z, target.z, itemOmega, zeta, dt) || busy;
         busy = integrate(item.r, target.r, omega, damping, dt) || busy;
         busy = integrate(item.ry, target.ry, itemOmega, zeta, dt) || busy;
@@ -1329,7 +1334,8 @@ const Folder = ({
         return;
       }
       state.content = { key: s.content, entries: s.entries, renderer };
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const quality = window.PortfolioPerformance?.quality || 'full';
+      const dpr = Math.min(window.devicePixelRatio || 1, quality === 'full' ? 2 : 1.25);
       const keys = new Set(['back']);
       renderer.upload('back', paintBack(s.g, s.insideTop, s.insideBottom, dpr));
       itemRefs.current.slice(0, s.count).forEach((node, index) => {
@@ -1504,8 +1510,18 @@ const Folder = ({
     };
 
     const wake = () => {
-      if (!state.raf) state.raf = requestAnimationFrame(frame);
+      if (alive && visible && !document.hidden && !state.raf) state.raf = requestAnimationFrame(frame);
     };
+    const pause = () => { cancelAnimationFrame(state.raf); state.raf = 0; state.last = 0; };
+    const onVisibility = () => { if (document.hidden) pause(); else wake(); };
+    const onMotion = () => { reduce = motion.matches; wake(); };
+    const viewportObserver = new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+      if (visible) wake(); else pause();
+    }, { rootMargin: '80px' });
+    viewportObserver.observe(root);
+    document.addEventListener('visibilitychange', onVisibility);
+    motion.addEventListener('change', onMotion);
 
     const beginIntro = () => {
       if (state.intro.phase !== 'wait') return;
@@ -1747,6 +1763,10 @@ const Folder = ({
     wake();
 
     return () => {
+      alive = false;
+      viewportObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      motion.removeEventListener('change', onMotion);
       cancelAnimationFrame(state.raf);
       root.removeEventListener('pointermove', onMove);
       root.removeEventListener('pointerleave', onLeave);

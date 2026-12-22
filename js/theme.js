@@ -21,7 +21,7 @@
     const metaColor = document.querySelector('meta[name="theme-color"]');
     const portraitPhoto = document.getElementById('portraitPhoto');
     const sunglasses = [...document.querySelectorAll('.portrait-sunglasses')];
-    const sunglassesReady = Promise.all(sunglasses.map(image => image.decode().catch(() => {})));
+    let sunglassesReady;
 
     function applyTheme(theme) {
       root.dataset.theme = theme;
@@ -52,6 +52,7 @@
       try {
         if (theme === 'light') {
           // Include the decoded sunglasses in the new theme snapshot itself.
+          sunglassesReady ||= Promise.all(sunglasses.map(image => image.decode().catch(() => {})));
           await sunglassesReady;
         }
         if (!animate || reducedMotion.matches || !document.startViewTransition) {
@@ -71,13 +72,14 @@
         // Attach rejection handlers immediately, including when a hidden tab skips it.
         settled = transition.finished.catch(() => {});
         await transition.ready;
-        const reveal = root.animate({
+        const compact = window.PortfolioPerformance?.compact;
+        const reveal = root.animate(compact ? { opacity: [0, 1] } : {
           clipPath: [
             `circle(0px at ${x}px ${y}px)`,
             `circle(${radius}px at ${x}px ${y}px)`
           ]
         }, {
-          duration: 650,
+          duration: compact ? 220 : 650,
           easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
           pseudoElement: '::view-transition-new(root)',
           fill: 'both'

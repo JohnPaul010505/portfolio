@@ -50,19 +50,24 @@ document.addEventListener('DOMContentLoaded', () => {
   sections.forEach(section => navObserver.observe(section));
   const progress = document.getElementById('scrollProgress');
   let scrollQueued = false;
+  let scrollMax = 0;
+  function measureScroll() {
+    scrollMax = document.documentElement.scrollHeight - window.innerHeight;
+    updateScroll();
+  }
   function updateScroll() {
     if (scrollQueued) return;
     scrollQueued = true;
     requestAnimationFrame(() => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const max = scrollMax;
       progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`;
       scrollQueued = false;
     });
   }
   window.addEventListener('scroll', updateScroll, { passive: true });
-  window.addEventListener('resize', updateScroll, { passive: true });
-  new ResizeObserver(updateScroll).observe(document.querySelector('main'));
-  updateScroll();
+  window.addEventListener('resize', measureScroll, { passive: true });
+  new ResizeObserver(measureScroll).observe(document.querySelector('main'));
+  measureScroll();
 
   // Both base portraits reveal the other version under the pointer.
   const portrait = document.getElementById('portraitCard');
@@ -444,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Pause decorative strips offscreen and when the tab is hidden.
-  const marquees = [...document.querySelectorAll('.marquee')];
+  const marquees = [...document.querySelectorAll('.marquee'), starHost];
   const visibleMarquees = new Set();
   function updateMarquees() {
     marquees.forEach(element => element.classList.toggle('is-paused',

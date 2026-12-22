@@ -1,0 +1,205 @@
+{
+  "assets/portrait-sketch-sunglasses-transparent.png": {
+    "original_bytes": 1983231,
+    "variants": [
+      {
+        "path": "assets/optimized/portrait-sketch-sunglasses-transparent-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 42520
+      },
+      {
+        "path": "assets/optimized/portrait-sketch-sunglasses-transparent-800.webp",
+        "width": 800,
+        "height": 800,
+        "bytes": 108562
+      },
+      {
+        "path": "assets/optimized/portrait-sketch-sunglasses-transparent-1254.webp",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 226434
+      }
+    ]
+  },
+  "assets/portrait-sketch-transparent.png": {
+    "original_bytes": 1983819,
+    "variants": [
+      {
+        "path": "assets/optimized/portrait-sketch-transparent-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 41750
+      },
+      {
+        "path": "assets/optimized/portrait-sketch-transparent-800.webp",
+        "width": 800,
+        "height": 800,
+        "bytes": 107380
+      },
+      {
+        "path": "assets/optimized/portrait-sketch-transparent-1254.webp",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 226986
+      }
+    ]
+  },
+  "assets/portrait-sunglasses-transparent.png": {
+    "original_bytes": 1514382,
+    "variants": [
+      {
+        "path": "assets/optimized/portrait-sunglasses-transparent-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 26398
+      },
+      {
+        "path": "assets/optimized/portrait-sunglasses-transparent-800.webp",
+        "width": 800,
+        "height": 800,
+        "bytes": 62174
+      },
+      {
+        "path": "assets/optimized/portrait-sunglasses-transparent-1254.webp",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 133600
+      }
+    ]
+  },
+  "assets/portrait-transparent.png": {
+    "original_bytes": 1476105,
+    "variants": [
+      {
+        "path": "assets/optimized/portrait-transparent-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 26840
+      },
+      {
+        "path": "assets/optimized/portrait-transparent-800.webp",
+        "width": 800,
+        "height": 800,
+        "bytes": 60058
+      },
+      {
+        "path": "assets/optimized/portrait-transparent-1254.webp",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 125832
+      }
+    ]
+  },
+  "assets/cv-page-1.png": {
+    "original_bytes": 149722,
+    "variants": [
+      {
+        "path": "assets/optimized/cv-page-1-480.webp",
+        "width": 480,
+        "height": 679,
+        "bytes": 22748
+      },
+      {
+        "path": "assets/optimized/cv-page-1-800.webp",
+        "width": 800,
+        "height": 1132,
+        "bytes": 51250
+      },
+      {
+        "path": "assets/optimized/cv-page-1-1012.webp",
+        "width": 1012,
+        "height": 1432,
+        "bytes": 69358
+      }
+    ]
+  },
+  "assets/html.png": {
+    "original_bytes": 61454,
+    "variants": [
+      {
+        "path": "assets/optimized/html.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 28132
+      }
+    ]
+  },
+  "assets/css.png": {
+    "original_bytes": 70768,
+    "variants": [
+      {
+        "path": "assets/optimized/css.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19494
+      }
+    ]
+  },
+  "assets/javascript.png": {
+    "original_bytes": 62601,
+    "variants": [
+      {
+        "path": "assets/optimized/javascript.webp",
+        "width": 256,
+        "height": 143,
+        "bytes": 10788
+      }
+    ]
+  },
+  "assets/flutter.png": {
+    "original_bytes": 66761,
+    "variants": [
+      {
+        "path": "assets/optimized/flutter.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 13198
+      }
+    ]
+  },
+  "assets/supabase.png": {
+    "original_bytes": 69485,
+    "variants": [
+      {
+        "path": "assets/optimized/supabase.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16026
+      }
+    ]
+  },
+  "assets/firebase.png": {
+    "original_bytes": 89169,
+    "variants": [
+      {
+        "path": "assets/optimized/firebase.webp",
+        "width": 204,
+        "height": 256,
+        "bytes": 16632
+      }
+    ]
+  },
+  "assets/react.png": {
+    "original_bytes": 132023,
+    "variants": [
+      {
+        "path": "assets/optimized/react.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 37764
+      }
+    ]
+  },
+  "assets/vitejs.png": {
+    "original_bytes": 122610,
+    "variants": [
+      {
+        "path": "assets/optimized/vitejs.webp",
+        "width": 256,
+        "height": 252,
+        "bytes": 28912
+      }
+    ]
+  }
+}

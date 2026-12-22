@@ -709,7 +709,7 @@ const stepSimulation = (sim, dt, physics, time) => {
 
   let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.3;
   for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.05;
-  sim.calm = energy < 2e-4 ? sim.calm + dt : 0;
+  sim.calm = energy < physics.restThreshold ? sim.calm + dt : 0;
 };
 
 const Lanyard = ({
@@ -897,6 +897,7 @@ const Lanyard = ({
     let tileRatio = 2;
     let raf = 0;
     let last = performance.now();
+    let resolutionScale = 1, slowFrames = 0;
     let time = 0;
     let visible = false;
     let entered = false;
@@ -907,7 +908,8 @@ const Lanyard = ({
     let hovering = false;
     let press = null;
     let imageToken = 0;
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motion.matches;
     container.dataset.entrance = 'waiting';
 
     const paintFaces = () => {
@@ -1164,16 +1166,26 @@ const Lanyard = ({
         twistDamping: 3,
         grip: 40,
         gripDamping: 6,
-        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1)
+        restThreshold: window.PortfolioPerformance?.compact ? 1e-3 : 2e-4,
+        breeze: reducedMotion || (window.PortfolioPerformance?.quality !== 'full' && time > 5) ? 0 : clamp(s.breeze, 0, 1)
       };
     };
 
     const tick = now => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
-      const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
+      const compact = window.PortfolioPerformance?.quality !== 'full';
+      if (compact && !sim.grab && now - last < 32) { raf = requestAnimationFrame(tick); return; }
+      if (compact) {
+        slowFrames = now - last > 48 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames >= 12 && resolutionScale > .6) {
+          resolutionScale = Math.max(.6, resolutionScale * .8); slowFrames = 0; resize();
+        }
+      }
+      const elapsed = Math.min(.1, Math.max(1 / 240, (now - last) / 1000));
+      const dt = Math.min(.05, elapsed);
       last = now;
-      time += dt;
+      time += elapsed;
       const current = physics();
       stepSimulation(sim, dt, current, time);
       if (constrainToViewport) keepBadgeInView();
@@ -1280,6 +1292,7 @@ const Lanyard = ({
 
     const onPointerMove = event => {
       if (!visible || !entered || !settingsRef.current.interactive) return;
+      if (!sim.grab && event.pointerType === 'touch') return;
       if (!sim.grab && event.target.closest('a,button,input,textarea,select,dialog')) {
         setCursor('');
         return;
@@ -1319,7 +1332,10 @@ const Lanyard = ({
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
     window.addEventListener('lostpointercapture', onPointerUp);
-    window.addEventListener('touchstart', onTouchStart, { passive: false });
+    // Only a touch on the actual badge suppresses a swipe. Other sections keep
+    // the browser's fast native scroll path, including Safari and in-app views.
+    const touchSurface = contactSection || container;
+    touchSurface.addEventListener('touchstart', onTouchStart, { passive: false });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -1330,8 +1346,13 @@ const Lanyard = ({
       view.anchorOffset = strapAnchor ? strapAnchor.getBoundingClientRect().bottom - rect.top : 16;
       view.screenWidth = document.documentElement.clientWidth;
       view.screenHeight = window.innerHeight;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, clamp(settingsRef.current.pixelRatio, 1, 2)));
-      renderer.setSize(view.screenWidth, view.screenHeight);
+      const tier = window.PortfolioPerformance?.quality || 'full';
+      const ratio = Math.min(window.devicePixelRatio || 1, clamp(settingsRef.current.pixelRatio, 1, 2),
+        tier === 'full' ? 2 : 1.25, Math.sqrt((tier === 'full' ? Infinity : tier === 'low' ? 260000 : 450000) * resolutionScale * resolutionScale / (view.screenWidth * view.screenHeight)));
+      if (renderer.getPixelRatio() !== ratio || canvas.width !== Math.floor(view.screenWidth * ratio) || canvas.height !== Math.floor(view.screenHeight * ratio)) {
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(view.screenWidth, view.screenHeight);
+      }
       apply();
       render();
     };
@@ -1349,14 +1370,17 @@ const Lanyard = ({
         container.dataset.entrance = reducedMotion ? 'static' : 'dropped';
       }
       canvas.style.visibility = visible && entered ? 'visible' : 'hidden';
-      if (!visible) { sim.grab = null; constrainToViewport = false; setCursor(''); }
+      if (!visible) { cancelAnimationFrame(raf); raf = 0; sim.grab = null; constrainToViewport = false; setCursor(''); }
       if (visible) start();
     }, { threshold: [0, 0.3] });
     intersectionObserver.observe(container);
     const onVisibility = () => {
-      if (!document.hidden) start();
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else start();
     };
+    const onQuality = () => { reducedMotion = motion.matches; resize(); start(); };
     document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener('portfolio:qualitychange', onQuality);
     const onScroll = () => {
       if (!sim.grab) constrainToViewport = false;
       if (visible && entered && !raf) {
@@ -1377,6 +1401,7 @@ const Lanyard = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('portfolio:qualitychange', onQuality);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointerdown', onPointerDown);
@@ -1384,7 +1409,7 @@ const Lanyard = ({
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
       window.removeEventListener('lostpointercapture', onPointerUp);
-      window.removeEventListener('touchstart', onTouchStart);
+      touchSurface.removeEventListener('touchstart', onTouchStart);
       setCursor('');
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());

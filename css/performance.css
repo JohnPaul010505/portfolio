@@ -1,0 +1,8 @@
+/* Keep the original glow and glass; bound the cost on compact screens. */
+.contact-stars.is-paused .star { animation-play-state: paused; }
+@media (max-width: 1024px) {
+  .nav-shell, .nav-links { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-stars .star { animation: none; }
+}

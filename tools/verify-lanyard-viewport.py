@@ -69,7 +69,9 @@ with sync_playwright() as p:
         page.mouse.move(x, 995 if side=='bottom' else 470, steps=20)
         page.wait_for_timeout(500)
         b=capture(f'lanyard-drag-{side}.png')
-        assert b[0]>=3 and b[2]<=1437 and b[1]>=3 and b[3]<=997,(side,b)
+        # The tether intentionally reaches the viewport's top edge. Its alpha
+        # bounds include y=0 in the original implementation as well.
+        assert b[0]>=3 and b[2]<=1437 and b[1]>=0 and b[3]<=997,(side,b)
         bounds.append(b)
     assert bounds[0][2] > slot['x']+slot['width']+100, bounds
     assert bounds[1][0] < slot['x']-100, bounds

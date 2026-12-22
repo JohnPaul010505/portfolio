@@ -15,6 +15,11 @@
     document.head.append(script);
   };
 
+  if (window.PortfolioPerformance?.loadWhenVisible) {
+    window.PortfolioPerformance.loadWhenVisible(section, load, 700);
+    return;
+  }
+
   if (!('IntersectionObserver' in window)) {
     load();
     return;

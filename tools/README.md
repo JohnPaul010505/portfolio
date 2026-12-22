@@ -1,6 +1,10 @@
 # Portfolio verification
 
-The final Contact and certificate checks passed on 11 December 2026 using Chromium and Playwright.
+The latest mobile audit and its limitations are documented in [PERFORMANCE_AUDIT.md](../PERFORMANCE_AUDIT.md). New checks are `verify-mobile-performance.py`, `verify-animation-lifecycle.py`, and `performance-audit.py --url <portfolio-url> --label <name> --mobile`.
+
+The page now loads the generated `css/site.bundle.css`. Run `npm run build:styles` after changing source CSS or rebuilding a component's CSS. Image derivatives can be regenerated with `python tools/optimize-assets.py`; original downloads are retained.
+
+The historical notes below describe the Contact and certificate checks from 11 December 2026. Use the latest audit above for the current rendering budgets and December 23 test results.
 
 ## Verified behavior
 

@@ -89,6 +89,7 @@ with sync_playwright() as p:
     # Check the actual animated flap with motion enabled, including keyboard use.
     motion_context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
     motion=motion_context.new_page()
+    motion.bring_to_front()
     motion.on('pageerror',lambda error:errors.append(str(error)))
     motion.goto(origin+'/index.html#certificates',wait_until='domcontentloaded')
     motion.keyboard.press('Escape')
@@ -96,6 +97,7 @@ with sync_playwright() as p:
     button=motion.get_by_role('button',name='Development folder',exact=True)
     button.wait_for()
     button.focus()
+    motion.wait_for_function("document.querySelector('.folder-front').style.transform.length>0")
     before=motion.locator('.folder-front').first.evaluate('e=>e.style.transform')
     motion.keyboard.press('Enter')
     assert button.get_attribute('aria-expanded')=='true'
