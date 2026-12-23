@@ -1129,14 +1129,16 @@ const Lanyard = ({
       const weight = Math.max(gravity, 20);
       const springy = clamp(s.elasticity, 0, 1);
       const settle = clamp(s.damping, 0, 1);
+      // Dissipate energy from a throw without damping the initial drop.
+      const returning = constrainToViewport && !sim.grab;
       return {
         gravity,
         hold: weight * mix(2.2, 5.5, springy),
         stiffness: weight * 10 * JOINTS,
         spring: weight * mix(0.1, 0.4, springy) * JOINTS,
         bandDamping: weight * mix(0.3, 0.08, springy) * JOINTS,
-        linearDrag: 0.25 * Math.pow(16, settle),
-        angularDrag: 0.5 * Math.pow(12, settle),
+        linearDrag: 0.25 * Math.pow(16, settle) + (returning ? 4 * settle : 0),
+        angularDrag: 0.5 * Math.pow(12, settle) + (returning ? 3 * settle : 0),
         air: 0.15,
         broadside: 0.5,
         spinAir: 0.03,
@@ -1166,10 +1168,11 @@ const Lanyard = ({
           resolutionScale = Math.max(.6, resolutionScale * .8); slowFrames = 0; resize();
         }
       }
-      const elapsed = Math.min(.1, Math.max(1 / 240, (now - last) / 1000));
-      const dt = Math.min(.05, elapsed);
+      // Catch up after a slow frame using bounded 1/240 s substeps. Pausing
+      // resets last in start(), so hidden time never accumulates.
+      const dt = clamp((now - last) / 1000, MAX_STEP, .125);
       last = now;
-      time += elapsed;
+      time += dt;
       const current = physics();
       stepSimulation(sim, dt, current, time);
       if (constrainToViewport) keepBadgeInView();
