@@ -23,9 +23,15 @@ with sync_playwright() as p:
         try:
             page.goto(URL,wait_until='domcontentloaded')
             page.wait_for_function("!document.documentElement.classList.contains('intro-active')",timeout=10000)
-            page.keyboard.press('Escape')
+            page.wait_for_function("document.querySelector('.star-journey').dataset.phase === 'hold'", timeout=10000)
             assert not page.locator('main').evaluate('e=>e.inert')
-            data['checks'].append('intro releases content')
+            page.locator('#replayIntro').tap()
+            page.wait_for_function("document.querySelector('.star-journey').dataset.phase === 'copy-reveal'", timeout=10000)
+            page.keyboard.press('Escape')
+            assert not page.locator('#portraitCard').evaluate('e=>e.closest("[inert]") !== null')
+            page.reload(wait_until='domcontentloaded')
+            assert not page.locator('#introScreen').is_visible()
+            data['checks'].append('intro settles, replays, skips and stays skipped on reload')
             page.locator('#portraitCard').tap()
             assert page.locator('#portraitCard').get_attribute('aria-pressed')=='true'
             page.locator('#themeToggle').tap()
@@ -44,8 +50,15 @@ with sync_playwright() as p:
                     page.wait_for_function("document.getElementById('dialogImage').naturalWidth>0")
                 page.locator('#enlargeScreen').click()
                 assert page.locator('#screenDialog').evaluate('e=>e.open')
-                page.keyboard.press('Escape');page.locator('#dialogClose').click()
-            data['checks'].append('all 4 projects, galleries, platforms, zoom and close')
+                page.keyboard.press('Escape')
+                steps=page.locator('#workflowSteps button')
+                assert steps.count()==3
+                for step in steps.all():
+                    step.click()
+                    assert step.get_attribute('aria-current')=='step'
+                    page.wait_for_function("document.getElementById('dialogImage').naturalWidth>0")
+                page.locator('#dialogClose').click()
+            data['checks'].append('all 4 projects, galleries, platforms, zoom, 12 workflow steps and close')
             page.evaluate("document.getElementById('certificates').scrollIntoView({behavior:'instant'})")
             page.get_by_role('button',name='Development folder',exact=True).click()
             page.locator('.certificate-open').first.click()

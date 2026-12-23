@@ -7,8 +7,8 @@ html[data-theme="light"] #stack-flight-aura stop:first-child{stop-color:#fffce1}
 .star-journey.is-intro-handoff{z-index:10000}
 body:has(#caseDialog[open]) > .star-journey{visibility:hidden}
 .journey-revealing .hero-copy{mask-image:linear-gradient(90deg,#000 calc(var(--journey-wipe,0)*(100% + 36px) - 36px),transparent calc(var(--journey-wipe,0)*(100% + 36px)));will-change:mask-image}
-.journey-revealing .hero-copy>*{opacity:var(--journey-reveal,0);translate:0 calc((1 - var(--journey-reveal,0))*8px);will-change:opacity,translate}
-.journey-revealing .hero-copy>h1{translate:none;filter:blur(calc((1 - var(--journey-reveal,0))*1px));will-change:opacity,filter}
+.journey-revealing .hero-copy>*{opacity:var(--journey-reveal,0);translate:0 calc((1 - var(--journey-reveal,0))*16px);will-change:opacity,translate}
+.journey-revealing .hero-copy>h1{translate:none;will-change:opacity}
 .journey-revealing .portrait-column,.journey-revealing .journey-portrait-silhouette{opacity:var(--journey-portrait,0);mask-image:linear-gradient(to top,#000 0%,#000 calc(var(--journey-portrait,0)*120% - 20%),transparent calc(var(--journey-portrait,0)*120%));will-change:opacity,mask-image}
 .journey-canvas{display:block;width:100%;height:100%;overflow:visible}
 .journey-ribbon-halo{fill:#38b5ff;opacity:.48;filter:url(#journey-soft-glow)}
@@ -34,7 +34,7 @@ html[data-theme="light"] body:has(#portraitCard.is-sketch) .portrait-depth-3{dis
 .journey-dust{fill:#d8efff}
 .journey-sparkle{fill:#e8f8ff}
 /* Retain the existing stable covers while the shared route wraps their hardware. */
-html[data-star-journey="on"] .project-card .project-visual{transform:none;clip-path:none}
+html[data-star-journey="on"] .project-card .project-visual{transform:none}
 html[data-theme="light"] .journey-ribbon-halo{fill:#ffbd28;opacity:.54}
 html[data-theme="light"] .journey-ribbon-light{fill:#fff1a9}
 html[data-theme="light"] .journey-core{fill:#fffdf0}

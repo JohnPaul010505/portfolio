@@ -79,7 +79,10 @@
 .nav-shell[data-nav-measuring][data-nav-expanded="true"] .nav-controls { width: max-content; }
 
 @media (max-width: 700px) {
-  .nav-controls { gap: 5px; }
+  .nav-controls { gap: clamp(6px, 3vw, 16px); }
+  .nav-shell .menu-toggle { width: 44px; flex-basis: 44px; }
+  .nav-shell .nav-link { font-size: 14px; }
+  .nav-link.active::after { left: auto; right: 12px; bottom: 50%; }
   .nav-shell[data-nav-expanded="true"]:not([data-nav-moving]) { width: calc(100% - 24px); }
   .nav-shell[data-nav-measuring][data-nav-expanded="true"] { width: calc(100% - 24px); }
 }

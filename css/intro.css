@@ -25,7 +25,7 @@ html[data-theme="light"] #introSilver stop:nth-child(1){stop-color:#45413c}
 html[data-theme="light"] #introSilver stop:nth-child(2){stop-color:#222122}
 html[data-theme="light"] #introSilver stop:nth-child(3){stop-color:#36332f}
 html[data-theme="light"] #introSilver stop:nth-child(4){stop-color:#70665b}
-@media(max-width:700px){.intro-logo{width:min(82vw,84svh)}}
+@media(max-width:700px){.intro-logo{width:min(100vw,84svh)}}
 @media(prefers-reduced-motion:reduce){
   .intro-active .intro-screen{display:none}
   .intro-pending .site-header,.intro-pending main,.intro-pending .scroll-progress{visibility:visible}
@@ -44,3 +44,28 @@ html[data-theme="light"] .intro-logo>g[mask]{filter:sepia(1) saturate(2) hue-rot
 html:not([data-render-quality="full"]) .intro-pen-tip{filter:none}
 html:not([data-render-quality="full"]) .intro-sketch-path{filter:none}
 html:not([data-render-quality="full"]) .intro-orbit-trace{filter:none}
+
+.intro-pending .star-journey { visibility: hidden; }
+.skip-intro, #replayIntro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 12px var(--mono);
+  cursor: pointer;
+}
+.skip-intro { position: absolute; bottom: 18px; right: var(--pad); }
+.intro-leaving .skip-intro, #replayIntro[hidden] { display: none; }
+#replayIntro { bottom: 17px; }
+#replayIntro svg { transition: transform .55s cubic-bezier(.22,.65,.28,1); }
+#replayIntro:hover svg { transform: rotate(-300deg); }
+#replayIntro:hover, .skip-intro:hover { color: var(--accent); }
+@media(max-width:700px) {
+  #replayIntro { bottom: 6px; }
+  .intro-name-outline { stroke-width: .85; }
+  .intro-sketch-path { stroke-width: 1.4; }
+}

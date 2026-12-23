@@ -49,7 +49,14 @@
       const link = links.find(item => item.hash === `#${card.id}`);
       const reading = clamp((innerHeight * .8 - rect.top) / Math.max(1, rect.height));
       link?.style.setProperty('--study-progress', reading.toFixed(4));
-      if (!visible.has(card) || !enabled() || root.dataset.starJourney === 'on') return;
+      if (!visible.has(card) || !enabled()) return;
+      // Open the frame before the star reaches it. Keep hardware coordinates
+      // fixed so that the ribbon can still pass behind each device.
+      if (root.dataset.starJourney === 'on') {
+        const inset = clamp((rect.top / innerHeight - .57) / .43) ** 2;
+        card.style.setProperty('--frame-inset', `${(inset * 10).toFixed(2)}%`);
+        return;
+      }
       const arrival = clamp((innerHeight * .98 - rect.top) / (innerHeight * .65));
       const remaining = (1 - arrival) ** 1.5;
       card.style.setProperty('--frame-inset', `${(remaining * (compact.matches ? 3 : 6)).toFixed(3)}%`);
@@ -74,24 +81,26 @@
       headingObserver.unobserve(entry.target);
       if (!enabled()) return;
       const heading = entry.target;
-      const keyframes = compact.matches || heading.closest('#approach') ? [
-        { transform: 'translateY(18px)', opacity: .55 }, { transform: 'translateY(0)', opacity: 1 }
-      ] : [
-        { clipPath: 'inset(0 0 28% 0)', translate: '0 18px', opacity: .55 },
-        { clipPath: 'inset(0 0 0% 0)', translate: '0 0', opacity: 1 }
-      ];
-      const animation = heading.animate(keyframes, { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
+      const caption = heading.matches('.project-card-copy');
+      const offset = caption || compact.matches ? 20 : 34;
+      const animation = heading.animate([
+        { translate: `0 ${offset}px`, opacity: .25 },
+        { translate: '0 0', opacity: 1 }
+      ], { duration: caption ? 640 : 840, easing: 'cubic-bezier(.22,.75,.22,1)' });
       entrances.set(heading, animation);
       animation.onfinish = animation.oncancel = () => entrances.delete(heading);
     });
-  }, { threshold: .25 });
-  document.querySelectorAll('#stackTitle,.expertise-intro,.expertise-list,#aboutTitle,#contactTitle').forEach(heading => headingObserver.observe(heading));
+  }, { threshold: .12, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('#workTitle,.project-card-copy,#stackTitle,.expertise-intro,.expertise-list,#aboutTitle,#certificatesTitle,#contactTitle').forEach(heading => headingObserver.observe(heading));
 
   document.addEventListener('portfolio:filterchange', () => {
     links.forEach(link => { link.hidden = document.querySelector(link.hash).classList.contains('is-filtered'); });
     activeId = '';
     invalidate();
-    cards.find(card => !card.classList.contains('is-filtered'))?.scrollIntoView({ behavior: enabled() ? 'smooth' : 'instant', block: 'start' });
+    // Keep filters reachable above the first card in the single-column layout.
+    if (getComputedStyle(document.querySelector('.work-intro')).position === 'sticky') {
+      cards.find(card => !card.classList.contains('is-filtered'))?.scrollIntoView({ behavior: enabled() ? 'smooth' : 'instant', block: 'start' });
+    }
   });
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', invalidate, { passive: true });

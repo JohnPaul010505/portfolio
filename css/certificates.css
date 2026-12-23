@@ -93,9 +93,19 @@
 .certificate-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .archive-button:focus-visible,.archive-icon-button:focus-visible,.certificate-open:focus-visible { outline: 2px solid #c8e8ff; outline-offset: -4px; }
 .archive-load-note { text-align: center; color: #b8cbd9; }
-#certificateArchive { min-height: 640px; }
+/* Reserve the overview before the lazy bundle arrives. Folder.jsx uses
+   196px height per 224px width and 52px of horizontal breathing room. */
+#certificateArchive {
+  --folder-width: clamp(201.6px, 50vw - var(--pad) - 78px, 369.6px);
+  min-height: max(640px, calc(1.75 * var(--folder-width) + 135px));
+}
 @media(max-width:767px) {
   .certificates-section { padding-inline: 20px; }
+  #certificateArchive {
+    --folder-width: clamp(201.6px, 100vw - 92px, 369.6px);
+    min-height: calc(2.625 * var(--folder-width) + 143px);
+  }
+  #certificateArchive:has(.archive-gallery) { min-height: 0; }
   .archive-heading { margin-bottom: 28px; }
   .archive-heading h2 { font-size: clamp(34px,8.8vw,58px); }
   .archive-heading h2 em { display: block; }

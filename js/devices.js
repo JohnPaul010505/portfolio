@@ -175,9 +175,17 @@ window.PortfolioDevices = class {
   }
   openFrom() {
     if (!this.motion()) return;
-    this.animations.push(this.center.animate([
-      { opacity: 0, filter: 'blur(3px)' },
-      { opacity: 1, filter: 'blur(0)' }
-    ], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' }));
+    const copy = this.dialog.querySelector('.dialog-copy');
+    const ease = 'cubic-bezier(.2,.72,.22,1)';
+    this.animations.push(
+      this.stage.animate([
+        { opacity: .2, translate: '0 20px' },
+        { opacity: 1, translate: '0 0' }
+      ], { duration: 560, easing: ease }),
+      copy.animate([
+        { opacity: 0, translate: '0 16px' },
+        { opacity: 1, translate: '0 0' }
+      ], { delay: 90, duration: 510, easing: ease, fill: 'backwards' })
+    );
   }
 };

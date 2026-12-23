@@ -113,7 +113,7 @@ html[data-theme="light"] .site-footer a { color: #f1f5f9; }
   position: relative;
   width: min(760px, calc(100vw - 2 * var(--pad)));
   height: clamp(460px, 42vw, 520px);
-  margin: 20px auto -2px;
+  margin: 36px auto -2px;
   isolation: isolate;
 }
 .contact-lanyard {
@@ -166,7 +166,7 @@ html[data-theme="light"] [data-approaching] .badge-placeholder { background-imag
 .lanyard-fallback { display: none; }
 .lanyard-fallback img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .contact-lanyard[data-webgl="unavailable"] .lanyard-fallback { display: block; }
-.contact-actions { margin-top: 14px; }
+.contact-actions { margin-top: 24px; }
 .contact-email { margin-top: 10px; }
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -194,11 +194,11 @@ html[data-theme="light"] [data-approaching] .badge-placeholder { background-imag
   .contact-lanyard-mount {
     width: min(100%, 520px);
     height: clamp(390px, 106vw, 470px);
-    margin: 18px auto 0;
+    margin: 30px auto 0;
   }
-  .contact-actions { gap: 8px; margin-top: 4px; }
+  .contact-actions { gap: 8px; margin-top: 20px; }
   .contact-actions .button { min-width: 0; padding-inline: 14px; }
-  .contact-email { max-width: 100%; font-size: 11px; }
+  .contact-email { max-width: 100%; font-size: 12px; overflow-wrap: anywhere; }
   .site-footer { font-size: 10px; }
 }
 
@@ -210,7 +210,7 @@ html[data-theme="light"] [data-approaching] .badge-placeholder { background-imag
     grid-template-columns: 1fr 1fr;
     width: min(100%, 340px);
   }
-  .contact-actions .button { min-height: 46px; padding-inline: 8px; font-size: 11px; }
+  .contact-actions .button { min-height: 46px; padding-inline: 8px; font-size: 12px; }
   .contact-actions .button:last-child { grid-column: 1 / -1; }
 }
 

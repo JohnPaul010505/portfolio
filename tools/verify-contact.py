@@ -47,12 +47,12 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':width,'height':1000})
         page.evaluate("document.querySelector('#contactLanyard').scrollIntoView({behavior:'instant',block:'center'})")
         page.wait_for_timeout(600)
-        m=page.evaluate("""()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,lanyard:r('#contactLanyard').toJSON(),headlineBottom:r('.contact-copy').bottom,actionsTop:r('.contact-actions').top}}""")
+        m=page.evaluate("""()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,lanyard:r('#contactLanyard').toJSON(),headlineBottom:r('.contact-copy').bottom,actionsTop:r('.contact-actions').top,emailBottom:r('#copyStatus').bottom}}""")
         assert m['documentWidth']<=width,m
         canvas=page.locator('#contactLanyardCanvas').bounding_box()
         assert all(abs(canvas[k]-m['lanyard'][k])<1 for k in ('x','y','width','height')),canvas
-        assert m['lanyard']['top']>=m['headlineBottom']-4,m
-        assert m['lanyard']['bottom']<=m['actionsTop']+4,m
+        assert m['actionsTop']>=m['headlineBottom']-4,m
+        assert m['lanyard']['top']>=m['emailBottom']-4,m
         dimensions.append(m)
         if width in [390,1440]:page.locator('#contact').screenshot(path=str(out/f'contact-final-{width}.png'))
     page.set_viewport_size({'width':1440,'height':1000})

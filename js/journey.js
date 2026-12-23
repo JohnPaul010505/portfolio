@@ -36,7 +36,7 @@
   const movingDevices = new Map();
   const heroSpan = 360;
   // All four beats share the intro's GSAP clock. No independent reveal timers.
-  const beats = [.85, 1.35, .72, 1.4];
+  const beats = innerWidth <= 700 ? [.72, 1.05, 1.35, 1.5] : [.85, 1.35, .82, 1.55];
   const entranceDuration = beats.reduce((sum, duration) => sum + duration, 0);
 
   function svg(tag, attributes = {}) {
@@ -367,22 +367,35 @@
           const connector = add(arc[3], [arc.slice(4,7)]);
           const carry = add(arc[6], [arc.slice(7,10)]);
           const from = arc.at(-1), text = box(copy), title = box(copy.querySelector('h1'));
-          const left = {x:Math.max(12,text.x-18),y:title.y+title.h*.56};
+          const left = {x:Math.max(12,text.x-18),y:title.y+title.h*1.08};
           const right = {x:Math.min(innerWidth-12,text.x+text.w+18),y:left.y};
-          // Dip below the logo, round the left edge, then sweep through the name.
+          // Round both ends of the underline, keeping the trail clear of the letters.
           const departure = add(from, [[
             {x:from.x,y:from.y+52},
-            {x:left.x,y:left.y+34}, left
+            {x:left.x,y:left.y+54}, left
           ]]);
-          const sweep = add(left, [[
-            {x:left.x,y:left.y-34},
-            {x:right.x-text.w*.25,y:right.y-12}, right
-          ]]);
+          const midX = (left.x + right.x) / 2;
+          const radius = Math.min(46, text.w * .11);
+          const sweep = add(left, [
+            [{x:left.x,y:left.y-16}, {x:midX-radius,y:left.y}, {x:midX,y:left.y}],
+            [{x:midX+radius,y:left.y}, {x:right.x,y:left.y-16}, right]
+          ]);
           const approach = Math.min(150, text.w * .25);
-          add(right, [[
-            {x:Math.min(innerWidth-20,right.x+approach),y:right.y+Math.max(80,approach*30/(text.w*.22))},
-            p(-.30,.8772),start
-          ]]);
+          if (innerWidth <= 700) {
+            // The phone portrait sits below the text. Follow its outer edge
+            // instead of cutting diagonally through the actions and face.
+            const corner = { x: innerWidth - 14, y: r.y - 62 };
+            add(right, [
+              [{ x: corner.x, y: right.y + 45 }, { x: corner.x, y: corner.y - 75 }, corner],
+              [{ x: corner.x, y: corner.y + 75 }, p(.24, -.09), p(-.09, .36)],
+              [p(-.20, .51), p(-.24, .898), start]
+            ]);
+          } else {
+            add(right, [[
+              {x:right.x,y:right.y+approach},
+              p(-.30,.8772),start
+            ]]);
+          }
           entryStops = {origin:carry.to,bottom:bottom.to,top:connector.to,
             left:departure.to,right:sweep.to,arrival:distance,revealX:left.x,revealWidth:right.x-left.x};
         } else {
@@ -445,7 +458,7 @@
     // Cache immutable route positions/normals once per layout. Scrolling only
     // interpolates these samples instead of traversing Bezier curves repeatedly.
     routeSamples = [];
-    const sampleCount = Math.ceil(routeLength / (quality() === 'full' ? sampleStep : 5));
+    const sampleCount = Math.ceil(routeLength / sampleStep);
     for (let i = 0; i <= sampleCount; i++) {
       const p = motionPath.getPositionOnPath(rawPath, i / sampleCount, true);
       const angle = p.angle * Math.PI / 180;
@@ -587,7 +600,10 @@
       const shapes = paths.map(() => []);
       ranges[side].forEach(([from, to]) => {
         const tier = quality();
-        const budget = tier === 'full' ? [165, 6] : tier === 'low' ? [56, 11] : [90, 8];
+        // More samples on the tight portrait turns. Keep the lighter
+        // scroll budget for long, nearly straight trips between studies.
+        const budget = state.station === 'hero' ? [210, 3]
+          : tier === 'full' ? [165, 6] : tier === 'low' ? [56, 11] : [90, 8];
         const points = samples(from, to, Math.max(3, Math.min(budget[0], Math.ceil((to - from) / budget[1]) + 1)));
         const progress = p => clamp((mix(from, to, p) - state.tail) / span);
         const join = p => entryStops ? smooth((mix(from, to, p) - entryStops.origin) / 50) : 1;
@@ -703,7 +719,7 @@
     }
     dockOrbit(false);
     positionWindow();
-    if (quality() === 'low' && now - lastRibbonFrame < 30) { queue(); return; }
+    if (quality() === 'low' && entranceFinished && now - lastRibbonFrame < 30) { queue(); return; }
     lastRibbonFrame = now;
     if (state.station === 'hero') {
       if (!world.hasAttribute('mask')) world.setAttribute('mask','url(#journey-portrait-depth)');
@@ -831,15 +847,23 @@
     queue();
   }
   function start(source, timeline, position = 0) {
-    if (started) return;
+    if (started && !source) return;
+    if (source && started) {
+      // A replay starts with the same route, even after scrolling or filtering.
+      geometryKey = '';
+      entranceFinished = false;
+      entrance.blend = 0;
+      turn.value = turn.target = turn.lastScroll = 0;
+      dockOrbit(false);
+    }
     started = true;
     if (!enabled()) { entrance.blend = 1; entranceFinished = true; return; }
     entrySource = source?.arc ? source : null;
     if (entrySource && scrollY <= 40) {
       preserveIntroArtwork();
-      if (!window.PortfolioPerformance?.compact) root.classList.add('journey-revealing');
+      root.classList.add('journey-revealing');
       layer.classList.add('is-intro-handoff');
-      (window.PortfolioPerformance?.compact ? [] : [...revealRows, portraitColumn]).forEach(element => {
+      [...revealRows, portraitColumn].forEach(element => {
         staged.set(element, element.inert);
         element.inert = true;
       });
@@ -868,22 +892,20 @@
     introTimeline.addLabel('hero:orbit', position + beats[0] + beats[1] + beats[2]);
     introTimeline.to(entrance, { blend: 1, duration: entranceDuration,
       ease: 'none', onUpdate: queue, onComplete: finishEntrance }, position);
-    const offsets = [0, .04, .15, .28, .42];
-    (window.PortfolioPerformance?.compact ? [] : revealRows).forEach((row, i) => {
+    const offsets = [0, .09, .23, .36, .51];
+    revealRows.forEach((row, i) => {
       row.style.setProperty('--journey-reveal', 0);
-      introTimeline.to(row, { '--journey-reveal': 1, duration: i === 1 ? .7 : .55,
+      introTimeline.to(row, { '--journey-reveal': 1, duration: .84,
         ease: 'power3.out', onComplete: () => {
           if (staged.has(row)) row.inert = staged.get(row);
         } }, position + beats[0] + offsets[i]);
     });
-    if (!window.PortfolioPerformance?.compact) {
-      const portraitLayers = [portraitColumn, layer.querySelector('.journey-portrait-silhouette')];
-      portraitLayers.forEach(element => element.style.setProperty('--journey-portrait', 0));
-      introTimeline.to(portraitLayers, { '--journey-portrait': 1, duration: 1.5, ease: 'power2.inOut',
-        onComplete: () => {
-          if (staged.has(portraitColumn)) portraitColumn.inert = staged.get(portraitColumn);
-        } }, position + beats[0] + beats[1] + .18);
-    }
+    const portraitLayers = [portraitColumn, layer.querySelector('.journey-portrait-silhouette')];
+    portraitLayers.forEach(element => element.style.setProperty('--journey-portrait', 0));
+    introTimeline.to(portraitLayers, { '--journey-portrait': 1, duration: 1.5, ease: 'power2.inOut',
+      onComplete: () => {
+        if (staged.has(portraitColumn)) portraitColumn.inert = staged.get(portraitColumn);
+      } }, position + beats[0] + beats[1] + .18);
   }
   function skipEntrance() {
     if (ownsIntroTimeline) introTimeline?.kill();
@@ -917,7 +939,7 @@
   document.addEventListener('portfolio:intro-finished', () => {
     layer.classList.remove('is-intro-handoff');
     start();
-  }, { once: true });
+  });
   if (!root.classList.contains('intro-active')) start();
   window.addEventListener('scroll', () => {
     if (introTimeline && !root.classList.contains('intro-active') && scrollY > 5) { introTimeline.kill(); skipEntrance(); }

@@ -4,13 +4,33 @@
 (() => {
   const root = document.documentElement;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = window.PortfolioPerformance?.compact;
-  // Deep links should land directly on the requested work or contact panel.
-  if (!root.classList.contains('intro-pending')) return;
-  if (motion.matches || (location.hash && location.hash !== '#home')) {
-    root.classList.remove('intro-active', 'intro-pending');
-    return;
+  const screen = document.getElementById('introScreen');
+  const replay = document.getElementById('replayIntro');
+  const skipButton = document.getElementById('skipIntro');
+  let originalLogo, failsafe, initialWidth;
+  let replaying = false;
+
+  // The handoff transfers SVG definitions to the star. Keep a pristine source
+  // for replays without a reload or duplicate IDs in the document.
+  function syncReplay() {
+    replay.hidden = motion.matches || !window.gsap || !window.MotionPathPlugin;
   }
+  syncReplay();
+  motion.addEventListener('change', syncReplay);
+  replay.addEventListener('click', () => {
+    if (motion.matches || root.classList.contains('intro-active')) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    timeline?.kill();
+    releaseControls();
+    window.PortfolioJourney?.skipEntrance();
+    replaying = true;
+    complete = false;
+    screen.hidden = false;
+    root.classList.add('intro-active', 'intro-pending');
+    playIntro();
+    skipButton.focus({ preventScroll: true });
+  });
+  skipButton.addEventListener('click', skip);
   let background = [];
   let complete = false;
   let flyer, timeline;
@@ -20,7 +40,7 @@
     document.removeEventListener('keydown', onKeyDown);
     motion.removeEventListener('change', onMotionChange);
     document.removeEventListener('visibilitychange', onVisibilityChange);
-    window.removeEventListener('resize', skip);
+    window.removeEventListener('resize', onResize);
     window.removeEventListener('touchstart', skip);
     window.removeEventListener('wheel', skip);
   }
@@ -30,14 +50,17 @@
     complete = true;
     window.clearTimeout(failsafe);
     flyer?.remove();
-    const screen = document.getElementById('introScreen');
     const restoreFocus = screen?.contains(document.activeElement);
-    root.classList.remove('intro-active', 'intro-pending', 'intro-leaving', 'intro-revealing');
+    root.classList.remove('intro-active', 'intro-pending', 'intro-playing', 'intro-leaving', 'intro-revealing');
+    try { sessionStorage.setItem('portfolio-intro', 'seen'); } catch {}
     background.forEach(([element, wasInert]) => { element.inert = wasInert; });
     if (screen) screen.hidden = true;
     faded.forEach((opacity, element) => { element.style.opacity = opacity; });
     faded.clear();
-    if (restoreFocus) document.getElementById('main')?.focus({ preventScroll: true });
+    if (restoreFocus || (replaying && document.activeElement === document.body)) {
+      (replaying ? replay : document.getElementById('main')).focus({ preventScroll: true });
+    }
+    replaying = false;
     document.dispatchEvent(new Event('portfolio:intro-finished'));
   }
 
@@ -47,8 +70,12 @@
     finish();
     releaseControls();
   }
+  function onResize() {
+    // Initial viewport events and browser toolbar changes aren't a skip request.
+    if (innerWidth !== initialWidth) skip();
+  }
   function onKeyDown(event) {
-    if (event.key === 'Escape') skip();
+    if (event.key === 'Escape' || event.key === 'Tab') skip();
   }
   function onMotionChange(event) {
     if (event.matches) skip();
@@ -57,17 +84,23 @@
     timeline?.paused(document.hidden);
   }
 
-  // An intro must never trap the visitor if another script or resource fails.
-  const failsafe = window.setTimeout(skip, compact ? 2100 : 3600);
-  window.addEventListener('pageshow', event => { if (event.persisted) skip(); });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && root.classList.contains('intro-active')) skip();
+  });
 
   // The script is deferred after GSAP. Start as soon as the SVG is parsed,
   // without waiting for unrelated page components to initialize.
   function playIntro() {
     if (complete || !root.classList.contains('intro-pending')) return;
-    const screen = document.getElementById('introScreen');
     const { gsap } = window;
-    if (!screen || !gsap || !window.MotionPathPlugin) { skip(); return; }
+    if (motion.matches || !screen || !gsap || !window.MotionPathPlugin) { skip(); return; }
+    root.classList.add('intro-playing');
+    // The pre-paint safety timer now hands off to this playback watchdog.
+    failsafe = window.setTimeout(skip, 5500);
+    initialWidth = innerWidth;
+    const logo = screen.querySelector('.intro-logo');
+    if (!originalLogo) originalLogo = logo.cloneNode(true);
+    else logo.replaceWith(originalLogo.cloneNode(true));
 
     background = [...document.body.children]
       .filter(element => element !== screen && element.tagName !== 'SCRIPT')
@@ -76,7 +109,7 @@
     document.addEventListener('keydown', onKeyDown);
     motion.addEventListener('change', onMotionChange);
     document.addEventListener('visibilitychange', onVisibilityChange);
-    window.addEventListener('resize', skip, { once: true });
+    window.addEventListener('resize', onResize);
     // A visitor's scroll intent always takes priority over the splash.
     window.addEventListener('touchstart', skip, { passive: true, once: true });
     window.addEventListener('wheel', skip, { passive: true, once: true });
@@ -152,7 +185,7 @@
     let lastPaint = -Infinity, lastFill = -1, lastOrbit = -1;
     function paint(elapsed) {
       const now = performance.now();
-      if (elapsed < 3050 && now - lastPaint < (window.PortfolioPerformance?.quality === 'low' ? 30 : 15)) return;
+      if (elapsed < 3050 && now - lastPaint < (window.PortfolioPerformance?.quality === 'low' ? 25 : 7)) return;
       lastPaint = now;
       outlines.forEach(item => draw(item, elapsed));
       nameOutlines.forEach(item => draw(item, elapsed));
@@ -254,7 +287,8 @@
     paint(0);
     const clock = { elapsed: 0 };
     timeline = gsap.timeline({ paused: true, onComplete: releaseControls });
-    timeline.timeScale(compact ? 3.35 : 2.15);
+    // Leave time to read the completed signature, then follow the star.
+    timeline.timeScale(1.6);
     timeline.to(clock, { elapsed: 3050, duration: 3.05, ease: 'none', onUpdate: () => paint(clock.elapsed) }, .08);
     // The 210ms artwork hold, docking flight, hero handoff and splash release
     // all share this clock. Hiding the splash does not stop the hero sequence.

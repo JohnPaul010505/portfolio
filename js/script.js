@@ -40,7 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       navItems.forEach(link => {
-        const active = link.hash === `#${entry.target.id}`;
+        const section = entry.target.id === 'approach' ? 'stack' : entry.target.id;
+        const active = link.hash === `#${section}`;
         link.classList.toggle('active', active);
         if (active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -106,7 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Triple J Gym Management',
       repository: 'https://github.com/JohnPaul010505/capstsh.git',
       layout: 'desktop',
-      description: 'Triple J is one gym management app with a desktop administration website and mobile experiences for members and trainers. The web workspace covers check-ins, attendance, memberships, reporting, feedback, and gym insights. The mobile screens begin with sign-in, then show member views followed by the trainer check-in and profile views.',
+      description: 'Gym staff need a record of visits without making members wait at the desk. Triple J separates a quick mobile check-in from the desktop tools staff use to review attendance, renewals, and membership trends.',
+      workflow: 'Follow a gym visit',
+      steps: [
+        ['View the check-in QR code', 'desktop', 7],
+        ['Check today’s visits as a trainer', 'mobile', 4],
+        ['Review attendance records', 'desktop', 9]
+      ],
       tags: ['Web application', 'Member app', 'Trainer app', 'QR check-in', 'Reports'],
       slides: [
         ['assets/capstone/login.jpg', 'Desktop web \u00b7 Administrator sign-in'],
@@ -137,7 +144,13 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Global Reciprocal College Scheduling',
       repository: 'https://github.com/JohnPaul010505/amcfinals.git',
       layout: 'desktop',
-      description: 'A cross-platform scheduling application built with Flutter, Supabase, and Firebase. Teachers can view today’s classes, find available rooms, browse assigned subjects, check their weekly schedule, and receive updates. A built-in messaging feature helps teachers contact admin about absences, changes, and conflicts.',
+      description: 'A timetable conflict can leave a teacher searching for a room between classes. This Flutter app puts conflict alerts beside today’s classes and connects teachers with administrators when a schedule needs to change.',
+      workflow: 'Resolve a scheduling conflict',
+      steps: [
+        ['Spot a clash on the dashboard', 'mobile', 3],
+        ['Find an available room', 'mobile', 4],
+        ['Message the college office', 'mobile', 9]
+      ],
       tags: ['Flutter', 'Dart', 'Supabase', 'Firebase'],
       live: 'https://amcc-8d73f.web.app',
       slides: [
@@ -159,7 +172,13 @@ document.addEventListener('DOMContentLoaded', () => {
       eyebrow: 'Mobile app · Personal finance',
       title: 'Personal Expense Tracker',
       repository: 'https://github.com/JohnPaul010505/14.git',
-      description: 'A personal finance and journaling app for tracking spending, setting a monthly budget, and reviewing daily entries. The screens bring expense categories, calendar views, mood insights, and spending alerts into one place.',
+      description: 'A monthly total tells you how much you spent, but it leaves out the context. This Flutter app pairs expenses with a journal and brings both into a calendar so you can revisit individual days.',
+      workflow: 'Review a month of spending',
+      steps: [
+        ['Log a purchase', 'mobile', 4],
+        ['Review spending by category', 'mobile', 3],
+        ['Compare purchases and entries', 'mobile', 7]
+      ],
       tags: ['Flutter', 'Dart', 'Firebase'],
       slides: [
         ['assets/1.jpg', 'Expense Tracker welcome screen'],
@@ -175,10 +194,16 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     products: {
-      eyebrow: 'Mobile screens · Inventory utility',
+      eyebrow: 'Mobile web · Inventory utility',
       title: 'Product Tracker',
       repository: 'https://github.com/JohnPaul010505/Product_trackerV2.git',
-      description: 'A personal care inventory tracker that helps keep everyday essentials in stock. Add products, track estimated days remaining, organize a shopping checklist, and get reminders when an item is running low.',
+      description: 'It’s easy to forget a nearly empty bottle until it runs out. This mobile web app estimates how many days of each product remain and keeps a restock checklist handy for the next shopping trip.',
+      workflow: 'Plan a restock',
+      steps: [
+        ['Add an essential', 'mobile', 2],
+        ['See a low-stock reminder', 'mobile', 4],
+        ['Review the shopping list', 'mobile', 3]
+      ],
       tags: ['Express', 'Vite.js', 'Supabase'],
       slides: [
         ['assets/12.jpg', 'Mobile view · Product dashboard and stock overview'],
@@ -193,6 +218,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const dialogEyebrow = document.getElementById('dialogEyebrow');
   const dialogDescription = document.getElementById('dialogDescription');
   const dialogImage = document.getElementById('dialogImage');
+  const workflowSteps = document.getElementById('workflowSteps');
+  const studyStatus = document.getElementById('studyStatus');
   const galleryCaption = document.getElementById('galleryCaption');
   const galleryCount = document.getElementById('galleryCount');
   const dialogTags = document.getElementById('dialogTags');
@@ -245,6 +272,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dialogImage.complete && dialogImage.naturalWidth) ready();
     dialogImage.alt = caption;
     galleryCaption.textContent = caption;
+    currentCase.steps.forEach(([, platform, number], i) => {
+      const button = workflowSteps.children[i];
+      if (currentPlatform === platform && slideIndex === number - 1) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
     galleryCount.textContent = `${String(slideIndex + 1).padStart(2, '0')} / ${String(activeSlides.length).padStart(2, '0')}`;
     if (dialog.open) deviceGallery.render(activeSlides, slideIndex, deviceKind, direction);
     if (screenDialog.open) {
@@ -288,21 +320,25 @@ document.addEventListener('DOMContentLoaded', () => {
       suppressEnlargeUntil = performance.now() + 400;
     }
   });
-  function selectPlatform(platform) {
-    if (closingCase || (dialog.open && platform === currentPlatform)) return;
+  function selectPlatform(platform, index = 0) {
+    if (closingCase) return;
+    if (dialog.open && platform === currentPlatform) {
+      if (slideIndex !== index) showSlide(index);
+      return;
+    }
     currentPlatform = platform;
-    activeSlides = platform === 'mobile' ? currentCase.mobileSlides : currentCase.slides;
-    deviceKind = platform === 'mobile' || currentCase === cases.expenses || currentCase === cases.products ? 'phone' : 'laptop';
+    activeSlides = platform === 'mobile' && currentCase.mobileSlides ? currentCase.mobileSlides : currentCase.slides;
+    deviceKind = platform === 'mobile' ? 'phone' : 'laptop';
     // Platform changes only the media presentation, never the panel's layout.
     platforms.querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.platform === currentPlatform));
     });
     previousSlide.disabled = nextSlide.disabled = activeSlides.length < 2;
-    showSlide(0, 0);
+    showSlide(index, 0);
   }
   platforms.addEventListener('click', event => {
     const button = event.target.closest('[data-platform]');
-    if (button && currentCase?.mobileSlides) selectPlatform(button.dataset.platform);
+    if (button && currentCase?.mobileSlides && button.dataset.platform !== currentPlatform) selectPlatform(button.dataset.platform);
   });
   document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
     currentCase = cases[button.dataset.project];
@@ -316,6 +352,24 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogTitle.textContent = currentCase.title;
     dialogEyebrow.textContent = currentCase.eyebrow;
     dialogDescription.textContent = currentCase.description;
+    studyStatus.textContent = '';
+    document.getElementById('workflowTitle').textContent = currentCase.workflow;
+    workflowSteps.replaceChildren(...currentCase.steps.map(([label, platform, number], i) => {
+      const step = document.createElement('button');
+      step.type = 'button';
+      const count = document.createElement('span');
+      count.textContent = String(i + 1).padStart(2, '0');
+      step.append(count, label);
+      step.addEventListener('click', () => {
+        selectPlatform(platform, number - 1);
+        // Keep the new screen in sight on stacked phone/tablet layouts.
+        if (matchMedia('(max-width: 960px)').matches) {
+          dialog.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+          nextSlide.focus({ preventScroll: true });
+        }
+      });
+      return step;
+    }));
     dialogTags.replaceChildren(...currentCase.tags.map(tag => { const chip = document.createElement('span'); chip.textContent = tag; return chip; }));
     if (currentCase.live) { liveLink.href = currentCase.live; liveLink.hidden = false; }
     else { liveLink.hidden = true; liveLink.removeAttribute('href'); }
@@ -325,14 +379,40 @@ document.addEventListener('DOMContentLoaded', () => {
       repositoryLink.setAttribute('aria-label', `View ${currentCase.title} on GitHub (opens in a new tab)`);
       repositoryLink.title = `View ${currentCase.title} on GitHub`;
     } else repositoryLink.removeAttribute('href');
-    selectPlatform('desktop');
+    selectPlatform(currentCase.layout === 'desktop' ? 'desktop' : 'mobile');
     dialog.showModal();
     dialog.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     deviceGallery.render(activeSlides, slideIndex, deviceKind);
     deviceGallery.openFrom();
   }));
+  // A shared link opens the same study without changing the visitor's
+  // current position or creating a history entry on every gallery action.
+  document.getElementById('copyStudy').addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.hash = 'case-' + caseTrigger.dataset.project;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      studyStatus.textContent = 'Link copied';
+    } catch {
+      studyStatus.textContent = url.href;
+    }
+  });
+  function openSharedStudy() {
+    if (dialog.open) return;
+    const trigger = [...document.querySelectorAll('[data-project]')].find(button =>
+      location.hash === '#case-' + button.dataset.project);
+    if (!trigger) return;
+    if (trigger.closest('.is-filtered')) document.querySelector('[data-filter="all"]').click();
+    trigger.closest('article').scrollIntoView({ behavior: 'instant', block: 'start' });
+    trigger.click();
+  }
+  window.addEventListener('hashchange', openSharedStudy);
+  openSharedStudy();
   dialog.addEventListener('close', () => {
+    if (location.hash === '#case-' + caseTrigger.dataset.project) {
+      history.replaceState(history.state, '', '#study-' + caseTrigger.dataset.project);
+    }
     deviceGallery.stop();
     document.body.style.overflow = savedOverflow;
     window.scrollTo({ top: savedScroll, behavior: 'instant' });
@@ -371,6 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Project filters
   document.querySelectorAll('.filter-button').forEach(filterButton => filterButton.addEventListener('click', () => {
+    if (filterButton.classList.contains('active')) return;
     const filter = filterButton.dataset.filter;
     document.querySelectorAll('.filter-button').forEach(button => {
       const active = button === filterButton;
