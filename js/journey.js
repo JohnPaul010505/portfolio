@@ -36,7 +36,10 @@
   const movingDevices = new Map();
   const heroSpan = 360;
   // All four beats share the intro's GSAP clock. No independent reveal timers.
-  const beats = innerWidth <= 700 ? [.72, 1.05, 1.35, 1.5] : [.85, 1.35, .82, 1.55];
+  // These beats run at the shared timeline's 1.6x rate. The underline
+  // takes 1.2s on a phone and 1.35s on desktop.
+  const portraitFirst = innerWidth <= 700;
+  const beats = portraitFirst ? [.86, 1.92, 1.18, 1.94] : [.94, 2.16, .94, 2.02];
   const entranceDuration = beats.reduce((sum, duration) => sum + duration, 0);
 
   function svg(tag, attributes = {}) {
@@ -378,17 +381,17 @@
           const radius = Math.min(46, text.w * .11);
           const sweep = add(left, [
             [{x:left.x,y:left.y-16}, {x:midX-radius,y:left.y}, {x:midX,y:left.y}],
-            [{x:midX+radius,y:left.y}, {x:right.x,y:left.y-16}, right]
+            [{x:midX+radius,y:left.y}, {x:right.x,y:left.y+(innerWidth <= 700 ? 16 : -16)}, right]
           ]);
           const approach = Math.min(150, text.w * .25);
           if (innerWidth <= 700) {
-            // The phone portrait sits below the text. Follow its outer edge
-            // instead of cutting diagonally through the actions and face.
-            const corner = { x: innerWidth - 14, y: r.y - 62 };
+            // Return up the right margin, then loop under the portrait.
+            // Both ends of the connector follow the adjoining tangents.
+            const edge = { x: innerWidth - 14, y: bounds.y + bounds.h + 12 };
+            const below = { x: r.x + r.w * .42, y: edge.y };
             add(right, [
-              [{ x: corner.x, y: right.y + 45 }, { x: corner.x, y: corner.y - 75 }, corner],
-              [{ x: corner.x, y: corner.y + 75 }, p(.24, -.09), p(-.09, .36)],
-              [p(-.20, .51), p(-.24, .898), start]
+              [{ x: right.x, y: right.y - 44 }, { x: edge.x, y: edge.y }, below],
+              [{ x: 12, y: below.y }, p(-.30, .8772), start]
             ]);
           } else {
             add(right, [[
@@ -847,15 +850,7 @@
     queue();
   }
   function start(source, timeline, position = 0) {
-    if (started && !source) return;
-    if (source && started) {
-      // A replay starts with the same route, even after scrolling or filtering.
-      geometryKey = '';
-      entranceFinished = false;
-      entrance.blend = 0;
-      turn.value = turn.target = turn.lastScroll = 0;
-      dockOrbit(false);
-    }
+    if (started) return;
     started = true;
     if (!enabled()) { entrance.blend = 1; entranceFinished = true; return; }
     entrySource = source?.arc ? source : null;
@@ -905,7 +900,7 @@
     introTimeline.to(portraitLayers, { '--journey-portrait': 1, duration: 1.5, ease: 'power2.inOut',
       onComplete: () => {
         if (staged.has(portraitColumn)) portraitColumn.inert = staged.get(portraitColumn);
-      } }, position + beats[0] + beats[1] + .18);
+      } }, position + (portraitFirst ? .15 : beats[0] + beats[1] + .18));
   }
   function skipEntrance() {
     if (ownsIntroTimeline) introTimeline?.kill();
@@ -939,7 +934,7 @@
   document.addEventListener('portfolio:intro-finished', () => {
     layer.classList.remove('is-intro-handoff');
     start();
-  });
+  }, { once: true });
   if (!root.classList.contains('intro-active')) start();
   window.addEventListener('scroll', () => {
     if (introTimeline && !root.classList.contains('intro-active') && scrollY > 5) { introTimeline.kill(); skipEntrance(); }

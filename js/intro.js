@@ -5,32 +5,8 @@
   const root = document.documentElement;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const screen = document.getElementById('introScreen');
-  const replay = document.getElementById('replayIntro');
-  const skipButton = document.getElementById('skipIntro');
-  let originalLogo, failsafe, initialWidth;
-  let replaying = false;
-
-  // The handoff transfers SVG definitions to the star. Keep a pristine source
-  // for replays without a reload or duplicate IDs in the document.
-  function syncReplay() {
-    replay.hidden = motion.matches || !window.gsap || !window.MotionPathPlugin;
-  }
-  syncReplay();
-  motion.addEventListener('change', syncReplay);
-  replay.addEventListener('click', () => {
-    if (motion.matches || root.classList.contains('intro-active')) return;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    timeline?.kill();
-    releaseControls();
-    window.PortfolioJourney?.skipEntrance();
-    replaying = true;
-    complete = false;
-    screen.hidden = false;
-    root.classList.add('intro-active', 'intro-pending');
-    playIntro();
-    skipButton.focus({ preventScroll: true });
-  });
-  skipButton.addEventListener('click', skip);
+  if (!root.classList.contains('intro-pending')) return;
+  let failsafe, initialWidth;
   let background = [];
   let complete = false;
   let flyer, timeline;
@@ -52,15 +28,11 @@
     flyer?.remove();
     const restoreFocus = screen?.contains(document.activeElement);
     root.classList.remove('intro-active', 'intro-pending', 'intro-playing', 'intro-leaving', 'intro-revealing');
-    try { sessionStorage.setItem('portfolio-intro', 'seen'); } catch {}
     background.forEach(([element, wasInert]) => { element.inert = wasInert; });
     if (screen) screen.hidden = true;
     faded.forEach((opacity, element) => { element.style.opacity = opacity; });
     faded.clear();
-    if (restoreFocus || (replaying && document.activeElement === document.body)) {
-      (replaying ? replay : document.getElementById('main')).focus({ preventScroll: true });
-    }
-    replaying = false;
+    if (restoreFocus) document.getElementById('main')?.focus({ preventScroll: true });
     document.dispatchEvent(new Event('portfolio:intro-finished'));
   }
 
@@ -98,10 +70,6 @@
     // The pre-paint safety timer now hands off to this playback watchdog.
     failsafe = window.setTimeout(skip, 5500);
     initialWidth = innerWidth;
-    const logo = screen.querySelector('.intro-logo');
-    if (!originalLogo) originalLogo = logo.cloneNode(true);
-    else logo.replaceWith(originalLogo.cloneNode(true));
-
     background = [...document.body.children]
       .filter(element => element !== screen && element.tagName !== 'SCRIPT')
       .map(element => [element, element.inert]);
@@ -140,6 +108,7 @@
       }
       return coordinate(t, y1, y2);
     };
+    const orbitEase = bezier(.28, .08, .65, 1);
     const rememberOpacity = element => {
       if (!faded.has(element)) faded.set(element, element.style.opacity);
       return element;
@@ -204,11 +173,12 @@
         fills[i].style.opacity = nameFill;
         strokes[i].style.strokeOpacity = 1 - nameFill * .9;
       });
-      // Original star route, duration, easing, and trail are preserved.
-      const progress = clamp((elapsed - 500) / 1700);
+      // Give the orbit the full drawing window without extending the splash.
+      const progress = clamp((elapsed - 400) / 2460);
       if (progress === lastOrbit) return;
       lastOrbit = progress;
-      const eased = 1 - Math.pow(1 - progress, 2.4);
+      // A near-linear middle keeps the crossing visible. Ease at both ends.
+      const eased = orbitEase(progress);
       const point = window.MotionPathPlugin.getPositionOnPath(routePath, eased, true);
       const angle = point.angle - endAngle;
       const visible = Math.min(1, progress / .12);

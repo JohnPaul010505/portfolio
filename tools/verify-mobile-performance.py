@@ -25,13 +25,10 @@ with sync_playwright() as p:
             page.wait_for_function("!document.documentElement.classList.contains('intro-active')",timeout=10000)
             page.wait_for_function("document.querySelector('.star-journey').dataset.phase === 'hold'", timeout=10000)
             assert not page.locator('main').evaluate('e=>e.inert')
-            page.locator('#replayIntro').tap()
-            page.wait_for_function("document.querySelector('.star-journey').dataset.phase === 'copy-reveal'", timeout=10000)
-            page.keyboard.press('Escape')
-            assert not page.locator('#portraitCard').evaluate('e=>e.closest("[inert]") !== null')
-            page.reload(wait_until='domcontentloaded')
-            assert not page.locator('#introScreen').is_visible()
-            data['checks'].append('intro settles, replays, skips and stays skipped on reload')
+            assert page.locator('#skipIntro, #replayIntro').count() == 0
+            portrait = page.locator('#portraitCard').bounding_box()
+            assert portrait['y'] + portrait['height'] <= page.locator('.hero-copy').bounding_box()['y']
+            data['checks'].append('intro settles with the portrait first and no playback buttons')
             page.locator('#portraitCard').tap()
             assert page.locator('#portraitCard').get_attribute('aria-pressed')=='true'
             page.locator('#themeToggle').tap()

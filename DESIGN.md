@@ -8,7 +8,7 @@ John Paul Hoquiton's portfolio is an editorial showcase of working web and mobil
 - Instrument Serif for the name, project titles, and section headings; Inter for reading and controls; IBM Plex Mono for compact project metadata.
 - Left-aligned editorial composition. On desktop, a sticky project index occupies a narrow column and the studies occupy the wider column. On mobile, one natural reading column replaces the sticky layout.
 - A screenshot and its description belong together. Keep the complete screen visible and provide enlargement for details. The technology orbit retains the tools' original icon colors.
-- Skills connects the stack and expertise sections in the fixed navigation. Keep Contact and the CV preview accessible. GitHub and Facebook live in the footer. On phones the introduction and both actions precede the portrait.
+- Skills connects the stack and expertise sections in the fixed navigation. Keep Contact and the CV preview accessible. GitHub and Facebook live in the footer. On phones the portrait appears above the introduction and actions.
 
 ## Motion
 
@@ -18,7 +18,7 @@ Supporting motion is limited to major heading entrances, the scroll-linked typog
 
 The scroll-motion toggle persists locally. System reduced-motion preferences take priority. Content remains readable without JavaScript, and keyboard focus removes the project-frame transform immediately.
 
-The intro plays once per tab session and can be skipped or replayed from the hero. It traces the original JPH contours and vector outlines of the full name before filling them. Keep the original star route, trail, and navbar handoff. The splash and hero share an orbital background in the existing blue-gray palette: slow light traces, occasional shooting stars, and sparse twinkling stars. Decorative detail stays clear of the main reading area. Ambient motion pauses offscreen, in hidden tabs, and behind dialogs; its own pause control persists locally. Reduced motion stops the background loops and skips the intro, and Escape exits the intro immediately.
+The intro plays on home page loads without playback buttons. Deep links and reduced motion go directly to the content. It traces the original JPH contours and vector outlines of the full name before filling them. Keep the original star route, trail, and navbar handoff. The splash and hero share an orbital background in the existing blue-gray palette: slow light traces, occasional shooting stars, and sparse twinkling stars. Decorative detail stays clear of the main reading area. Ambient motion pauses offscreen, in hidden tabs, and behind dialogs; its own pause control persists locally. Reduced motion stops the background loops and skips the intro, and Escape exits the intro immediately.
 
 The preserved JPH drawing, logo docking, and hero entrance share one GSAP timeline. The single star dips gently below the logo, rounds the left edge of the hero copy, and sweeps left to right under the name. A soft horizontal mask follows the star's actual position to reveal the five content rows. The transparent portrait reveals from bottom to top without moving its layout. Its compact S-shaped orbit uses continuous curve tangents; all portrait variants retain their actual alpha edges with one pixel of clearance. Only the lower tail renders in front of the jacket; the star and upper orbit remain behind the portrait. Escape settles the entrance immediately. Preserve the original portrait interactions and keep the project viewer free of the star.
 

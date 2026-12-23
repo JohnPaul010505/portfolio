@@ -81,7 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
     portrait.setAttribute('aria-pressed', String(sketchMode));
     portraitMode.textContent = sketchMode ? 'SKETCH / 02' : 'COLOR / 01';
     portrait.setAttribute('aria-label', `Switch to ${sketchMode ? 'color' : 'sketch'} portrait`);
-    portraitHint.lastChild.textContent = ` ${coarsePointer.matches ? 'Tap' : 'Move'} for ${sketchMode ? 'color' : 'sketch'}`;
+    const action = coarsePointer.matches ? 'Tap' : 'Hover';
+    portraitHint.lastChild.textContent = ` ${action} to see the ${sketchMode ? 'photo' : 'sketch'}`;
   }
   portrait.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
@@ -107,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Triple J Gym Management',
       repository: 'https://github.com/JohnPaul010505/capstsh.git',
       layout: 'desktop',
-      description: 'Gym staff need a record of visits without making members wait at the desk. Triple J separates a quick mobile check-in from the desktop tools staff use to review attendance, renewals, and membership trends.',
+      description: 'A member scans a QR code at the gym. Trainers can check the day’s visits on their phones, while staff use the web dashboard to review attendance, renewals, and membership trends.',
       workflow: 'Follow a gym visit',
       steps: [
         ['View the check-in QR code', 'desktop', 7],
@@ -123,10 +124,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ['assets/capstone/trainers.jpg', 'Desktop web \u00b7 Trainer directory, specialties, and availability'],
         ['assets/capstone/memberships.jpg', 'Desktop web \u00b7 Membership plans, renewals, and status'],
         ['assets/capstone/qr-codes.jpg', 'Desktop web \u00b7 QR codes for enrollment and gym check-in'],
-        ['assets/capstone/enrollments.jpg', 'Desktop web \u00b7 Pending enrollment review and approval'],
+        ['assets/capstone/enrollments.jpg', 'Desktop web \u00b7 Review pending enrollments'],
         ['assets/capstone/attendance.jpg', 'Desktop web \u00b7 Member attendance, check-in, and check-out records'],
-        ['assets/capstone/inactive-reports.jpg', 'Desktop web \u00b7 Inactive member and trainer reports'],
-        ['assets/capstone/report-export.jpg', 'Desktop web \u00b7 Report generation and export preview'],
+        ['assets/capstone/inactive-reports.jpg', 'Desktop web \u00b7 Reports on inactive members and trainers'],
+        ['assets/capstone/report-export.jpg', 'Desktop web \u00b7 Create and preview a report'],
         ['assets/capstone/feedback.jpg', 'Desktop web \u00b7 Coach feedback and member ratings'],
         ['assets/capstone/predictions.jpg', 'Desktop web \u00b7 Body-weight trend and member retention estimates'],
         ['assets/capstone/notifications.jpg', 'Desktop web \u00b7 Announcements and recent notifications'],
@@ -144,10 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Global Reciprocal College Scheduling',
       repository: 'https://github.com/JohnPaul010505/amcfinals.git',
       layout: 'desktop',
-      description: 'A timetable conflict can leave a teacher searching for a room between classes. This Flutter app puts conflict alerts beside today’s classes and connects teachers with administrators when a schedule needs to change.',
+      description: 'When two classes overlap, teachers see an alert next to their schedule. They can look up available rooms by floor and message the college office without leaving the app.',
       workflow: 'Resolve a scheduling conflict',
       steps: [
-        ['Spot a clash on the dashboard', 'mobile', 3],
+        ['Check for schedule conflicts', 'mobile', 3],
         ['Find an available room', 'mobile', 4],
         ['Message the college office', 'mobile', 9]
       ],
@@ -172,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
       eyebrow: 'Mobile app · Personal finance',
       title: 'Personal Expense Tracker',
       repository: 'https://github.com/JohnPaul010505/14.git',
-      description: 'A monthly total tells you how much you spent, but it leaves out the context. This Flutter app pairs expenses with a journal and brings both into a calendar so you can revisit individual days.',
+      description: 'Pick a date on the calendar to see what you bought and what you wrote that day. The monthly view breaks down spending by category, and the app warns you when you reach your budget.',
       workflow: 'Review a month of spending',
       steps: [
         ['Log a purchase', 'mobile', 4],
@@ -194,13 +195,13 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     products: {
-      eyebrow: 'Mobile web · Inventory utility',
+      eyebrow: 'Mobile web · Personal care',
       title: 'Product Tracker',
       repository: 'https://github.com/JohnPaul010505/Product_trackerV2.git',
-      description: 'It’s easy to forget a nearly empty bottle until it runs out. This mobile web app estimates how many days of each product remain and keeps a restock checklist handy for the next shopping trip.',
+      description: 'Product Tracker estimates how many days each personal care product will last. When something runs low, you get a reminder and can add it to your shopping list.',
       workflow: 'Plan a restock',
       steps: [
-        ['Add an essential', 'mobile', 2],
+        ['Add a product', 'mobile', 2],
         ['See a low-stock reminder', 'mobile', 4],
         ['Review the shopping list', 'mobile', 3]
       ],
@@ -265,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogImage.onload = ready;
     dialogImage.onerror = () => {
       enlarge.removeAttribute('aria-busy');
-      galleryStatus.querySelector('span').textContent = 'This screen could not load.';
+      galleryStatus.querySelector('span').textContent = 'Couldn’t load this screenshot.';
       retryScreen.hidden = false;
     };
     dialogImage.src = src;

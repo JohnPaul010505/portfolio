@@ -37,9 +37,7 @@
   <script src="js/theme.js"></script>
   <script>
     // Reserve the splash before paint without blocking on its animation code.
-    let introSeen = false;
-    try { introSeen = sessionStorage.getItem('portfolio-intro') === 'seen'; } catch {}
-    if (!introSeen && (!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const classes = document.documentElement.classList;
       classes.add('intro-active', 'intro-pending');
       const releasePending = () => {
@@ -54,7 +52,6 @@
 </head>
 <body>
   <section class="intro-screen" id="introScreen" aria-label="John Paul Hoquiton portfolio introduction">
-    <button type="button" class="skip-intro" id="skipIntro">Skip intro <span aria-hidden="true">↗</span></button>
     <svg class="intro-logo" viewBox="0 0 1536 1024" role="img" aria-labelledby="introLogoTitle">
       <title id="introLogoTitle">JPH — John Paul Hoquiton</title>
       <defs>
@@ -370,10 +367,10 @@
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <div class="hero-inner page-width">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> Seeking a development internship</p>
+          <p class="eyebrow"><span class="status-dot"></span> Open to internships</p>
           <h1 id="heroTitle"><em>John Paul Hoquiton.</em></h1>
           <p class="hero-role">Web &amp; mobile <span id="roleText">developer.</span></p>
-          <p class="hero-intro">I build apps with React, Flutter, and Supabase for tasks like checking in at the gym and finding a free classroom.</p>
+          <p class="hero-intro">I use React, Flutter, and Supabase to build tools like a classroom finder and a gym check-in app.</p>
           <div class="hero-actions">
             <a class="button button-light" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
             <a class="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
@@ -388,16 +385,12 @@
               <img loading="lazy" fetchpriority="low" decoding="async" src="assets/optimized/portrait-sketch-transparent-800.webp" srcset="assets/optimized/portrait-sketch-transparent-480.webp 480w, assets/optimized/portrait-sketch-transparent-800.webp 800w, assets/optimized/portrait-sketch-transparent-1254.webp 1254w" sizes="(max-width: 700px) min(66vw, 290px), (max-width: 1200px) 32vw, 350px" alt="" width="1254" height="1254">
               <img loading="lazy" fetchpriority="low" class="portrait-sunglasses" src="assets/optimized/portrait-sketch-sunglasses-transparent-800.webp" srcset="assets/optimized/portrait-sketch-sunglasses-transparent-480.webp 480w, assets/optimized/portrait-sketch-sunglasses-transparent-800.webp 800w, assets/optimized/portrait-sketch-sunglasses-transparent-1254.webp 1254w" sizes="(max-width: 700px) min(66vw, 290px), (max-width: 1200px) 32vw, 350px" alt="" decoding="async" width="1254" height="1254">
             </span>
-            <span class="portrait-caption"><span class="portrait-hint"><i></i> Move for sketch</span><span id="portraitMode">COLOR / 01</span></span>
+            <span class="portrait-caption"><span class="portrait-hint"><i></i> Hover to see the sketch</span><span id="portraitMode">COLOR / 01</span></span>
             <span class="portrait-crosshair" aria-hidden="true">+</span>
           </button>
         </div>
       </div>
       <a href="#work" class="hero-scroll"><span>Scroll to explore</span><i aria-hidden="true"></i></a>
-      <button class="hero-index" id="replayIntro" type="button" hidden>
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg>
-        Replay intro
-      </button>
     </section>
 
     <section class="work-section section-pad" id="work" aria-labelledby="workTitle">
@@ -405,7 +398,7 @@
         <aside class="work-intro">
         <div class="section-heading reveal">
           <div><h2 id="workTitle">Selected<br><em>work.</em></h2></div>
-          <p class="heading-aside">Explore each project through the screens people use.</p>
+          <p class="heading-aside">Open a project to see how it works, screen by screen.</p>
         </div>
         <div class="work-filters reveal" role="group" aria-label="Filter projects">
           <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All work <span>04</span></button>
@@ -424,30 +417,30 @@
           <article class="project-card project-card-featured reveal" data-kind="web mobile" id="study-capstone">
             <button class="project-open" type="button" data-project="capstone" aria-label="Open Triple J Gym Management capstone case study">
               <span class="project-visual device-scene"><span class="visual-chip">Web + mobile</span><span class="device-hardware device-laptop"><img width="1917" height="1002" decoding="async" src="assets/capstone/login.jpg" alt="Triple J administrator sign-in inside a laptop" loading="lazy" draggable="false"></span><span class="device-hardware device-phone"><img width="1080" height="2408" decoding="async" src="assets/capstone/mobile-sign-in.jpg" alt="Triple J mobile sign-in screen inside an iPhone-style frame" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
-              <span class="project-card-copy"><span class="project-card-meta"><span>Capstone project</span><span>01 / 04</span></span><span class="featured-project-details"><span class="project-card-title">Triple J<br> <em>Gym Management</em></span><span class="featured-project-summary">Members check in with a QR code. Trainers see today’s visits, and staff can review attendance and renewals from a desktop dashboard.<span class="project-detail-link">Explore the case study ↗</span></span></span><span class="project-card-foot"><span>Desktop web &#183; Member + trainer mobile</span><span>19 screens</span></span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Capstone project</span><span>01 / 04</span></span><span class="featured-project-details"><span class="project-card-title">Triple J<br> <em>Gym Management</em></span><span class="featured-project-summary">Members scan a QR code to check in. Trainers can see who came in today, and staff can track attendance and membership renewals.<span class="project-detail-link">Explore the case study ↗</span></span></span><span class="project-card-foot"><span>Web dashboard &#183; Member and trainer apps</span><span>19 screens</span></span></span>
             </button>
           </article>
 
           <article class="project-card project-card-featured project-card-scheduling reveal" data-kind="web mobile" id="study-scheduling">
             <button class="project-open" type="button" data-project="scheduling" aria-label="Open Global Reciprocal College Scheduling case study">
               <span class="project-visual device-scene"><span class="visual-chip">Web + mobile</span><span class="device-hardware device-laptop "><img width="1440" height="900" decoding="async" src="assets/scheduling-desktop.jpg" alt="College scheduling website inside a laptop" loading="lazy" draggable="false"></span><span class="device-hardware device-phone "><img width="743" height="1561" decoding="async" src="assets/18.jpg" alt="Teacher dashboard inside a phone" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
-              <span class="project-card-copy"><span class="project-card-meta"><span>Hackathon project</span><span>02 / 04</span></span><span class="featured-project-details"><span class="project-card-title">Global Reciprocal<br> <em>College Scheduling</em></span><span class="featured-project-summary">Teachers can spot timetable conflicts, find an available room by floor, and message the college office from the same app.<span class="project-detail-link">Explore the case study &#8599;</span></span></span><span class="project-card-foot"><span>Desktop web &#183; Mobile app &#183; Live updates</span><span>10 screens</span></span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Hackathon project</span><span>02 / 04</span></span><span class="featured-project-details"><span class="project-card-title">Global Reciprocal<br> <em>College Scheduling</em></span><span class="featured-project-summary">Teachers can check their schedules, find a free room on any floor, and message the college office about conflicts.<span class="project-detail-link">Explore the case study &#8599;</span></span></span><span class="project-card-foot"><span>Desktop web &#183; Mobile app &#183; Live updates</span><span>10 screens</span></span></span>
             </button>
           </article>
           <article class="project-card reveal" data-kind="mobile" id="study-expenses">
             <button class="project-open" type="button" data-project="expenses" aria-label="Open Personal Expense Tracker case study">
               <span class="project-visual device-scene device-scene-phone"><span class="visual-chip">Mobile app</span><span class="device-hardware device-phone"><img width="976" height="2045" decoding="async" src="assets/1.jpg" alt="Expense Tracker welcome screen inside a phone" loading="lazy" draggable="false"></span><span class="device-hardware device-phone device-companion"><img width="743" height="1568" decoding="async" src="assets/2.jpg" alt="Expense Tracker monthly overview inside a phone" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
-              <span class="project-card-copy"><span class="project-card-meta"><span>Personal finance</span><span>03 / 04</span></span><span class="project-card-title">Personal Expense<br> <em>Tracker</em></span><span class="featured-project-summary">Compare spending with a monthly budget and revisit purchases alongside daily journal entries.</span><span class="project-card-foot"><span>Budgets &#183; Journaling</span><span class="project-arrow">&#8599;</span></span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Personal finance</span><span>03 / 04</span></span><span class="project-card-title">Personal Expense<br> <em>Tracker</em></span><span class="featured-project-summary">Track spending against a monthly budget and see each day’s purchases alongside your journal entries.</span><span class="project-card-foot"><span>Budgets &#183; Journaling</span><span class="project-arrow">&#8599;</span></span></span>
             </button>
           </article>
           <article class="project-card reveal" data-kind="web" id="study-products">
             <button class="project-open" type="button" data-project="products" aria-label="Open Product Tracker case study">
               <span class="project-visual device-scene device-scene-phone"><span class="visual-chip">Mobile web</span><span class="device-hardware device-phone"><img width="335" height="722" decoding="async" src="assets/12.jpg" alt="Product Tracker dashboard inside an iPhone-style frame" loading="lazy" draggable="false"></span><span class="project-open-icon" aria-hidden="true">&#8599;</span></span>
-              <span class="project-card-copy"><span class="project-card-meta"><span>Inventory utility</span><span>04 / 04</span></span><span class="project-card-title">Product<br> <em>Tracker</em></span><span class="featured-project-summary">See how many days of each essential are left and turn low-stock reminders into a shopping list.</span><span class="project-card-foot"><span>Stock · Restock reminders</span><span class="project-arrow" aria-hidden="true">↗</span></span></span>
+              <span class="project-card-copy"><span class="project-card-meta"><span>Personal care</span><span>04 / 04</span></span><span class="project-card-title">Product<br> <em>Tracker</em></span><span class="featured-project-summary">See how long your personal care products will last and add anything running low to your shopping list.</span><span class="project-card-foot"><span>Stock · Restock reminders</span><span class="project-arrow" aria-hidden="true">↗</span></span></span>
             </button>
           </article>
         </div>
-        <p class="work-footnote reveal"><span class="mono-mark">↳</span> Select a study to explore screens and details.</p>
+        <p class="work-footnote reveal"><span class="mono-mark">↳</span> Open a screenshot in any case study to see it full size.</p>
         </div>
       </div>
     </section>
@@ -460,8 +453,8 @@
       <div class="stack-horizon" aria-hidden="true"></div>
       <div class="page-width stack-layout">
         <div class="stack-copy">
-          <h2 id="stackTitle"><span>My</span>&nbsp;<span>Development</span><em>Stack.</em></h2>
-          <p>React for the web, Flutter for mobile, and Supabase and Firebase for data and authentication.</p>
+          <h2 id="stackTitle"><span>My</span>&nbsp;<span>development</span><em>stack.</em></h2>
+          <p>I build websites with React and mobile apps with Flutter. For sign-in and data storage, I use Supabase and Firebase.</p>
         </div>
         <div class="stack-orbit" id="stackOrbit">
           <svg class="stack-orbit-lines" width="100%" height="100%" aria-hidden="true" focusable="false">
@@ -490,7 +483,7 @@
     <section class="expertise-section section-pad" id="approach" aria-labelledby="expertiseTitle">
       <div class="expertise-layout page-width">
         <div class="expertise-intro">
-          <p class="eyebrow">WHAT I DO</p>
+          <p class="eyebrow">What I do</p>
           <div class="expertise-heading">
             <div class="expertise-orbit" aria-hidden="true">
               <svg viewBox="0 0 680 280" preserveAspectRatio="none">
@@ -506,14 +499,10 @@
               </svg>
               <span></span>
             </div>
-            <h2 id="expertiseTitle">Good ideas,<br><em>made useful.</em></h2>
+            <h2 id="expertiseTitle">How I<br><em>build apps.</em></h2>
           </div>
-          <p class="expertise-description">Here’s how I approach the decisions behind each screen.</p>
-          <a class="expertise-cta" href="#contact">Have a project in mind?
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"/>
-            </svg>
-          </a>
+          <p class="expertise-description">I design each screen around a specific task, like finding a free classroom between lectures.</p>
+          <a class="expertise-cta button button-light" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
         <div class="expertise-list">
           <article class="expertise-item is-open">
@@ -525,7 +514,7 @@
                 <div class="expertise-detail">
                   <img src="assets/expertise/web.svg" width="320" height="160" alt="" loading="lazy" decoding="async">
                   <div>
-                    <p>For dashboards like Triple J’s, I put the numbers staff check every day up front and keep detailed records a click away.</p>
+                    <p>On the Triple J dashboard, staff can see today’s check-ins at a glance and open the attendance log for individual visits.</p>
                     <div class="expertise-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span></div>
                   </div>
                 </div>
@@ -541,7 +530,7 @@
                 <div class="expertise-detail">
                   <img src="assets/expertise/mobile.svg" width="320" height="160" alt="" loading="lazy" decoding="async">
                   <div>
-                    <p>In the college scheduling app, teachers can check today’s classes first, then switch to the full week when planning ahead.</p>
+                    <p>Teachers see today’s classes on their dashboard and can switch to the weekly view to plan ahead.</p>
                     <div class="expertise-tags"><span>Flutter</span><span>Dart</span><span>Firebase</span></div>
                   </div>
                 </div>
@@ -557,7 +546,7 @@
                 <div class="expertise-detail">
                   <img src="assets/expertise/data.svg" width="320" height="160" alt="" loading="lazy" decoding="async">
                   <div>
-                    <p>I use Supabase and Firebase for sign-in and shared data, so a timetable change can reach teachers on their phones.</p>
+                    <p>The scheduling app uses Supabase and Firebase to keep timetables up to date and notify teachers when a class changes.</p>
                     <div class="expertise-tags"><span>Supabase</span><span>Firebase</span></div>
                   </div>
                 </div>
@@ -573,7 +562,7 @@
                 <div class="expertise-detail">
                   <img src="assets/expertise/interface.svg" width="320" height="160" alt="" loading="lazy" decoding="async">
                   <div>
-                    <p>I start with the next action someone needs to take. In Product Tracker, a low-stock reminder helps people plan their next shopping trip.</p>
+                    <p>In Product Tracker, I show how many days a product will last so you can decide what to buy on your next trip.</p>
                     <div class="expertise-tags"><span>UI</span><span>UX</span><span>Prototyping</span></div>
                   </div>
                 </div>
@@ -582,23 +571,23 @@
           </article>
         </div>
       </div>
-      <div class="type-ribbon marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span></div><div class="marquee-group"><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span><span>MAKE IT CLEAR</span><span>MAKE IT USEFUL</span><span>MAKE IT LAST</span></div></div></div>
+      <div class="type-ribbon marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>WEB DEVELOPMENT</span><span>MOBILE APPS</span><span>INTERFACE DESIGN</span><span>WEB DEVELOPMENT</span><span>MOBILE APPS</span><span>INTERFACE DESIGN</span></div><div class="marquee-group"><span>WEB DEVELOPMENT</span><span>MOBILE APPS</span><span>INTERFACE DESIGN</span><span>WEB DEVELOPMENT</span><span>MOBILE APPS</span><span>INTERFACE DESIGN</span></div></div></div>
     </section>
 
     <section class="about-section section-pad" id="about" aria-labelledby="aboutTitle">
       <div class="about-laser-mount" id="aboutLaserFlow" aria-hidden="true"></div>
       <div class="page-width about-layout">
-        <div class="about-statement reveal"><p class="eyebrow">A bit about me</p><h2 id="aboutTitle">Technology is the medium.<br><em>People are the point.</em></h2><p class="about-body">I’m studying Information Technology at Global Reciprocal College in Caloocan, with a focus on web and mobile development. For a hackathon, I worked on a scheduling app to help teachers find free rooms on campus.</p><p class="about-body">I’m looking for an internship where I can work alongside other developers and learn how a team takes an app from prototype to release.</p><div class="about-skills"><span>Flutter</span><span>Supabase</span><span>Responsive web</span><span>UI / UX</span></div></div>
-        <div class="id-card-wrap reveal"><div class="id-card" id="idCard"><div class="id-card-top"><span>FIELD NOTES / 001</span><span>Jeypi—26</span></div><div class="id-card-mark">Jeypi<span>.</span></div><div class="id-card-rule"></div><div class="id-card-name">John Paul Hoquiton</div><div class="id-card-role">Web &amp; Mobile Developer</div><div class="id-card-bottom"><span>BUILD WITH INTENT</span><span class="id-card-stamp">01</span></div></div><p class="id-card-caption">Curious by nature. Developer by practice.</p></div>
+        <div class="about-statement reveal"><p class="eyebrow">A bit about me</p><h2 id="aboutTitle">I’m John Paul.<br><em>Call me Jeypi.</em></h2><p class="about-body">I’m an Information Technology student at Global Reciprocal College in Caloocan, specializing in web and mobile development. At a hackathon, I worked on a scheduling app for our teachers.</p><p class="about-body">I’m looking for an internship where I can learn from other developers and help take an app from prototype to release.</p><div class="about-skills"><span>Flutter</span><span>Supabase</span><span>Responsive web</span><span>UI / UX</span></div></div>
+        <div class="id-card-wrap reveal"><div class="id-card" id="idCard"><div class="id-card-top"><span>FIELD NOTES / 001</span><span>Jeypi—26</span></div><div class="id-card-mark">Jeypi<span>.</span></div><div class="id-card-rule"></div><div class="id-card-name">John Paul Hoquiton</div><div class="id-card-role">Web &amp; Mobile Developer</div><div class="id-card-bottom"><span>IT STUDENT</span><span class="id-card-stamp">01</span></div></div><p class="id-card-caption">Global Reciprocal College</p></div>
       </div>
     </section>
 
     <section class="certificates-section" id="certificates" aria-labelledby="certificatesTitle">
       <div class="archive-shell">
         <header class="archive-heading">
-          <p class="eyebrow">My credentials</p>
+          <p class="eyebrow">Training and events</p>
           <h2 id="certificatesTitle">CERTIFICATIONS &amp; <em>ACHIEVEMENTS</em></h2>
-          <p class="archive-subtitle">A collection of learning milestones, professional training, and technical achievements.</p>
+          <p class="archive-subtitle">Browse my certificates from courses, workshops, and seminars.</p>
         </header>
         <div id="certificateArchive"><p class="archive-load-note">Opening the certificate archive…</p></div>
         <noscript><p class="archive-load-note">Enable JavaScript to browse the interactive certificate archive.</p></noscript>
@@ -607,11 +596,11 @@
 
     <section class="contact-section" id="contact" aria-labelledby="contactTitle">
       <div class="contact-stars" id="contactStars" aria-hidden="true"></div>
-      <div class="contact-marquee marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>LET’S MAKE SOMETHING MATTER</span></div><div class="marquee-group"><span>LET’S MAKE SOMETHING MATTER</span></div></div></div>
+      <div class="contact-marquee marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>GET IN TOUCH</span><span>GET IN TOUCH</span><span>GET IN TOUCH</span></div><div class="marquee-group"><span>GET IN TOUCH</span><span>GET IN TOUCH</span><span>GET IN TOUCH</span></div></div></div>
       <div class="page-width contact-content reveal">
-        <p class="eyebrow"><span class="status-dot"></span> Get in touch</p>
+        <p class="eyebrow"><span class="status-dot"></span> Contact</p>
         <h2 id="contactTitle">Let’s work<br><em>together.</em></h2>
-        <p class="contact-copy">Looking for an intern or a project partner?<br> I’d love to hear from you.</p>
+        <p class="contact-copy">Hiring an intern or planning a project?<br> Send me a note.</p>
         <div class="contact-actions"><a class="button button-light" href="mailto:johnpaulhoquiton899@gmail.com?subject=Let%E2%80%99s%20work%20together">Email me <span aria-hidden="true">↗</span></a><button class="button button-outline" id="openMessage" type="button">Write a message</button><button class="button button-outline" id="copyEmail" type="button" data-email="johnpaulhoquiton899@gmail.com">Copy email</button></div>
         <p class="contact-email" id="copyStatus" aria-live="polite">johnpaulhoquiton899@gmail.com</p>
         <div class="contact-lanyard-mount" id="contactLanyard" aria-label="Interactive JPH contact lanyard">
@@ -644,14 +633,14 @@
     <div class="screen-viewport"><img id="screenImage" alt=""></div>
   </dialog>
   <dialog class="case-dialog message-dialog" id="messageDialog" aria-labelledby="messageTitle">
-    <div class="dialog-shell"><div class="dialog-top"><span class="eyebrow">Say hello</span><button class="dialog-close" id="messageClose" type="button" aria-label="Close message form">×</button></div><div class="message-heading"><h2 id="messageTitle">Start a <em>conversation.</em></h2><p>This form opens your email app with a draft for you to review and send.</p></div><form class="message-form" id="messageForm"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label><label>Subject<input name="subject" required></label><label>Your message<textarea name="message" rows="5" required></textarea></label><div class="message-submit-row"><button class="button button-light" type="submit">Open email draft <span aria-hidden="true">↗</span></button><p id="messageStatus" aria-live="polite"></p></div></form></div>
+    <div class="dialog-shell"><div class="dialog-top"><span class="eyebrow">Say hello</span><button class="dialog-close" id="messageClose" type="button" aria-label="Close message form">×</button></div><div class="message-heading"><h2 id="messageTitle">Write a <em>message.</em></h2><p>You’ll review and send the draft in your email app.</p></div><form class="message-form" id="messageForm"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label><label>Subject<input name="subject" required></label><label>Your message<textarea name="message" rows="5" required></textarea></label><div class="message-submit-row"><button class="button button-light" type="submit">Open email draft <span aria-hidden="true">↗</span></button><p id="messageStatus" aria-live="polite"></p></div></form></div>
   </dialog>
   <dialog class="case-dialog cv-dialog" id="cvDialog" aria-labelledby="cvTitle">
     <div class="dialog-shell">
-      <div class="dialog-top"><span class="eyebrow">Curriculum vitae · PDF / 01 page</span><button class="dialog-close" id="cvClose" type="button" aria-label="Close CV preview">×</button></div>
+      <div class="dialog-top"><span class="eyebrow">CV · One-page PDF</span><button class="dialog-close" id="cvClose" type="button" aria-label="Close CV preview">×</button></div>
       <div class="dialog-content">
         <a class="cv-preview" href="assets/Hoquiton_CV.pdf" target="_blank" rel="noopener" aria-label="Open full-size CV PDF in a new tab"><img decoding="async" src="assets/optimized/cv-page-1-800.webp" srcset="assets/optimized/cv-page-1-480.webp 480w, assets/optimized/cv-page-1-800.webp 800w, assets/optimized/cv-page-1-1012.webp 1012w" sizes="(max-width: 700px) 85vw, 600px" alt="Preview of John Paul Hoquiton's one-page CV. Open the PDF to read the full document." width="1012" height="1432" loading="lazy"><span>Open full-size PDF <span aria-hidden="true">↗</span></span></a>
-        <div class="dialog-copy"><p class="eyebrow">John Paul Hoquiton</p><h2 id="cvTitle">A closer look<br> at my <em>experience.</em></h2><p>Explore my education, skills, and projects. Keep a copy for a closer look or a future conversation.</p><a class="button button-light cv-download" href="assets/Hoquiton_CV.pdf" download="Hoquiton_CV.pdf">Download CV <span aria-hidden="true">↓</span></a></div>
+        <div class="dialog-copy"><p class="eyebrow">John Paul Hoquiton</p><h2 id="cvTitle">My <em>CV.</em></h2><p>Open the PDF to read about my education, technical skills, and training, or download a copy.</p><a class="button button-light cv-download" href="assets/Hoquiton_CV.pdf" download="Hoquiton_CV.pdf">Download CV <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
   </dialog>
