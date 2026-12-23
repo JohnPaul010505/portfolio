@@ -6,6 +6,9 @@
   const load = () => {
     if (mount.dataset.loaded) return;
     mount.dataset.loaded = 'true';
+    // Fetch the flat preview alongside the renderer, before the first swipe
+    // into Contact. It also stays usable when the bundle cannot load.
+    mount.dataset.approaching = 'true';
     const script = document.createElement('script');
     script.src = 'js/contact-lanyard.bundle.js';
     script.onerror = () => {
@@ -14,11 +17,6 @@
     };
     document.head.append(script);
   };
-
-  if (window.PortfolioPerformance?.loadWhenVisible) {
-    window.PortfolioPerformance.loadWhenVisible(section, load, 700);
-    return;
-  }
 
   if (!('IntersectionObserver' in window)) {
     load();
@@ -30,6 +28,6 @@
       observer.disconnect();
       load();
     }
-  }, { rootMargin: '700px 0px' });
+  }, { rootMargin: '900px 0px' });
   observer.observe(section);
 })();

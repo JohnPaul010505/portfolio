@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210">
+  <defs>
+    <radialGradient id="limb">
+      <stop offset=".83" stop-color="#040b18" stop-opacity=".5"/>
+      <stop offset=".90" stop-color="#0a1931"/>
+      <stop offset=".947" stop-color="#163767"/>
+      <stop offset=".956" stop-color="#4680d1"/>
+      <stop offset=".96" stop-color="#e6faff"/>
+      <stop offset=".963" stop-color="#8dc7ff"/>
+      <stop offset=".97" stop-color="#3381ff" stop-opacity=".59"/>
+      <stop offset="1" stop-color="#3381ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fall">
+      <stop stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".18"/>
+    </linearGradient>
+    <mask id="fade"><path fill="url(#fall)" d="M0 0h700v210H0z"/></mask>
+    <filter id="clouds" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".035 .14" numOctaves="3" seed="27" type="fractalNoise"/>
+      <feColorMatrix values="0 0 0 0 .48 0 0 0 0 .72 0 0 0 0 1  3 0 0 0 -1.45"/>
+    </filter>
+    <clipPath id="edge"><circle cx="-67" cy="1035" r="993"/></clipPath>
+  </defs>
+  <g mask="url(#fade)">
+    <circle cx="-67" cy="1035" r="1040" fill="url(#limb)"/>
+    <g clip-path="url(#edge)"><path d="M-40 0h620v260H-40Z" filter="url(#clouds)" transform="rotate(15 235 132)" opacity=".16"/></g>
+  </g>
+</svg>

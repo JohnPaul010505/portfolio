@@ -37,7 +37,7 @@ h1,h2,.project-card-title{text-wrap:balance}
 .work-feed .work-footnote{margin-top:32px;font-size:13px}
 .project-open:focus-visible{outline-offset:8px;border-radius:16px}
 .project-card-meta{letter-spacing:.01em}
-.stack-section .section-heading,.about-layout,.expertise-layout{row-gap:40px}
+.stack-section .section-heading,.about-layout{row-gap:40px}
 .tech-card{min-height:190px}
 .tech-card h3{margin-block:8px}
 .tech-card p{line-height:1.65}

@@ -5,9 +5,12 @@
   const root = document.documentElement;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compact = window.PortfolioPerformance?.compact;
-  if (motion.matches) return;
-
-  root.classList.add('intro-active', 'intro-pending');
+  // Deep links should land directly on the requested work or contact panel.
+  if (!root.classList.contains('intro-pending')) return;
+  if (motion.matches || (location.hash && location.hash !== '#home')) {
+    root.classList.remove('intro-active', 'intro-pending');
+    return;
+  }
   let background = [];
   let complete = false;
   let flyer, timeline;
@@ -55,14 +58,16 @@
   }
 
   // An intro must never trap the visitor if another script or resource fails.
-  const failsafe = window.setTimeout(skip, compact ? 2400 : 7500);
+  const failsafe = window.setTimeout(skip, compact ? 2100 : 3600);
   window.addEventListener('pageshow', event => { if (event.persisted) skip(); });
 
-  document.addEventListener('DOMContentLoaded', () => {
-    if (complete) return;
+  // The script is deferred after GSAP. Start as soon as the SVG is parsed,
+  // without waiting for unrelated page components to initialize.
+  function playIntro() {
+    if (complete || !root.classList.contains('intro-pending')) return;
     const screen = document.getElementById('introScreen');
     const { gsap } = window;
-    if (!screen || !gsap) { skip(); return; }
+    if (!screen || !gsap || !window.MotionPathPlugin) { skip(); return; }
 
     background = [...document.body.children]
       .filter(element => element !== screen && element.tagName !== 'SCRIPT')
@@ -107,7 +112,9 @@
       return element;
     };
     function prepare(path, delay, duration, name = false) {
-      const length = path.getTotalLength();
+      const raw = window.MotionPathPlugin.stringToRawPath(path.getAttribute('d'));
+      window.MotionPathPlugin.cacheRawPathMeasurements(raw, 16);
+      const length = raw.totalLength;
       path.style.strokeDasharray = `${length} ${length}`;
       path.style.strokeDashoffset = length;
       const tip = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -115,16 +122,17 @@
       tip.setAttribute('class', 'intro-pen-tip');
       tip.setAttribute('opacity', '0');
       tips.append(tip);
-      return { path, length, delay, duration, tip };
+      return { path, raw, length, delay, duration, tip };
     }
     const outlines = [...outline.querySelectorAll('path')].map((path, i) =>
       prepare(path, [100, 340, 860][i], [930, 1000, 480][i]));
+    const sheen = document.getElementById('introFinishLight');
     const glyphs = [...screen.querySelectorAll('.intro-name-glyph')];
     const nameOutlines = glyphs.map((glyph, i) => prepare(glyph.querySelector('.intro-name-outline'), 1900 + i * 28, 260, true));
-    const length = route.getTotalLength();
-    const end = route.getPointAtLength(length);
-    const beforeEnd = route.getPointAtLength(length - 1);
-    const endAngle = Math.atan2(end.y - beforeEnd.y, end.x - beforeEnd.x);
+    // Sample geometry in JS to avoid synchronous SVG layout after every stroke write.
+    const routePath = window.MotionPathPlugin.stringToRawPath(route.getAttribute('d'));
+    window.MotionPathPlugin.cacheRawPathMeasurements(routePath, 32);
+    const endAngle = window.MotionPathPlugin.getPositionOnPath(routePath, 1, true).angle;
     function draw(item, elapsed) {
       const progress = clamp((elapsed - item.delay) / item.duration);
       if (item.lastProgress === progress) return;
@@ -132,7 +140,7 @@
       item.path.style.strokeDashoffset = item.length * (1 - progress);
       item.path.style.opacity = progress > 0 ? '1' : '0';
       if (progress > 0 && progress < 1) {
-        const point = item.path.getPointAtLength(item.length * progress);
+        const point = window.MotionPathPlugin.getPositionOnPath(item.raw, progress);
         item.tip.setAttribute('cx', point.x);
         item.tip.setAttribute('cy', point.y);
         item.tip.setAttribute('opacity', Math.min(1, progress * 12, (1 - progress) * 12));
@@ -141,19 +149,21 @@
     const fills = glyphs.map(glyph => glyph.querySelector('.intro-name-fill'));
     const strokes = glyphs.map(glyph => glyph.querySelector('.intro-name-outline'));
     const paintedFills = [];
-    let lastPaint = -Infinity;
+    let lastPaint = -Infinity, lastFill = -1, lastOrbit = -1;
     function paint(elapsed) {
       const now = performance.now();
-      if (compact && elapsed < 3050 && now - lastPaint < 32) return;
+      if (elapsed < 3050 && now - lastPaint < (window.PortfolioPerformance?.quality === 'low' ? 30 : 15)) return;
       lastPaint = now;
       outlines.forEach(item => draw(item, elapsed));
       nameOutlines.forEach(item => draw(item, elapsed));
       const fill = smooth((elapsed - 1510) / 440);
-      mark.setAttribute('opacity', fill);
-      const sheen = document.getElementById('introFinishLight');
-      sheen.setAttribute('transform', `translate(${400 + fill * 800} 0)`);
-      sheen.setAttribute('opacity', String(Math.sin(fill * Math.PI) * .3));
-      outline.setAttribute('opacity', 1 - fill * .88);
+      if (fill !== lastFill) {
+        lastFill = fill;
+        mark.setAttribute('opacity', fill);
+        sheen.setAttribute('transform', `translate(${400 + fill * 800} 0)`);
+        sheen.setAttribute('opacity', String(Math.sin(fill * Math.PI) * .3));
+        outline.setAttribute('opacity', 1 - fill * .88);
+      }
       glyphs.forEach((glyph, i) => {
         const nameFill = smooth((elapsed - 2600 - i * 8) / 220);
         if (paintedFills[i] === nameFill) return;
@@ -163,12 +173,11 @@
       });
       // Original star route, duration, easing, and trail are preserved.
       const progress = clamp((elapsed - 500) / 1700);
+      if (progress === lastOrbit) return;
+      lastOrbit = progress;
       const eased = 1 - Math.pow(1 - progress, 2.4);
-      const distance = eased * length;
-      const point = route.getPointAtLength(distance);
-      const ahead = route.getPointAtLength(Math.min(length, distance + 1));
-      const behind = route.getPointAtLength(Math.max(0, distance - 1));
-      const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) - endAngle) * 180 / Math.PI;
+      const point = window.MotionPathPlugin.getPositionOnPath(routePath, eased, true);
+      const angle = point.angle - endAngle;
       const visible = Math.min(1, progress / .12);
       const ruleX = 290 + eased * 935;
       const settle = Math.max(0, (progress - .72) / .28);
@@ -182,7 +191,6 @@
       orbitLight.setAttribute('opacity', String(visible));
       ruleLight.setAttribute('transform', `translate(${ruleX} 727)`);
       ruleLight.setAttribute('opacity', String(visible));
-      screen.dataset.introTime = String(Math.round(elapsed));
     }
 
     function dockMark() {
@@ -214,7 +222,7 @@
           flyer.style.transform = `translate(${dx*p}px, ${dy*p}px) scale(${1+(scale-1)*p})`;
         }
       }, 3.34);
-      const artworkGroups = [...screen.querySelectorAll('.intro-logo > g:not(#introOrbitLight)')];
+      const artworkGroups = [...screen.querySelectorAll('.intro-logo > g:not(#introOrbitLight):not([mask])')];
       artworkGroups.forEach(rememberOpacity);
       timeline.to(artworkGroups, { opacity: 0, duration: .5, ease: bezier(.25, .1, .25, 1) }, 3.34);
       timeline.to(rememberOpacity(screen), { opacity: 0, duration: .65, ease: bezier(.42, 0, .58, 1) }, 3.34);
@@ -223,6 +231,9 @@
       timeline.to(navMark, { opacity: 1, duration: .2112, ease: 'none' }, 4.0888);
       root.classList.remove('intro-pending');
       root.classList.add('intro-revealing');
+      // Hand back scrolling and keyboard access while the logo finishes docking.
+      background.forEach(([element, wasInert]) => { element.inert = wasInert; });
+      background = [];
       const matrix = screen.querySelector('.intro-logo').getScreenCTM();
       if (matrix && window.PortfolioJourney) {
         // Pass the original C's exact screen coordinates to the shared ribbon.
@@ -243,12 +254,13 @@
     paint(0);
     const clock = { elapsed: 0 };
     timeline = gsap.timeline({ paused: true, onComplete: releaseControls });
-    if (compact) timeline.timeScale(2.6);
+    timeline.timeScale(compact ? 3.35 : 2.15);
     timeline.to(clock, { elapsed: 3050, duration: 3.05, ease: 'none', onUpdate: () => paint(clock.elapsed) }, .08);
     // The 210ms artwork hold, docking flight, hero handoff and splash release
     // all share this clock. Hiding the splash does not stop the hero sequence.
     timeline.call(dockMark, [], 3.34);
     timeline.call(finish, [], 4.44);
     if (!document.hidden) timeline.play(0);
-  }, { once: true });
+  }
+  playIntro();
 })();

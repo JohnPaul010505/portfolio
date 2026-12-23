@@ -14,12 +14,14 @@
   const masks = document.createElementNS(ns, 'g');
   masks.setAttribute('class', 'journey-stack-occluders');
   const outlines = items.map(() => {
-    return Array.from({length:3},(_,i) => {
+    const group = document.createElementNS(ns, 'g');
+    masks.append(group);
+    for (let i = 0; i < 3; i++) {
       const rect = document.createElementNS(ns, 'rect');
       rect.setAttribute('rx', i ? '3' : '12');
-      masks.append(rect);
-      return rect;
-    });
+      group.append(rect);
+    }
+    return group;
   });
   let geometry, active = false, visible = false, inspecting = false, lastRendered;
   let runningIntent = false, ramp;
@@ -62,10 +64,18 @@
     lengths = lengths.map(value => value / length);
     sizes = items.map(item => {
       const emblem = item.querySelector('.stack-emblem');
-      const anchor = emblem.offsetTop + emblem.offsetHeight / 2;
-      item.style.transformOrigin = `50% ${anchor}px`;
-      return {w:item.offsetWidth,anchor,
-        parts:[...item.children].map(part => ({x:part.offsetLeft,y:part.offsetTop,w:part.offsetWidth,h:part.offsetHeight}))};
+      return { anchor: emblem.offsetTop + emblem.offsetHeight / 2, w: item.offsetWidth,
+        parts: [...item.children].map(p => ({x:p.offsetLeft, y:p.offsetTop, w:p.offsetWidth, h:p.offsetHeight})) };
+    });
+    sizes.forEach(({anchor, w, parts}, i) => {
+      items[i].style.transformOrigin = '50% ' + anchor + 'px';
+      parts.forEach((part, j) => {
+        const rect = outlines[i].children[j];
+        rect.setAttribute('x', part.x - w / 2 - 3);
+        rect.setAttribute('y', part.y - anchor - 3);
+        rect.setAttribute('width', part.w + 6);
+        rect.setAttribute('height', part.h + 6);
+      });
     });
     render(clock.turns);
     return geometry;
@@ -88,19 +98,17 @@
     if (!geometry || turns === lastRendered) return;
     lastRendered = turns;
     const b = geometry.bounds;
-    element.style.setProperty('--solar-turn', `${((turns % 1 + 1) % 1) * 360}deg`);
     items.forEach((item, i) => {
       const angle = i * tau / items.length + turns * tau;
       const p = point(angle), depth = (Math.sin(angle)+1)/2;
       const scale = .84 + depth * .16;
       const size = sizes[i];
       item.style.transform = `translate(${p.x-b.x}px,${p.y-b.y}px) translate(-50%,-${size.anchor}px) scale(${scale})`;
-      item.style.opacity = .78 + depth * .22;
-      item.style.zIndex = String(3+Math.round(depth*5));
-      size.parts.forEach((part,j) => {
-        const attrs = {x:p.x+(part.x-size.w/2)*scale-3,y:p.y+(part.y-size.anchor)*scale-3,width:part.w*scale+6,height:part.h*scale+6};
-        Object.entries(attrs).forEach(([key,value]) => outlines[i][j].setAttribute(key,value));
-      });
+      item.style.opacity = .95 + depth * .05;
+      const order = String(3 + Math.round(depth * 5));
+      if (item.style.zIndex !== order) item.style.zIndex = order;
+      // After docking, the icon artwork naturally covers the light below it.
+      if (!active) outlines[i].setAttribute('transform', `translate(${p.x} ${p.y}) scale(${scale})`);
     });
     element.dataset.orbitPhase = ((turns%1+1)%1).toFixed(5);
   }
@@ -120,18 +128,18 @@
     }
     element.dataset.orbitRunning = String(running);
   }
-  element.addEventListener('pointerenter', () => { inspecting = true; sync(); });
+  element.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') { inspecting = true; sync(); } });
   element.addEventListener('pointerleave', () => { inspecting = element.contains(document.activeElement); sync(); });
   element.addEventListener('focusin', () => { inspecting = true; sync(); });
   element.addEventListener('focusout', event => { inspecting = element.contains(event.relatedTarget); sync(); });
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, { threshold: .12 }).observe(element);
+  new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; sync(); }, { threshold: .12 }).observe(element);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
   new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['data-scroll-motion']});
   document.querySelectorAll('dialog').forEach(dialog => new MutationObserver(sync).observe(dialog, {attributes:true,attributeFilter:['open']}));
   window.PortfolioStack = { element, section, measure, render, fraction, turnsAt,
     get phase() { return clock.turns; },
-    setActive(value) { active = value; sync(); } };
+    setActive(value) { if (active === value) return; active = value; lastRendered = undefined; sync(); } };
   measure();
   sync();
 })();

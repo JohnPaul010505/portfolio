@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" fill="none">
+  <defs>
+    <radialGradient id="sky" cx=".76" cy=".78" r=".83">
+      <stop stop-color="#2067d6"/><stop offset=".52" stop-color="#0c2550"/><stop offset="1" stop-color="#020712"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="white"/><stop offset=".09" stop-color="#81deff"/><stop offset=".29" stop-color="#408dff" stop-opacity=".8"/><stop offset="1" stop-color="#1c68ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#1b3f71"/><stop offset=".43" stop-color="#030916"/><stop offset="1" stop-color="#08172e"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".9" y2="1">
+      <stop stop-color="#8bccff"/><stop offset=".46" stop-color="#24518c"/><stop offset="1" stop-color="#092145"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h320v160H0z"/>
+  <g stroke="url(#edge)" stroke-width="2" fill="url(#glass)">
+    <g id="disk">
+      <path d="M91 97v20a66 18 0 0 0 132 0V97" />
+      <ellipse cx="157" cy="97" rx="66" ry="18"/>
+      <circle cx="112" cy="121" r="2" stroke="#86e0ff"/><circle cx="122" cy="124" r="2" stroke="#4e94fc"/>
+    </g>
+    <use href="#disk" y="-32"/><use href="#disk" y="-64"/>
+    <ellipse cx="157" cy="33" rx="35" ry="9" stroke="#2d5286" stroke-width="1"/>
+  </g>
+  <path d="M0 61h39l17 17h34m134-7h25l23-23h48M0 121h19l19-19h51" stroke="#418dff"/>
+  <circle cx="56" cy="78" r="13" fill="url(#flare)"/><circle cx="272" cy="48" r="16" fill="url(#flare)"/>
+  <g transform="translate(265 125) rotate(-13)">
+    <ellipse rx="114" ry="26" fill="url(#flare)" opacity=".68"/>
+    <ellipse rx="192" ry="3" fill="url(#flare)"/>
+    <ellipse rx="30" ry="1" fill="url(#flare)" transform="rotate(90)"/>
+    <ellipse rx="11" ry="3" fill="url(#flare)"/>
+  </g>
+</svg>

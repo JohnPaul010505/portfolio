@@ -384,23 +384,20 @@ document.addEventListener('DOMContentLoaded', () => {
     document.dispatchEvent(new Event('portfolio:filterchange'));
   }));
 
-  // Accordion
-  document.querySelectorAll('.expertise-trigger').forEach(trigger => trigger.addEventListener('click', () => {
-    const panel = trigger.nextElementSibling;
+  // Keep the panels in layout while the grid rows transition.
+  const services = document.querySelectorAll('.expertise-trigger');
+  services.forEach(trigger => trigger.addEventListener('click', () => {
     const opening = trigger.getAttribute('aria-expanded') !== 'true';
-    document.querySelectorAll('.expertise-trigger').forEach(other => {
-      other.setAttribute('aria-expanded', 'false');
-      other.nextElementSibling.hidden = true;
-      other.querySelector('.expertise-plus').textContent = '+';
+    services.forEach(button => {
+      const expanded = opening && button === trigger;
+      if (button.getAttribute('aria-expanded') === String(expanded)) return;
+      button.setAttribute('aria-expanded', String(expanded));
+      button.parentElement.classList.toggle('is-open', expanded);
+      const panel = button.nextElementSibling;
+      panel.setAttribute('aria-hidden', String(!expanded));
+      panel.toggleAttribute('inert', !expanded);
     });
-    if (opening) {
-      trigger.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
-      trigger.querySelector('.expertise-plus').textContent = '−';
-    }
   }));
-
-  // Contact motion now comes from the physically simulated Three.js lanyard.
 
   // Contact copy action does not claim to send the message.
   const copyButton = document.getElementById('copyEmail');
@@ -449,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Pause decorative strips offscreen and when the tab is hidden.
-  const marquees = [...document.querySelectorAll('.marquee'), starHost];
+  const marquees = [...document.querySelectorAll('.marquee, .expertise-orbit'), starHost];
   const visibleMarquees = new Set();
   function updateMarquees() {
     marquees.forEach(element => element.classList.toggle('is-paused',

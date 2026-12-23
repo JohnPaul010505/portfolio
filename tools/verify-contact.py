@@ -14,14 +14,15 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('requestfailed',lambda r:failures.append(r.url+': '+str(r.failure)))
     page.goto(origin+'/index.html#contact',wait_until='domcontentloaded')
-    page.keyboard.press('Escape')
+    page.wait_for_load_state('networkidle')
     page.evaluate("document.querySelector('#contact').scrollIntoView({behavior:'instant'})")
     page.wait_for_selector('#contactLanyardCanvas')
     page.wait_for_load_state('networkidle')
     page.wait_for_timeout(1600)
-    page.locator('#contact').screenshot(path=str(out/'contact-final-dark.png'))
+    page.screenshot(path=str(out/'contact-final-dark.png'))
     print('Dark contact captured',flush=True)
     page.evaluate("document.querySelector('#contactLanyard').scrollIntoView({behavior:'instant',block:'center'})")
+    page.wait_for_selector('#contactLanyardCanvas', state='visible')
     box=page.locator('#contactLanyard').bounding_box()
     x=box['x']+box['width']*.5;y=box['y']+box['height']*.67
     page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+65,y-20,steps=12)
@@ -39,7 +40,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.documentElement.dataset.theme==='light'")
     page.wait_for_function("window.__contactPreloadedImages?.get('assets/contact-badge-light.jpg')?.naturalWidth>0")
     page.wait_for_timeout(1000)
-    page.locator('#contact').screenshot(path=str(out/'contact-final-light.png'))
+    page.screenshot(path=str(out/'contact-final-light.png'))
     print('Drag, email copy, message dialog, theme switch checked',flush=True)
     dimensions=[]
     for width in [375,390,430,768,1024,1440,1920]:
@@ -49,7 +50,7 @@ with sync_playwright() as p:
         m=page.evaluate("""()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,lanyard:r('#contactLanyard').toJSON(),headlineBottom:r('.contact-copy').bottom,actionsTop:r('.contact-actions').top}}""")
         assert m['documentWidth']<=width,m
         canvas=page.locator('#contactLanyardCanvas').bounding_box()
-        assert canvas['x']==0 and canvas['y']==0 and canvas['width']==width and canvas['height']==1000,canvas
+        assert all(abs(canvas[k]-m['lanyard'][k])<1 for k in ('x','y','width','height')),canvas
         assert m['lanyard']['top']>=m['headlineBottom']-4,m
         assert m['lanyard']['bottom']<=m['actionsTop']+4,m
         dimensions.append(m)

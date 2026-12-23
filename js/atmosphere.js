@@ -3,7 +3,7 @@
 // Reuse the illustrated background, so its moving and still versions line up.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const surfaces = [...document.querySelectorAll('.hero, .intro-screen')];
+  const surfaces = [...document.querySelectorAll('.hero')];
   const visible = new Set();
   function sync() {
     surfaces.forEach(surface => surface.classList.toggle('ambient-running', visible.has(surface) && !surface.hidden && !reduced.matches && !document.hidden));
@@ -17,23 +17,23 @@
   document.addEventListener('visibilitychange', sync);
   sync();
 
-  fetch('assets/orbital-background.svg').then(response => {
-    if (!response.ok) throw new Error('Background unavailable');
-    return response.text();
-  }).then(source => {
-    const original = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
-    surfaces.forEach((surface, surfaceIndex) => {
-      const svg = original.cloneNode(true);
+  // The static orbital SVG already backs the splash. Animate one copy,
+  // only after the logo has docked and the hero can actually be seen.
+  if (document.documentElement.classList.contains('intro-active')) {
+    document.addEventListener('portfolio:intro-finished', animateSky, { once: true });
+  } else animateSky();
+
+  function animateSky() {
+    fetch('assets/orbital-background.svg').then(response => {
+      if (!response.ok) throw new Error('Background unavailable');
+      return response.text();
+    }).then(source => {
+      const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
+      const surface = surfaces[0];
       svg.classList.add('atmosphere');
       svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('focusable', 'false');
       svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-      // Unique paint-server IDs are required when the same SVG appears twice.
-      svg.querySelectorAll('[id]').forEach(node => {
-        const id = node.id;
-        node.id = `${id}-ambient-${surfaceIndex}`;
-        svg.querySelectorAll(`[fill="url(#${id})"]`).forEach(paint => paint.setAttribute('fill', `url(#${node.id})`));
-      });
       [...svg.children].filter(node => node.tagName === 'circle' && +node.getAttribute('r') < 2).forEach((star, i) => {
         if (i % (window.PortfolioPerformance?.compact ? 6 : 3)) return;
         star.classList.add('ambient-star');
@@ -51,7 +51,7 @@
       });
       surface.prepend(svg);
       surface.classList.add('has-atmosphere');
-    });
-    sync();
-  }).catch(() => {}); // The original static background remains available.
+      sync();
+    }).catch(() => {}); // The original static background remains available.
+  }
 })();

@@ -19,9 +19,9 @@ const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
-const MAX_STEP = 1 / 960;
+const MAX_STEP = 1 / 240;
 const ITERATIONS = 2;
-const SAMPLES = 72;
+const SAMPLES = 48;
 const FOV = 24;
 const STRAP_WIDTH = 0.36;
 const RING_RADIUS = 0.095;
@@ -333,7 +333,7 @@ const buildEnvironment = renderer => {
   panel(0.5, [0, -7, 1], [16, 6]);
   panel(0.9, [8, 0, -2], [4, 10]);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const target = pmrem.fromScene(scene, 0.035);
+  const target = pmrem.fromScene(scene, 0.035, 0.1, 100, { size: 64 });
   pmrem.dispose();
   geometry.dispose();
   materials.forEach(material => material.dispose());
@@ -507,7 +507,6 @@ const scratch = {
   e: new THREE.Vector3(),
   f: new THREE.Vector3(),
   g: new THREE.Vector3(),
-  pin: new THREE.Vector3(),
   q: new THREE.Quaternion(),
   r: new THREE.Quaternion()
 };
@@ -569,22 +568,12 @@ const solveSegment = (sim, i, h, physics) => {
   else b.addScaledVector(normal, -lambda * wb);
 };
 
-const solvePin = (body, grab, target) => {
-  const r = scratch.g.copy(grab.local).applyQuaternion(body.quaternion);
-  const delta = scratch.a.copy(target).sub(body.position).sub(r);
-  const distance = delta.length();
-  if (distance < 1e-9) return;
-  const normal = delta.divideScalar(distance);
-  const lambda = distance / bodyWeight(body, r, normal);
-  pushBody(body, r, normal.multiplyScalar(lambda));
-};
-
 const placeHanging = (sim, layout, intro) => {
   const { nodes, previous, velocities, body, anchor } = sim;
   nodes[0].copy(anchor);
   for (let i = 1; i <= JOINTS; i++) {
     nodes[i].copy(nodes[i - 1]);
-    nodes[i].y -= sim.rest * (intro ? 0.08 : 1);
+    nodes[i].y -= sim.rest * (intro ? 0.53 : 1);
     if (intro) nodes[i].x += Math.sin(i * Math.PI / JOINTS) * sim.rest * 0.12;
   }
   body.quaternion.identity();
@@ -628,7 +617,7 @@ const stepSimulation = (sim, dt, physics, time) => {
   const windX = physics.breeze * (Math.sin(time * 0.53) * 0.7 + Math.sin(time * 1.31 + 1.7) * 0.3) * 3;
   const windZ = physics.breeze * Math.sin(time * 0.37 + 0.6) * 2;
   const grab = sim.grab;
-  const pin = scratch.pin;
+  const follow = 1 - Math.exp(-22 * h);
   const nodeDrag = Math.exp(-physics.nodeDrag * h);
   const linearDrag = Math.exp(-physics.linearDrag * h);
   const angularDrag = Math.exp(-physics.angularDrag * h);
@@ -646,13 +635,6 @@ const stepSimulation = (sim, dt, physics, time) => {
     body.previous.copy(body.position);
     body.previousQuaternion.copy(body.quaternion);
     const q = body.quaternion;
-    if (grab) {
-      const turn = scratch.q.copy(grab.rotation).multiply(scratch.r.copy(q).invert());
-      if (turn.w < 0) turn.set(-turn.x, -turn.y, -turn.z, -turn.w);
-      const torque = scratch.a.set(turn.x, turn.y, turn.z).multiplyScalar(2 * physics.grip);
-      torque.addScaledVector(body.angular, -physics.gripDamping);
-      body.angular.addScaledVector(applyInverseInertia(body, torque, scratch.b), h);
-    }
     const up = scratch.a.set(0, 1, 0).applyQuaternion(q);
     const front = scratch.b.set(-up.x * up.z, -up.y * up.z, 1 - up.z * up.z);
     if (front.lengthSq() > 1e-3) {
@@ -675,10 +657,15 @@ const stepSimulation = (sim, dt, physics, time) => {
     rotateBody(body.quaternion, scratch.f.copy(body.angular).multiplyScalar(h));
 
     sim.impulses.fill(0);
-    if (grab) pin.lerpVectors(grab.from, grab.target, (s + 1) / steps);
+    // Move the center on a fixed plane. A fast swipe cannot impart torque
+    // through a corner of the card or pull it forward toward the camera.
+    if (grab) {
+      grab.from.lerp(grab.target, follow);
+      body.quaternion.copy(body.previousQuaternion).slerp(grab.rotation, follow);
+    }
     for (let iteration = 0; iteration < ITERATIONS; iteration++) {
       for (let i = 0; i < JOINTS; i++) solveSegment(sim, i, h, physics);
-      if (grab) solvePin(body, grab, pin);
+      if (grab) body.position.copy(grab.from);
     }
 
     for (let i = 1; i < JOINTS; i++) {
@@ -698,14 +685,12 @@ const stepSimulation = (sim, dt, physics, time) => {
       .addScaledVector(normal, across / (1 + physics.broadside * Math.abs(across) * h))
       .multiplyScalar(linearDrag);
     body.angular.multiplyScalar(angularDrag / (1 + physics.spinAir * body.angular.length() * h));
-    if (body.velocity.lengthSq() > 3600) body.velocity.setLength(60);
-    if (body.angular.lengthSq() > 1600) body.angular.setLength(40);
+    body.velocity.clampLength(0, 5);
+    body.angular.clampLength(0, physics.canFlip ? 40 : 2.4);
 
     nodes[JOINTS].copy(body.hang).applyQuaternion(body.quaternion).add(body.position);
     for (let i = 0; i < JOINTS; i++) sim.lengths[i] = nodes[i].distanceTo(nodes[i + 1]);
   }
-
-  if (grab) grab.from.copy(grab.target);
 
   let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.3;
   for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.05;
@@ -791,16 +776,17 @@ const Lanyard = ({
     canvas.id = 'contactLanyardCanvas';
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.visibility = 'hidden';
-    // Keep full-viewport dragging, with the canvas below Contact's text layer.
-    const contactSection = container.closest('.contact-section');
-    const strapAnchor = contactSection?.querySelector('.contact-marquee');
-    (contactSection || document.body).appendChild(canvas);
+    container.appendChild(canvas);
     container.dataset.webgl = 'ready';
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
-    const environment = buildEnvironment(renderer);
-    scene.environment = environment.texture;
+    // Keep the 3D geometry and interactions on compact devices. Directional
+    // highlights avoid the environment bake and per-pixel clearcoat/foil passes.
+    const simpleLighting = window.PortfolioPerformance?.quality !== 'full';
+    const environment = simpleLighting ? null : buildEnvironment(renderer);
+    if (environment) scene.environment = environment.texture;
+    else scene.add(new THREE.HemisphereLight(0xf4f8ff, 0xe6eeff, 1.65));
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(-2.5, 4, 6);
@@ -819,8 +805,8 @@ const Lanyard = ({
     strapTexture.wrapS = THREE.ClampToEdgeWrapping;
     // Keep one branded panel above the clasp; extend its plain fabric at the top.
     strapTexture.wrapT = THREE.ClampToEdgeWrapping;
-    const grain = buildGrainTexture();
-    const weave = buildWeaveTexture();
+    const grain = simpleLighting ? null : buildGrainTexture();
+    const weave = simpleLighting ? null : buildWeaveTexture();
     const foilUniforms = {
       foilStrength: { value: 0 },
       foilAspect: { value: 1.4 },
@@ -838,21 +824,23 @@ const Lanyard = ({
         .replace('#include <opaque_fragment>', `${FOIL_FRAGMENT_BODY}\n#include <opaque_fragment>`);
     };
 
-    const frontMaterial = new THREE.MeshPhysicalMaterial({
-      map: frontTexture,
-      normalMap: grain,
-      normalScale: new THREE.Vector2(0.06, 0.06)
-    });
-    const backMaterial = new THREE.MeshPhysicalMaterial({
-      map: backTexture,
-      normalMap: grain,
-      normalScale: new THREE.Vector2(0.06, 0.06)
-    });
-    frontMaterial.onBeforeCompile = injectFoil;
-    backMaterial.onBeforeCompile = injectFoil;
-    const edgeMaterial = new THREE.MeshPhysicalMaterial();
-    const metalMaterial = new THREE.MeshStandardMaterial({ metalness: 1 });
-    const bandMaterial = new THREE.MeshPhysicalMaterial({
+    const makeFace = map => {
+      if (simpleLighting) return new THREE.MeshPhongMaterial({ map, shininess: 28, specular: 0x252b36 });
+      const face = new THREE.MeshPhysicalMaterial({
+        map, normalMap: grain, normalScale: new THREE.Vector2(0.06, 0.06)
+      });
+      face.onBeforeCompile = injectFoil;
+      return face;
+    };
+    const frontMaterial = makeFace(frontTexture);
+    const backMaterial = makeFace(backTexture);
+    const edgeMaterial = simpleLighting ? new THREE.MeshPhongMaterial() : new THREE.MeshPhysicalMaterial();
+    const metalMaterial = simpleLighting
+      ? new THREE.MeshPhongMaterial({ specular: 0xffffff, shininess: 45 })
+      : new THREE.MeshStandardMaterial({ metalness: 1 });
+    const bandMaterial = simpleLighting ? new THREE.MeshPhongMaterial({
+      map: strapTexture, side: THREE.DoubleSide, specular: 0x151d24
+    }) : new THREE.MeshPhysicalMaterial({
       map: strapTexture,
       normalMap: weave,
       normalScale: new THREE.Vector2(0.7, 0.7),
@@ -890,7 +878,7 @@ const Lanyard = ({
     const tuck = new THREE.Vector3();
     const anchorLead = new THREE.Vector3();
     const curve = new THREE.CatmullRomCurve3(controls, false, 'centripetal');
-    const view = { width: 1, height: 1, pageLeft: 0, pageTop: 0, anchorOffset: 16, screenWidth: 1, screenHeight: 1 };
+    const view = { width: 1, height: 1, travel: 0, restY: 0 };
     let layout = cardLayout('portrait', 0.3);
     let applied = {};
     let strapScale = STRAP_WIDTH;
@@ -904,8 +892,6 @@ const Lanyard = ({
     let constrainToViewport = false;
     let captureTarget = null;
     let alive = true;
-    let placed = false;
-    let hovering = false;
     let press = null;
     let imageToken = 0;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -935,7 +921,7 @@ const Lanyard = ({
     const repaintStrap = () => {
       const s = settingsRef.current;
       tileRatio = paintStrap(strapCanvas, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]));
-      weave.repeat.set(2, 2 * tileRatio);
+      weave?.repeat.set(2, 2 * tileRatio);
       strapTexture.dispose();
       strapTexture.needsUpdate = true;
       start();
@@ -957,10 +943,11 @@ const Lanyard = ({
       foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-      // Extend the actual simulated strap to the divider without moving the badge.
-      const anchorY = viewHeight / 2 - viewHeight * view.anchorOffset / view.height;
+      const anchorY = viewHeight / 2;
+      view.travel = clamp((viewWidth - layout.width) / 2 - Math.abs(anchorX) - .2, .12, 1);
       const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
+      view.restY = hangTop - layout.hangY;
       sim.anchor.set(anchorX, anchorY, 0);
       configureSimulation(sim, layout, anchorY - hangTop);
       sim.nodes[0].copy(sim.anchor);
@@ -985,17 +972,11 @@ const Lanyard = ({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${view.anchorOffset}`;
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
       if (framingKey !== applied.framingKey) {
         frameView();
-        if (!placed) {
-          placeHanging(sim, layout, false);
-          placed = true;
-        } else {
-          // Camera changes must re-seat the simulation to prevent responsive clipping.
-          sim.grab = null;
-          placeHanging(sim, layout, false);
-        }
+        if (sim.grab) onPointerUp({ type: 'resize' });
+        placeHanging(sim, layout, false);
       }
 
       const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
@@ -1020,23 +1001,25 @@ const Lanyard = ({
 
       const finish = FINISHES[s.finish] || FINISHES.glossy;
       const card = parseColor(s.cardColor, [1, 1, 1]);
-      [frontMaterial, backMaterial].forEach(material => {
-        material.roughness = finish.roughness;
-        material.metalness = finish.metalness;
-        material.clearcoat = finish.clearcoat;
-        material.clearcoatRoughness = finish.clearcoatRoughness;
-        material.anisotropy = finish.anisotropy;
-      });
-      foilUniforms.foilStrength.value = finish.foil;
-      foilUniforms.foilAspect.value = layout.height / layout.width;
       edgeMaterial.color.setRGB(card[0] * 0.92, card[1] * 0.92, card[2] * 0.92, THREE.SRGBColorSpace);
-      edgeMaterial.roughness = Math.min(finish.roughness, 0.35);
-      edgeMaterial.metalness = finish.metalness;
-      edgeMaterial.clearcoat = 1;
-      edgeMaterial.clearcoatRoughness = 0.08;
+      if (!simpleLighting) {
+        [frontMaterial, backMaterial].forEach(material => {
+          material.roughness = finish.roughness;
+          material.metalness = finish.metalness;
+          material.clearcoat = finish.clearcoat;
+          material.clearcoatRoughness = finish.clearcoatRoughness;
+          material.anisotropy = finish.anisotropy;
+        });
+        foilUniforms.foilStrength.value = finish.foil;
+        foilUniforms.foilAspect.value = layout.height / layout.width;
+        edgeMaterial.roughness = Math.min(finish.roughness, 0.35);
+        edgeMaterial.metalness = finish.metalness;
+        edgeMaterial.clearcoat = 1;
+        edgeMaterial.clearcoatRoughness = 0.08;
+      }
       const metalLook = METALS[s.metal] || METALS.silver;
       metalMaterial.color.set(metalLook.color);
-      metalMaterial.roughness = metalLook.roughness;
+      if (!simpleLighting) metalMaterial.roughness = metalLook.roughness;
       strapScale = STRAP_WIDTH * clamp(s.strapWidth, 0.4, 2);
       if (strapScale !== applied.strapScale) {
         clampMesh.geometry.dispose();
@@ -1134,9 +1117,6 @@ const Lanyard = ({
     };
 
     const render = () => {
-      camera.setViewOffset(view.width, view.height,
-        window.scrollX - view.pageLeft, window.scrollY - view.pageTop,
-        view.screenWidth, view.screenHeight);
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
@@ -1164,16 +1144,20 @@ const Lanyard = ({
         nodeAir: 0.2,
         twist: 30,
         twistDamping: 3,
-        grip: 40,
-        gripDamping: 6,
+        canFlip: s.flipOnClick,
         restThreshold: window.PortfolioPerformance?.compact ? 1e-3 : 2e-4,
         breeze: reducedMotion || (window.PortfolioPerformance?.quality !== 'full' && time > 5) ? 0 : clamp(s.breeze, 0, 1)
       };
     };
 
+    let pausedForScroll = false;
     const tick = now => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
+      // The local canvas moves natively with the page. Keep the last frame
+      // while swiping and continue the swing as soon as scrolling settles.
+      pausedForScroll = !sim.grab && !!window.PortfolioPerformance?.scrolling;
+      if (pausedForScroll) return;
       const compact = window.PortfolioPerformance?.quality !== 'full';
       if (compact && !sim.grab && now - last < 32) { raf = requestAnimationFrame(tick); return; }
       if (compact) {
@@ -1189,6 +1173,7 @@ const Lanyard = ({
       const current = physics();
       stepSimulation(sim, dt, current, time);
       if (constrainToViewport) keepBadgeInView();
+      if (sim.calm > .5 && !sim.grab) constrainToViewport = false;
       const body = sim.body;
       if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
         sim.grab = null;
@@ -1223,7 +1208,7 @@ const Lanyard = ({
           }
         }
       }
-      const edgeX = 1 - 16 / view.screenWidth, edgeY = 1 - 16 / view.screenHeight;
+      const edgeX = 1 - 16 / view.width, edgeY = 1 - 16 / view.height;
       const dx = minX < -edgeX ? -edgeX - minX : maxX > edgeX ? edgeX - maxX : 0;
       const dy = minY < -edgeY ? -edgeY - minY : maxY > edgeY ? edgeY - maxY : 0;
       if (!dx && !dy) return;
@@ -1238,9 +1223,10 @@ const Lanyard = ({
     };
 
     const toPointer = event => {
+      const rect = container.getBoundingClientRect();
       pointer.set(
-        (event.clientX / view.screenWidth) * 2 - 1,
-        -(event.clientY / view.screenHeight) * 2 + 1
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1
       );
       raycaster.setFromCamera(pointer, camera);
     };
@@ -1253,7 +1239,7 @@ const Lanyard = ({
 
     const setCursor = value => {
       if (canvas.style.cursor !== value) canvas.style.cursor = value;
-      if (document.documentElement.style.cursor !== value) document.documentElement.style.cursor = value;
+      if (container.style.cursor !== value) container.style.cursor = value;
     };
 
     const flip = point => {
@@ -1268,22 +1254,24 @@ const Lanyard = ({
       body.angular.addScaledVector(up, FLIP_SPIN * direction);
     };
 
+    const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const dragPoint = new THREE.Vector3();
+    const tilt = new THREE.Euler();
     const onPointerDown = event => {
-      if (!visible || !entered || !settingsRef.current.interactive || event.button > 0 ||
-        event.target.closest('a,button,input,textarea,select,dialog')) return;
+      if (!visible || !entered || !settingsRef.current.interactive || event.button > 0 || sim.grab) return;
       toPointer(event);
       const hit = pickCard();
-      if (!hit) return;
+      if (!hit || !raycaster.ray.intersectPlane(dragPlane, dragPoint)) return;
       sim.grab = {
-        local: hit.point.clone().sub(sim.body.position).applyQuaternion(sim.body.quaternion.clone().invert()),
+        id: event.pointerId,
+        offset: sim.body.position.clone().sub(dragPoint),
         rotation: sim.body.quaternion.clone(),
-        reach: hit.distance,
-        from: hit.point.clone(),
-        target: hit.point.clone()
+        from: sim.body.position.clone(),
+        target: sim.body.position.clone()
       };
       press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
       constrainToViewport = true;
-      captureTarget = event.target;
+      captureTarget = container;
       captureTarget.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
       event.preventDefault();
@@ -1293,30 +1281,37 @@ const Lanyard = ({
     const onPointerMove = event => {
       if (!visible || !entered || !settingsRef.current.interactive) return;
       if (!sim.grab && event.pointerType === 'touch') return;
-      if (!sim.grab && event.target.closest('a,button,input,textarea,select,dialog')) {
-        setCursor('');
-        return;
-      }
+      const grab = sim.grab;
+      if (grab && event.pointerId !== grab.id) return;
       toPointer(event);
-      if (sim.grab) {
+      if (grab) {
         if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
-        raycaster.ray.at(sim.grab.reach, sim.grab.target);
+        if (!raycaster.ray.intersectPlane(dragPlane, dragPoint)) return;
+        dragPoint.add(grab.offset);
+        // Soft limits preserve fine movements near the resting position.
+        const swing = Math.tanh((dragPoint.x - sim.anchor.x) / view.travel);
+        const lift = clamp(dragPoint.y - view.restY, -.11, .26);
+        grab.target.set(sim.anchor.x + swing * view.travel, view.restY + lift + .13 * swing * swing, 0);
+        grab.rotation.setFromEuler(tilt.set(-lift * .2, -.12 * swing, .19 * swing));
         start();
         return;
       }
       if (event.pointerType === 'touch') return;
-      hovering = !!pickCard();
-      setCursor(hovering ? 'grab' : '');
+      setCursor(pickCard() ? 'grab' : '');
     };
 
     const onPointerUp = event => {
-      if (!sim.grab) return;
+      if (!sim.grab || (event.pointerId != null && sim.grab.id !== event.pointerId)) return;
+      const id = sim.grab.id;
       sim.grab = null;
+      sim.body.velocity.clampLength(0, 2.2);
+      sim.body.angular.clampLength(0, 1.2);
+      sim.velocities.forEach(v => v.clampLength(0, 3));
       if (settingsRef.current.flipOnClick && press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
       press = null;
-      captureTarget?.releasePointerCapture?.(event.pointerId);
+      if (captureTarget?.hasPointerCapture?.(id)) captureTarget.releasePointerCapture(id);
       captureTarget = null;
-      setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
+      setCursor('');
       start();
     };
 
@@ -1327,31 +1322,25 @@ const Lanyard = ({
       if (pickCard()) event.preventDefault();
     };
 
-    window.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
-    window.addEventListener('lostpointercapture', onPointerUp);
+    container.addEventListener('pointerdown', onPointerDown);
+    container.addEventListener('pointermove', onPointerMove);
+    container.addEventListener('pointerup', onPointerUp);
+    container.addEventListener('pointercancel', onPointerUp);
+    container.addEventListener('lostpointercapture', onPointerUp);
     // Only a touch on the actual badge suppresses a swipe. Other sections keep
     // the browser's fast native scroll path, including Safari and in-app views.
-    const touchSurface = contactSection || container;
-    touchSurface.addEventListener('touchstart', onTouchStart, { passive: false });
+    window.addEventListener('blur', onPointerUp);
+    container.addEventListener('touchstart', onTouchStart, { passive: false });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      const rect = container.getBoundingClientRect();
-      view.pageLeft = rect.left + window.scrollX;
-      view.pageTop = rect.top + window.scrollY;
-      view.anchorOffset = strapAnchor ? strapAnchor.getBoundingClientRect().bottom - rect.top : 16;
-      view.screenWidth = document.documentElement.clientWidth;
-      view.screenHeight = window.innerHeight;
       const tier = window.PortfolioPerformance?.quality || 'full';
       const ratio = Math.min(window.devicePixelRatio || 1, clamp(settingsRef.current.pixelRatio, 1, 2),
-        tier === 'full' ? 2 : 1.25, Math.sqrt((tier === 'full' ? Infinity : tier === 'low' ? 260000 : 450000) * resolutionScale * resolutionScale / (view.screenWidth * view.screenHeight)));
-      if (renderer.getPixelRatio() !== ratio || canvas.width !== Math.floor(view.screenWidth * ratio) || canvas.height !== Math.floor(view.screenHeight * ratio)) {
+        tier === 'full' ? 2 : 1.25, Math.sqrt((tier === 'full' ? Infinity : tier === 'low' ? 260000 : 450000) * resolutionScale * resolutionScale / (view.width * view.height)));
+      if (renderer.getPixelRatio() !== ratio || canvas.width !== Math.floor(view.width * ratio) || canvas.height !== Math.floor(view.height * ratio)) {
         renderer.setPixelRatio(ratio);
-        renderer.setSize(view.screenWidth, view.screenHeight);
+        renderer.setSize(view.width, view.height);
       }
       apply();
       render();
@@ -1359,38 +1348,41 @@ const Lanyard = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    if (strapAnchor) resizeObserver.observe(strapAnchor);
-    if (contactSection) resizeObserver.observe(contactSection.querySelector('.contact-content'));
-    resizeObserver.observe(document.querySelector('main') || document.body);
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (!entered && entry.intersectionRatio >= 0.3) {
+    const intersectionObserver = new IntersectionObserver(entries => {
+      // A quick reversal can queue an exit and re-entry in the same frame.
+      visible = entries[entries.length - 1].isIntersecting;
+      if (!entered && visible) {
         entered = true;
         placeHanging(sim, layout, settingsRef.current.intro && !reducedMotion);
         container.dataset.entrance = reducedMotion ? 'static' : 'dropped';
       }
       canvas.style.visibility = visible && entered ? 'visible' : 'hidden';
-      if (!visible) { cancelAnimationFrame(raf); raf = 0; sim.grab = null; constrainToViewport = false; setCursor(''); }
+      if (!visible) {
+        onPointerUp({ type: 'leave' });
+        cancelAnimationFrame(raf);
+        raf = 0;
+        setCursor('');
+      }
       if (visible) start();
-    }, { threshold: [0, 0.3] });
+    });
     intersectionObserver.observe(container);
     const onVisibility = () => {
-      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      if (document.hidden) { onPointerUp({ type: 'hide' }); cancelAnimationFrame(raf); raf = 0; }
       else start();
     };
-    const onQuality = () => { reducedMotion = motion.matches; resize(); start(); };
+    const onScrollIdle = () => { if (pausedForScroll) start(); };
+    const onQuality = () => {
+      reducedMotion = motion.matches;
+      if (reducedMotion) {
+        onPointerUp({ type: 'motionchange' });
+        placeHanging(sim, layout, false);
+      }
+      resize();
+      start();
+    };
+    document.addEventListener('portfolio:scrollidle', onScrollIdle);
     document.addEventListener('visibilitychange', onVisibility);
     document.addEventListener('portfolio:qualitychange', onQuality);
-    const onScroll = () => {
-      if (!sim.grab) constrainToViewport = false;
-      if (visible && entered && !raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', resize, { passive: true });
-
     applyRef.current = apply;
     resize();
 
@@ -1400,21 +1392,21 @@ const Lanyard = ({
       applyRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      document.removeEventListener('portfolio:scrollidle', onScrollIdle);
       document.removeEventListener('visibilitychange', onVisibility);
       document.removeEventListener('portfolio:qualitychange', onQuality);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
-      window.removeEventListener('lostpointercapture', onPointerUp);
-      touchSurface.removeEventListener('touchstart', onTouchStart);
+      container.removeEventListener('pointerdown', onPointerDown);
+      container.removeEventListener('pointermove', onPointerMove);
+      container.removeEventListener('pointerup', onPointerUp);
+      container.removeEventListener('pointercancel', onPointerUp);
+      container.removeEventListener('lostpointercapture', onPointerUp);
+      window.removeEventListener('blur', onPointerUp);
+      container.removeEventListener('touchstart', onTouchStart);
       setCursor('');
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
-      [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
-      environment.dispose();
+      [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture?.dispose());
+      environment?.dispose();
       renderer.dispose();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };

@@ -4,9 +4,9 @@
 (() => {
   const root = document.documentElement;
   const portrait = document.getElementById('portraitCard');
-  const { gsap, ScrollTrigger, MotionPathPlugin: motionPath } = window;
-  if (!portrait || !gsap || !ScrollTrigger || !motionPath) return;
-  gsap.registerPlugin(ScrollTrigger, motionPath);
+  const { gsap, MotionPathPlugin: motionPath } = window;
+  if (!portrait || !gsap || !motionPath) return;
+  gsap.registerPlugin(motionPath);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ns = 'http://www.w3.org/2000/svg';
@@ -23,20 +23,20 @@
   const staged = new Map();
   const turn = { value: 0, target: 0, lastScroll: 0, time: 0 };
   let entrySource = null, entryStops = null, introCarry = null;
-  let stations = [], rawPath, routeLength = 0, master, trigger, introTimeline;
+  let stations = [], rawPath, routeLength = 0, introTimeline;
   let ownsIntroTimeline = false;
   let bendLimits = [];
   let started = false, ready = false, refreshing = false, frame = 0, refreshTimer;
   let geometryKey = '', renderKey = '', entranceFinished = false;
-  let lastRibbonFrame = 0;
+  let lastRibbonFrame = 0, windowTop = -1;
   let routeSamples = [];
-  const sampleStep = 2;
+  const sampleStep = 3;
   const quality = () => window.PortfolioPerformance?.quality || 'full';
   const depthTargets = new Map();
   const movingDevices = new Map();
   const heroSpan = 360;
   // All four beats share the intro's GSAP clock. No independent reveal timers.
-  const beats = [1.35, 2.2, .95, 2.05];
+  const beats = [.85, 1.35, .72, 1.4];
   const entranceDuration = beats.reduce((sum, duration) => sum + duration, 0);
 
   function svg(tag, attributes = {}) {
@@ -89,7 +89,6 @@
     material.id = id;
     layer.querySelector('defs').append(material);
   });
-  const canvas = layer.querySelector('svg');
   const world = layer.querySelector('.journey-world');
   const tailWorld = layer.querySelector('.journey-tail-world');
   const star = layer.querySelector('.journey-star');
@@ -128,22 +127,35 @@
     group.append(...paths, motes);
     return { side, paths, motes };
   });
-  // The settled ellipse never changes shape. Native SVG dash movement carries
-  // its light trail, instead of rebuilding thousands of coordinates per frame.
-  const stackRibbon = svg('g', {class:'journey-stack-ribbon',mask:'url(#journey-depth)',fill:'none','stroke-linecap':'round'});
+  // The orbit scrolls with the actual diagram, including between JS frames.
+  // The viewport-sized journey is only needed during the approach.
+  const orbitCanvas = svg('svg', { class: 'stack-flight', 'aria-hidden': 'true', focusable: 'false' });
+  const stackRibbon = svg('g', { class: 'journey-stack-ribbon', fill: 'none', 'stroke-linecap': 'round' });
   const stackStrokes = [
-    ['#38b5ff',14,.42,'url(#journey-soft-glow)'],
-    ['#52baff',6.2,.8], ['#a6e8ff',3.2,1], ['#f4fcff',1.35,1],
-    ['#71bfff',.65,.35], ['#b9eaff',.55,.28]
-  ].map(([color,width,opacity,filter], i) => {
-    const path = svg('path', {stroke:color,'stroke-width':width,opacity,pathLength:1,
-      'stroke-dasharray':'.94 .06',...(filter?{filter}:{})});
+    ['#38b5ff', 16, .12], ['#52baff', 8, .36], ['#a6e8ff', 3.8, .85],
+    ['#f4fcff', 1.6, 1], ['#71bfff', .65, .48], ['#b9eaff', .55, .32]
+  ].map(([stroke, width, opacity]) => {
+    const path = svg('path', { stroke, 'stroke-width': width, opacity, pathLength: 1 });
     stackRibbon.append(path);
     return path;
   });
-  stackRibbon.style.display='none';
-  layer.querySelector('.journey-art').append(stackRibbon);
-  let stackRibbonVisible = false;
+  const orbitStar = svg('g', { class:'stack-flight-star' });
+  const aura = layer.querySelector('#journey-star-aura').cloneNode(true);
+  aura.id = 'stack-flight-aura';
+  orbitStar.append(svg('circle', { r: 74, fill: 'url(#stack-flight-aura)' }),
+    svg('path', { d: starShape(1), fill: '#fff' }));
+  orbitCanvas.append(aura, stackRibbon, orbitStar);
+  orbitCanvas.style.display = 'none';
+  stack?.element.prepend(orbitCanvas);
+  function dockOrbit(docked, running = docked) {
+    stack?.setActive(running);
+    if (docked === (orbitCanvas.style.display !== 'none')) return;
+    orbitCanvas.style.display = docked ? '' : 'none';
+    if (docked) layer.hidden = true;
+    else turn.lastNode = null;
+    renderKey = '';
+  }
+
   const dust = Array.from({ length: 18 }, (_, i) => i >= 14
     ? svg('path', { class: 'journey-sparkle', d: 'M0 -3.6 L.55 -.55 L3.6 0 L.55 .55 L0 3.6 L-.55 .55 L-3.6 0 L-.55 -.55Z' })
     : svg('circle', { r: .55 + ((i * 7) % 9) * .075 }));
@@ -151,6 +163,7 @@
   const occluders = layer.querySelector('.journey-occluders');
   const depth = layer.querySelector('#journey-depth');
   const glow = layer.querySelector('#journey-soft-glow');
+  const portraitMask = layer.querySelector('#journey-portrait-depth');
   const ribbonColor = layer.querySelector('#journey-silver-blue');
   ribbonColor.setAttribute('gradientUnits', 'userSpaceOnUse');
   const ribbonStops = ['#4ba9f1', '#a5eaff', '#93dcff', '#e8faff'];
@@ -162,37 +175,30 @@
     const definitions = svg('defs');
     const ids = ['introOrbit', 'introGlow', 'introSpark', 'introTopRibbon', 'introBottomRibbon',
       'introTraceFeather', 'introTopReveal', 'introBottomReveal'];
-    ids.forEach(id => definitions.append(document.getElementById(id).cloneNode(true)));
+    // Transfer the completed strokes and their paint servers once. The
+    // splash no longer needs them and the references keep their original IDs.
+    ids.forEach(id => definitions.append(document.getElementById(id)));
     group.append(definitions);
     ['introTopReveal', 'introBottomReveal'].forEach(id => {
-      group.append(document.querySelector(`.intro-logo > g[mask="url(#${id})"]`).cloneNode(true));
+      group.append(document.querySelector(`.intro-logo > g[mask="url(#${id})"]`));
     });
-    // Keep the actual ribbon, fine streaks and fixed flecks. No approximation
-    // of the C is drawn when the intro transfers ownership to this overlay.
-    group.querySelectorAll('*').forEach(element => {
-      [...element.attributes].forEach(attribute => {
-        let value = attribute.value;
-        ids.forEach(id => { value = value.replaceAll(`#${id}`, `#journey-carry-${id}`); });
-        if (attribute.name === 'id') value = `journey-carry-${value}`;
-        element.setAttribute(attribute.name, value);
-      });
-    });
-    introCarry = { group, top: group.querySelector('#journey-carry-introTopReveal path'),
-      bottom: group.querySelector('#journey-carry-introBottomReveal path'),
-      feather: group.querySelector('#journey-carry-introTraceFeather feGaussianBlur') };
-    [introCarry.top, introCarry.bottom].forEach(path => {
-      path.style.filter = 'url(#journey-carry-introTraceFeather)';
-    });
+    introCarry = { group, top: group.querySelector('#introTopReveal path'),
+      bottom: group.querySelector('#introBottomReveal path'),
+      feather: group.querySelector('#introTraceFeather feGaussianBlur') };
   }
 
   function paintIntroCarry(tail) {
     if (!introCarry || !entryStops) return;
-    introCarry.group.style.display = tail >= entryStops.origin ? 'none' : '';
+    if (tail >= entryStops.origin) {
+      introCarry.group.replaceChildren();
+      introCarry = null;
+      return;
+    }
     const [a,b,c,d,e,f] = entrySource.matrix;
     const sx = innerWidth / entrySource.width, sy = innerHeight / entrySource.height;
     introCarry.group.setAttribute('transform', `matrix(${a*sx} ${b*sy} ${c*sx} ${d*sy} ${e*sx} ${f*sy})`);
     // Start pixel-identical to the source, then soften only the moving edge.
-    introCarry.feather.setAttribute('stdDeviation', mix(4, 16, smooth(tail / 60)));
+    if (quality() === 'full' && tail < 60) introCarry.feather.setAttribute('stdDeviation', mix(4, 8, smooth(tail / 60)));
     [[introCarry.bottom, 0, entryStops.bottom], [introCarry.top, entryStops.top, entryStops.origin]].forEach(([path, from, to]) => {
       const fraction = clamp((tail - from) / (to - from));
       path.style.strokeDasharray = `${1-fraction} 1`;
@@ -222,10 +228,10 @@
       x: bounds.x + portrait.clientLeft, y: bounds.y + portrait.clientTop,
       width: w, height: h, overflow: 'hidden'
     });
-    ['portrait-transparent', 'portrait-sunglasses-transparent', 'portrait-sketch-transparent', 'portrait-sketch-sunglasses-transparent'].forEach((asset, index) => {
+    portrait.querySelectorAll('img').forEach((image, index) => {
       silhouette.append(svg('image', {
         class: `portrait-depth-image portrait-depth-${index}`,
-        href: `assets/optimized/${asset}-800.webp`,
+        href: image.currentSrc || image.src,
         x: (w - imageW) * position[0], y: (h - imageH) * position[1],
         width: imageW, height: imageH, preserveAspectRatio: 'none'
       }));
@@ -278,7 +284,7 @@
   function cacheBendLimits() {
     // A shared, softened curvature envelope keeps offset filaments continuous
     // across Bezier joins and the front/back rendering boundary.
-    const count = Math.ceil(routeLength / 8) + 1;
+    const count = Math.ceil(routeLength / (quality() === 'full' ? 10 : 16)) + 1;
     const curvature = Array.from({ length: count }, (_, i) => {
       const distance = i / (count - 1) * routeLength;
       const a = pointAt(Math.max(0, distance - 12), true);
@@ -448,20 +454,22 @@
     cacheBendLimits();
     const stackNode = stations.find(node => node.id === 'stack');
     if (stackNode) {
+      const { x, y, w, h } = stackNode.bounds;
+      orbitCanvas.setAttribute('viewBox', `0 0 ${w} ${h}`);
       const points = samples(stackNode.from, stackNode.to, 220);
       stackStrokes.forEach((path,i) => {
         const offset = i < 4 ? 0 : i === 4 ? 7 : -9;
-        const d = points.map((p,j) => `${j?'L':'M'}${xy({x:p.x+p.nx*offset,y:p.y+p.ny*offset})}`).join('')+'Z';
+        const d = points.map((p,j) => `${j?'L':'M'}${xy({x:p.x-x+p.nx*offset,y:p.y-y+p.ny*offset})}`).join('')+'Z';
         path.setAttribute('d',d);
       });
     }
     layer.querySelector('#journey-route').setAttribute('d', motionPath.rawPathToString(rawPath));
     occluders.replaceChildren(...masks);
-    const height = Math.max(document.documentElement.scrollHeight, stations.at(-1).bounds.y + innerHeight);
+    const height = stations.at(-1).bounds.y + innerHeight;
     [depth, paper, layer.querySelector('#journey-portrait-depth'), layer.querySelector('.journey-portrait-paper')].forEach(element => {
       Object.entries({ x: -100, y: -100, width: innerWidth + 200, height: height + 200 }).forEach(([k, v]) => element.setAttribute(k, v));
     });
-    canvas.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
+    windowTop = -1;
     stations[0].arrive = stations[0].settle = 0;
     stations.slice(1).forEach((node, i) => {
       const previous = stations[i];
@@ -473,7 +481,9 @@
         // scroll distance without speeding up the formation of the ellipse.
         node.depart = previous.settle;
         node.arrive = Math.max(node.depart + 160, node.bounds.y - innerHeight * .72);
-        node.settle = Math.max(node.arrive + 200, node.bounds.y - innerHeight * .22);
+        // Finish by the time the whole diagram is centered on a tall phone.
+        const centered = (innerHeight - node.bounds.h) / 2 + 55;
+        node.settle = Math.max(node.arrive + 140, node.bounds.y - Math.max(innerHeight * .32, centered));
       }
     });
     return true;
@@ -499,9 +509,6 @@
   }
 
   function stateAt(time) {
-    // ScrollTrigger uses a tiny negative start at scroll zero; snap its rounding
-    // residue so returning to the hero exactly reproduces the entrance's last frame.
-    if (Math.abs(time) < .01) time = 0;
     const hero = stations[0];
     if (time < 0) {
       const p = clamp(1 + time / heroSpan);
@@ -549,18 +556,6 @@
   }
 
   function paintRibbon(state, mobile) {
-    const useStackRibbon = state.phase === 'stack-orbit';
-    if (useStackRibbon !== stackRibbonVisible) {
-      stackRibbonVisible = useStackRibbon;
-      stackRibbon.style.display = useStackRibbon ? '' : 'none';
-      ribbonLayers.forEach(({paths}) => paths.forEach(path => { path.style.display = useStackRibbon ? 'none' : ''; }));
-    }
-    if (useStackRibbon) {
-      const node = stations.at(-1);
-      const phase = ((state.head-node.from)/(node.to-node.from))%1;
-      stackRibbon.setAttribute('stroke-dashoffset',.94-phase);
-      return;
-    }
     const ranges = { front: [], back: [] };
     // The preserved source artwork owns the initial arc. The procedural ribbon
     // starts at its upper tip, so no invented connector appears over JPH.
@@ -591,7 +586,8 @@
     ribbonLayers.forEach(({ side, paths }) => {
       const shapes = paths.map(() => []);
       ranges[side].forEach(([from, to]) => {
-        const budget = quality() === 'full' ? [260, 5] : quality() === 'low' ? [80, 10] : [130, 7];
+        const tier = quality();
+        const budget = tier === 'full' ? [165, 6] : tier === 'low' ? [56, 11] : [90, 8];
         const points = samples(from, to, Math.max(3, Math.min(budget[0], Math.ceil((to - from) / budget[1]) + 1)));
         const progress = p => clamp((mix(from, to, p) - state.tail) / span);
         const join = p => entryStops ? smooth((mix(from, to, p) - entryStops.origin) / 50) : 1;
@@ -603,7 +599,10 @@
         // The bright edge and secondary filaments also taper to a hairline;
         // a full-width stroke cap must never expose the moving tail's cut.
         shapes[3].push(strip(points, p => (mobile ? .58 : .8) * edge(progress(p))));
-        [-.5, .8, 1.35, 2, 2.8].forEach((spread, index) => {
+        // Fine filaments share the same centerline. Skip the outer ones on
+        // small screens where their widths would be subpixel.
+        const spreads = tier === 'full' ? [-.5, .8, 1.35, 2, 2.8] : tier === 'low' ? [.8] : [-.5, .8];
+        spreads.forEach((spread, index) => {
           const filament = points.map((point, i) => {
             const t = progress(i / (points.length - 1));
             const wave = .76 + .24 * Math.sin(t * Math.PI * 3 + index * 1.7);
@@ -622,7 +621,13 @@
           }));
         });
       });
-      paths.forEach((path, i) => path.setAttribute('d', shapes[i].join('')));
+      paths.forEach((path, i) => {
+        const d = shapes[i].join('');
+        if (d || path.hasAttribute('d')) {
+          if (d) path.setAttribute('d', d);
+          else path.removeAttribute('d');
+        }
+      });
     });
     // All slices use one material in document coordinates; splitting depth
     // must never restart the gradient or create a bright seam.
@@ -634,47 +639,82 @@
     }
   }
 
-  function capturePose() {
-    const state = stateAt(mix(-heroSpan, clock.scroll, entrance.blend));
-    const length = Math.max(1, state.head - state.tail);
-    return {
-      points: samples(state.tail, state.head, 301), length,
-      star: pointAt(mix(state.head, state.tail, turn.value)),
-      back: stations.map(node => [clamp((node.backFrom-state.tail)/length), clamp((node.backTo-state.tail)/length)])
-        .filter(([a,b]) => b > a),
-      station: state.station
-    };
+  function drawOrbit(node, wrapping) {
+    dockOrbit(true, !wrapping);
+    const length = node.to - node.from;
+    const phase = wrapping ? (wrapping.head - node.from) / length : stack.fraction(stack.phase);
+    const arc = wrapping ? Math.min(.94, (wrapping.head - wrapping.tail) / length) : .94;
+    if (phase === turn.lastOrbit && node === turn.lastNode && arc === turn.lastArc) return;
+    turn.lastOrbit = phase;
+    turn.lastNode = node;
+    turn.lastScroll = clock.scroll;
+    stack.render(wrapping ? stack.turnsAt(phase) : stack.phase);
+    const p = pointAt(node.from + phase * length);
+    if (arc !== turn.lastArc) {
+      stackRibbon.setAttribute('stroke-dasharray', `${arc} ${1 - arc}`);
+      turn.lastArc = arc;
+    }
+    stackRibbon.setAttribute('stroke-dashoffset', arc - phase);
+    orbitStar.setAttribute('transform', `translate(${p.x - node.bounds.x} ${p.y - node.bounds.y}) scale(${innerWidth <= 700 ? .39 : .54})`);
+    const phaseName = wrapping ? 'wrap' : 'stack-orbit';
+    if (layer.dataset.phase !== phaseName || layer.dataset.station !== 'stack') {
+      layer.dataset.phase = phaseName;
+      layer.dataset.station = 'stack';
+    }
+  }
+
+  // Keep a bounded SVG in document space. Native scrolling now moves the
+  // artwork and the content together, even when a frame is late.
+  function positionWindow() {
+    const top = Math.max(0, Math.floor(scrollY / 256) * 256 - 128);
+    if (windowTop === top) return;
+    windowTop = top;
+    const height = innerHeight + 512;
+    layer.style.top = top + 'px';
+    layer.style.height = height + 'px';
+    const shift = `translate(0 ${-top})`;
+    world.setAttribute('transform', shift);
+    tailWorld.setAttribute('transform', shift);
+    for (const item of [depth, portraitMask, glow]) {
+      item.setAttribute('x', '-32');
+      item.setAttribute('y', top - 32);
+      item.setAttribute('width', innerWidth + 64);
+      item.setAttribute('height', height + 64);
+    }
   }
 
   function render(now = performance.now()) {
     frame = 0;
     if (!ready || !started || !enabled() || document.hidden) { layer.hidden = true; return; }
     const last = stations.at(-1);
-    if (entranceFinished && last && scrollY > last.bounds.y + last.bounds.h + 100) {
-      layer.hidden = true;
-      stack?.setActive(false);
+    if (!last) return;
+    clock.scroll = Math.max(0, Math.min(last.settle, scrollY));
+    if (entranceFinished && last.id === 'stack' && clock.scroll >= last.settle - .01) {
+      drawOrbit(last);
       return;
     }
-    // The page scrolls at the browser's cadence. Compact devices redraw the
-    // decorative SVG at 30 Hz so filters and masks do not consume every frame.
-    if (quality() !== 'full' && now - lastRibbonFrame < 32) { queue(); return; }
-    lastRibbonFrame = now;
-    paintScene(null);
-  }
-  function paintScene(dialogState) {
     const time = mix(-heroSpan, clock.scroll, entrance.blend);
-    const state = dialogState || stateAt(time);
-    if (state.station === 'hero') world.setAttribute('mask','url(#journey-portrait-depth)');
-    else world.removeAttribute('mask');
+    const state = stateAt(time);
+    // Once the bridge clears the previous project, draw even a partial arc
+    // in diagram coordinates, including when scrolling back up.
+    if (state.station === 'stack' && state.tail >= last.from) {
+      drawOrbit(last, state);
+      return;
+    }
+    dockOrbit(false);
+    positionWindow();
+    if (quality() === 'low' && now - lastRibbonFrame < 30) { queue(); return; }
+    lastRibbonFrame = now;
+    if (state.station === 'hero') {
+      if (!world.hasAttribute('mask')) world.setAttribute('mask','url(#journey-portrait-depth)');
+    } else world.removeAttribute('mask');
     if (stack) {
       const node = stations.at(-1);
       const atStack = state.station === 'stack' && state.head >= node.from;
       stack.render(atStack ? stack.turnsAt((state.head-node.from)/(node.to-node.from)) : 0);
-      stack.setActive(entranceFinished && state.phase === 'stack-orbit');
     }
     // Hovering hardware only needs a fresh silhouette while the ribbon passes
     // behind that hardware. Keep hidden masks dirty for their next appearance.
-    const now = performance.now();
     stations.forEach(node => {
       const entry = depthTargets.get(node.target);
       if (!entry) return;
@@ -692,9 +732,9 @@
       }
       if (until && now >= until) movingDevices.delete(node.target);
     });
-    if (!dialogState) paintIntroCarry(state.tail);
+    paintIntroCarry(state.tail);
     const delta = clock.scroll-turn.lastScroll;
-    if (!dialogState && entranceFinished && Math.abs(delta)>.02) turn.target = delta<0 ? 1 : 0;
+    if (entranceFinished && Math.abs(delta)>.02) turn.target = delta<0 ? 1 : 0;
     turn.lastScroll = clock.scroll;
     const dt = Math.min(50,Math.max(0,now-(turn.time || now)));
     turn.time = now;
@@ -707,23 +747,13 @@
     if (Math.abs(destination-turn.value)<.0001) turn.value=destination;
     else queue();
     layer.hidden = state.head < .05;
-    const worldTransform = `translate(${-scrollX} ${-scrollY})`;
-    if (world.getAttribute('transform') !== worldTransform) world.setAttribute('transform',worldTransform);
-    if (tailWorld.getAttribute('transform') !== worldTransform) tailWorld.setAttribute('transform',worldTransform);
-    if (dialogState) canvas.setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight}`);
-    // Rasterize the depth mask only over the viewport, not the entire document.
-    Object.entries({x: scrollX - 32, y: scrollY - 32, width: innerWidth + 64, height: innerHeight + 64}).forEach(([k,v]) => {
-      [depth,layer.querySelector('#journey-portrait-depth'),glow].forEach(element => {
-        if (element.getAttribute(k) !== String(v)) element.setAttribute(k,v);
-      });
-    });
     if (layer.hidden) return;
     layer.dataset.scroll = clock.scroll.toFixed(3);
-    const nextRenderKey = `${state.head}:${state.tail}:${turn.value}:${dialogState?.key || ''}`;
+    const nextRenderKey = `${state.head}:${state.tail}:${turn.value}`;
     if (nextRenderKey === renderKey) return;
     renderKey = nextRenderKey;
     const starDistance = mix(state.head,state.tail,turn.value);
-    const point = dialogState?.star || pointAt(starDistance, true);
+    const point = pointAt(starDistance, true);
     if (entryStops && !entranceFinished) {
       const wipe = state.head <= entryStops.left ? 0 : state.head >= entryStops.right ? 1
         : clamp((point.x-entryStops.revealX)/entryStops.revealWidth);
@@ -771,28 +801,8 @@
     if (refreshing || !started) return;
     if (!enabled()) { stack?.measure(); return; }
     refreshing = true;
-    const changed = measure();
-    if (changed || !master) {
-      const end = Math.max(1, stations.at(-1).settle);
-      trigger?.kill();
-      master?.kill();
-      clock.scroll = 0;
-      master = gsap.timeline({ paused: true, onUpdate: queue });
-      master.to(clock, { scroll: end, duration: 1, ease: 'none' });
-      master.addLabel('hero', 0);
-      stations.slice(1).forEach(node => {
-        master.addLabel(`${node.id}:depart`, node.depart / end);
-        master.addLabel(`${node.id}:arrive`, node.arrive / end);
-        master.addLabel(node.id, node.settle / end);
-      });
-      trigger = ScrollTrigger.create({
-        id: 'portfolio-orbit', animation: master, start: 0, end: () => stations.at(-1).settle || 1,
-        scrub: .35, invalidateOnRefresh: true, onUpdate: queue
-      });
-      trigger.refresh();
-      master.progress(clamp(scrollY / end));
-      ready = true;
-    }
+    measure();
+    ready = true;
     refreshing = false;
     queue();
   }
@@ -803,7 +813,8 @@
   function clearReveal() {
     copy.style.removeProperty('--journey-wipe');
     root.classList.remove('journey-revealing');
-    root.style.removeProperty('--journey-portrait');
+    portraitColumn.style.removeProperty('--journey-portrait');
+    layer.querySelector('.journey-portrait-silhouette')?.style.removeProperty('--journey-portrait');
     staged.forEach((inert, element) => {
       element.inert = inert;
       element.style.removeProperty('--journey-reveal');
@@ -865,11 +876,14 @@
           if (staged.has(row)) row.inert = staged.get(row);
         } }, position + beats[0] + offsets[i]);
     });
-    root.style.setProperty('--journey-portrait', window.PortfolioPerformance?.compact ? 1 : 0);
-    introTimeline.to(root, { '--journey-portrait': 1, duration: 1.5, ease: 'power2.inOut',
-      onComplete: () => {
-        if (staged.has(portraitColumn)) portraitColumn.inert = staged.get(portraitColumn);
-      } }, position + beats[0] + beats[1] + .18);
+    if (!window.PortfolioPerformance?.compact) {
+      const portraitLayers = [portraitColumn, layer.querySelector('.journey-portrait-silhouette')];
+      portraitLayers.forEach(element => element.style.setProperty('--journey-portrait', 0));
+      introTimeline.to(portraitLayers, { '--journey-portrait': 1, duration: 1.5, ease: 'power2.inOut',
+        onComplete: () => {
+          if (staged.has(portraitColumn)) portraitColumn.inert = staged.get(portraitColumn);
+        } }, position + beats[0] + beats[1] + .18);
+    }
   }
   function skipEntrance() {
     if (ownsIntroTimeline) introTimeline?.kill();
@@ -884,14 +898,13 @@
   }
   function preferenceChanged() {
     if (!enabled()) {
-      stack?.setActive(false);
+      dockOrbit(false);
       introTimeline?.kill(); introTimeline = null;
       entrance.blend = 1; entranceFinished = true;
       introCarry?.group.replaceChildren();
       introCarry = null;
       clearReveal();
       layer.classList.remove('is-intro-handoff');
-      trigger?.kill(); master?.kill(); trigger = master = null;
       layer.hidden = true;
       delete root.dataset.starJourney;
     } else if (started) {
@@ -907,7 +920,7 @@
   }, { once: true });
   if (!root.classList.contains('intro-active')) start();
   window.addEventListener('scroll', () => {
-    // Keep the authored pace; normal scrolling takes over when it settles.
+    if (introTimeline && !root.classList.contains('intro-active') && scrollY > 5) { introTimeline.kill(); skipEntrance(); }
     queue();
   }, { passive: true });
   window.addEventListener('resize', refresh, { passive: true });
@@ -918,7 +931,8 @@
   reduced.addEventListener('change', preferenceChanged);
   new MutationObserver(preferenceChanged).observe(root, { attributes: true, attributeFilter: ['data-scroll-motion'] });
   const resizeObserver = new ResizeObserver(refresh);
-  [document.querySelector('main'), portrait, stack?.element, ...document.querySelectorAll('.work-feed .project-visual')].forEach(element => element && resizeObserver.observe(element));
+  if (stack) new ResizeObserver(rebuild).observe(stack.element);
+  [document.querySelector('main'), portrait, ...document.querySelectorAll('.work-feed .project-visual')].forEach(element => element && resizeObserver.observe(element));
   document.querySelector('.work-feed')?.addEventListener('transitionend', event => {
     if (event.propertyName === 'transform' && event.target.matches('.project-card')) refresh();
   });

@@ -1,6 +1,6 @@
 /* Exact vector contours are drawn before the matching solid artwork fills in. */
 .intro-screen{display:none}
-html.intro-active{overflow:hidden;background:var(--bg,#0a0a0b)}
+html.intro-pending{overflow:hidden;background:var(--bg,#0a0a0b)}
 .intro-pending body{background:var(--bg,#0a0a0b)}
 .intro-pending .site-header,.intro-pending main,.intro-pending .scroll-progress{visibility:hidden}
 .intro-active .intro-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:var(--bg,#0a0a0b);color:#fff;isolation:isolate}
@@ -38,3 +38,9 @@ html[data-theme="light"] #introStarGlow feFlood{flood-color:#edb12f}
 html[data-theme="light"] :is(#introOrbit,#introAccent,#introUnderline) stop{stop-color:#e6a524}
 html[data-theme="light"] :is(#introOrbit,#introAccent,#introUnderline) stop:last-child{stop-color:#fff8d7}
 html[data-theme="light"] .intro-logo>g[mask]{filter:sepia(1) saturate(2) hue-rotate(350deg)}
+
+/* Preserve the soft star and the luminous trail while bounding the blur
+   surfaces on high-density phone displays. */
+html:not([data-render-quality="full"]) .intro-pen-tip{filter:none}
+html:not([data-render-quality="full"]) .intro-sketch-path{filter:none}
+html:not([data-render-quality="full"]) .intro-orbit-trace{filter:none}

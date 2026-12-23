@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" fill="none">
+  <defs>
+    <radialGradient id="sky" cx=".76" cy=".78" r=".83">
+      <stop stop-color="#2067d6"/><stop offset=".52" stop-color="#0c2550"/><stop offset="1" stop-color="#020712"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="white"/><stop offset=".09" stop-color="#81deff"/><stop offset=".29" stop-color="#408dff" stop-opacity=".8"/><stop offset="1" stop-color="#1c68ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#1b3f71"/><stop offset=".43" stop-color="#030916"/><stop offset="1" stop-color="#08172e"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".9" y2="1">
+      <stop stop-color="#8bccff"/><stop offset=".46" stop-color="#24518c"/><stop offset="1" stop-color="#092145"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h320v160H0z"/>
+  <g transform="translate(75 27) rotate(-15)">
+    <rect width="103" height="201" rx="19" fill="#1b3559" stroke="#79adf2" stroke-width="2"/>
+    <rect x="3" y="3" width="97" height="195" rx="17" fill="url(#glass)" stroke="#02040c" stroke-width="4"/>
+    <rect x="34" y="8" width="35" height="7" rx="4" fill="#030710"/>
+    <circle cx="24" cy="35" r="9" fill="#83bfff"/>
+    <path d="M39 33h34m-34 6h18M15 108h47m-47 8h72m-72 8h64" stroke="#92bbea" stroke-width="3" stroke-linecap="round"/>
+    <rect x="13" y="53" width="77" height="43" rx="7" fill="#145abd"/>
+    <path d="M17 88l17-14 14 5 23-16 14 5" stroke="#c1f6ff" stroke-width="2"/>
+    <rect x="13" y="136" width="77" height="17" rx="8" fill="#287af6"/>
+  </g>
+  <g transform="translate(265 125) rotate(-13)">
+    <ellipse rx="114" ry="26" fill="url(#flare)" opacity=".68"/>
+    <ellipse rx="192" ry="3" fill="url(#flare)"/>
+    <ellipse rx="30" ry="1" fill="url(#flare)" transform="rotate(90)"/>
+    <ellipse rx="11" ry="3" fill="url(#flare)"/>
+  </g>
+</svg>

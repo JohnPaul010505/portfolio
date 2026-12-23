@@ -7,12 +7,11 @@
   const root = document.documentElement;
   const cards = [...document.querySelectorAll('.project-card')];
   const links = [...document.querySelectorAll('.study-index a')];
-  const ribbon = document.querySelector('.type-ribbon');
   const visible = new Set();
   const entrances = new Map();
   let frame = 0;
   let activeId = '';
-  let geometryDirty = true, geometry = [], ribbonGeometry;
+  let geometryDirty = true, geometry = [];
   const invalidate = () => { geometryDirty = true; queue(); };
   const clamp = value => Math.max(0, Math.min(1, value));
   const enabled = () => !reduced.matches;
@@ -34,12 +33,9 @@
         const rect = card.getBoundingClientRect();
         return { card, top: rect.top + scrollY, height: rect.height };
       });
-      const rect = ribbon.getBoundingClientRect();
-      ribbonGeometry = { top: rect.top + scrollY, height: rect.height };
       geometryDirty = false;
     }
     const boxes = geometry.map(({card, top, height}) => ({ card, rect: {top: top - scrollY, height} }));
-    const ribbonRect = { top: ribbonGeometry.top - scrollY, bottom: ribbonGeometry.top + ribbonGeometry.height - scrollY, height: ribbonGeometry.height };
     const current = [...boxes].reverse().find(({ rect }) => rect.top <= innerHeight * .48) || boxes[0];
     const nextId = current?.card.id || '';
     if (nextId !== activeId) {
@@ -61,10 +57,6 @@
       card.style.setProperty('--frame-rise', `${(remaining * (compact.matches ? 20 : 54)).toFixed(2)}px`);
       card.style.setProperty('--frame-angle', `${(remaining * (compact.matches ? 0 : 5)).toFixed(3)}deg`);
     });
-    if (enabled() && ribbonRect.top < innerHeight && ribbonRect.bottom > 0) {
-      const travel = clamp((innerHeight - ribbonRect.top) / (innerHeight + ribbonRect.height));
-      ribbon.style.setProperty('--ribbon-travel', `${(-travel * (compact.matches ? 100 : 260)).toFixed(2)}px`);
-    }
   }
   function queue() {
     if (!frame && !document.hidden) frame = requestAnimationFrame(update);
@@ -82,7 +74,7 @@
       headingObserver.unobserve(entry.target);
       if (!enabled()) return;
       const heading = entry.target;
-      const keyframes = compact.matches ? [
+      const keyframes = compact.matches || heading.closest('#approach') ? [
         { transform: 'translateY(18px)', opacity: .55 }, { transform: 'translateY(0)', opacity: 1 }
       ] : [
         { clipPath: 'inset(0 0 28% 0)', translate: '0 18px', opacity: .55 },
@@ -93,7 +85,7 @@
       animation.onfinish = animation.oncancel = () => entrances.delete(heading);
     });
   }, { threshold: .25 });
-  document.querySelectorAll('#stackTitle,#expertiseTitle,#aboutTitle,#contactTitle').forEach(heading => headingObserver.observe(heading));
+  document.querySelectorAll('#stackTitle,.expertise-intro,.expertise-list,#aboutTitle,#contactTitle').forEach(heading => headingObserver.observe(heading));
 
   document.addEventListener('portfolio:filterchange', () => {
     links.forEach(link => { link.hidden = document.querySelector(link.hash).classList.contains('is-filtered'); });
@@ -103,7 +95,9 @@
   });
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', invalidate, { passive: true });
-  new ResizeObserver(invalidate).observe(document.querySelector('main'));
+  const projectSizes = new ResizeObserver(invalidate);
+  projectSizes.observe(document.querySelector('.hero'));
+  projectSizes.observe(document.querySelector('.work-feed'));
   document.fonts?.ready.then(invalidate);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }

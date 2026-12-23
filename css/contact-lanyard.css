@@ -113,7 +113,7 @@ html[data-theme="light"] .site-footer a { color: #f1f5f9; }
   position: relative;
   width: min(760px, calc(100vw - 2 * var(--pad)));
   height: clamp(460px, 42vw, 520px);
-  margin: -2px auto -2px;
+  margin: 20px auto -2px;
   isolation: isolate;
 }
 .contact-lanyard {
@@ -121,27 +121,50 @@ html[data-theme="light"] .site-footer a { color: #f1f5f9; }
   height: 100%;
 }
 .contact-lanyard-viewport {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   display: block;
   pointer-events: none;
 }
-.lanyard-fallback {
-  display: none;
+.contact-lanyard-mount::before {
+  content: "";
   position: absolute;
-  z-index: 1;
   left: 50%;
-  bottom: 5%;
-  width: min(240px, 62%);
+  top: -2px;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 4px;
+  border-radius: 4px;
+  background: #526277;
+  box-shadow: 0 1px 1px #000, inset 0 1px #97afc7;
+  z-index: 1;
+}
+.badge-placeholder, .lanyard-fallback {
+  position: absolute;
+  top: 23.4%;
+  left: 50%;
+  height: 66%;
+  max-width: 72%;
   aspect-ratio: 1.6 / 2.25;
   transform: translateX(-50%);
-  border: 1px solid #8db8df77;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 0 40px #5fb6ff30;
+  border-radius: 6%;
+  background: center / cover no-repeat;
 }
-.lanyard-fallback img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-approaching] .badge-placeholder { background-image: url(../assets/contact-badge-dark.jpg); }
+html[data-theme="light"] [data-approaching] .badge-placeholder { background-image: url(../assets/contact-badge-light.jpg); }
+.badge-placeholder::before, .lanyard-fallback::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 42%;
+  width: 16%;
+  height: 35.5%;
+  background: linear-gradient(90deg, #0d1520, #222e3b, #0d1520);
+  border-bottom: 8px solid #87909a;
+}
+.lanyard-fallback { display: none; }
+.lanyard-fallback img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .contact-lanyard[data-webgl="unavailable"] .lanyard-fallback { display: block; }
 .contact-actions { margin-top: 14px; }
 .contact-email { margin-top: 10px; }
@@ -171,7 +194,7 @@ html[data-theme="light"] .site-footer a { color: #f1f5f9; }
   .contact-lanyard-mount {
     width: min(100%, 520px);
     height: clamp(390px, 106vw, 470px);
-    margin: 6px auto 0;
+    margin: 18px auto 0;
   }
   .contact-actions { gap: 8px; margin-top: 4px; }
   .contact-actions .button { min-width: 0; padding-inline: 14px; }

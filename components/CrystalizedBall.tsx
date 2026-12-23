@@ -1275,7 +1275,11 @@ const CrystalizedBall = ({
     const frame = (now: number) => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
-      if (quality() !== 'full' && now - last < 32 && !resizePending) { raf = requestAnimationFrame(frame); return; }
+      // Keep the last composited sphere during fast swipes. The orbit above it
+      // remains aligned using native scrolling, independent of this shader.
+      const swiping = (window as any).PortfolioPerformance?.scrolling;
+      const interval = swiping ? 65 : quality() === 'full' ? 16 : 32;
+      if (now - last < interval - 1 && !resizePending) { raf = requestAnimationFrame(frame); return; }
       if (resizePending) {
         resizePending = false;
         applyResize();
@@ -1477,7 +1481,7 @@ const CrystalizedBall = ({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!visible || document.hidden || !settingsRef.current?.interactive || reducedMotion) return;
+      if (!visible || document.hidden || !settingsRef.current?.interactive || !settingsRef.current.hoverStrength || reducedMotion) return;
       const spot = locate(e);
       if (spot.inside && !pointer.inside) pointer.fresh = true;
       pointer.x = spot.x;
@@ -1538,8 +1542,9 @@ const CrystalizedBall = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const intersectionObserver = new IntersectionObserver(entries => {
+      // A quick reversal can queue an exit and re-entry in the same frame.
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible) start(); else { cancelAnimationFrame(raf); raf = 0; }
     });
     intersectionObserver.observe(container);

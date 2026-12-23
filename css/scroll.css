@@ -1,6 +1,5 @@
 /* All content is visible by default, including without JavaScript. */
 .scroll-progress span{width:100%;transform:scaleX(0);transform-origin:left;transition:none}
-.type-ribbon .marquee-track{animation:none;transform:translateX(var(--ribbon-travel,0px))}
 @media(prefers-reduced-motion:no-preference){
  html[data-scroll-motion="on"] .project-card .project-visual{
   clip-path:inset(0 var(--frame-inset,0%) round 16px);
@@ -10,6 +9,5 @@
  html[data-scroll-motion="on"] .project-card:focus-within .project-visual{clip-path:none;transform:none}
 }
 html[data-scroll-motion="off"] .project-card .project-visual{clip-path:none;transform:none}
-html[data-scroll-motion="off"] .type-ribbon .marquee-track{transform:none}
 @media(prefers-reduced-motion:reduce){.project-card .project-visual{clip-path:none;transform:none}}
 @media print{.reveal,.project-card .project-visual{opacity:1!important;transform:none!important;clip-path:none!important}}

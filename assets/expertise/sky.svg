@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" fill="none">
+  <defs>
+    <linearGradient id="trail">
+      <stop stop-color="#3879bd" stop-opacity="0"/>
+      <stop offset=".76" stop-color="#80b5ff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#3879bd" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#418cff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#4273b2" stop-opacity="0"/>
+    </radialGradient>
+    <path id="stars" d="M24 187h1m72-135h.3M177 257h.1M82 332h1M265 30h.2M346 112h1M556 238h.3M403 198h.5M283 324h.7M453 361h.4M326 394h1M665 180h.1M624 312h.1M532 16h.7M504 95h1M174 123h.4M143 369h.5M704 36h.1M615 119h.6" stroke="#98ceff" stroke-linecap="round"/>
+  </defs>
+  <ellipse cx="72" cy="50" rx="295" ry="112" transform="rotate(34 72 50)" fill="url(#light)" opacity=".38"/>
+  <ellipse cx="1390" cy="722" rx="430" ry="60" transform="rotate(-35 1390 722)" fill="url(#light)"/>
+  <path d="M543 148C1125-64 1650 230 1360 531M805 733Q1269 862 1500 492" stroke="url(#trail)" stroke-width=".8"/>
+  <g opacity=".53">
+    <use href="#stars"/><use href="#stars" transform="translate(1440 405) rotate(180)"/>
+    <use href="#stars" transform="translate(0 405)"/><use href="#stars" transform="translate(720 405)"/>
+  </g>
+</svg>

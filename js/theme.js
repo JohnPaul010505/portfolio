@@ -52,7 +52,11 @@
       try {
         if (theme === 'light') {
           // Include the decoded sunglasses in the new theme snapshot itself.
-          sunglassesReady ||= Promise.all(sunglasses.map(image => image.decode().catch(() => {})));
+          sunglassesReady ||= Promise.all(sunglasses.map(image => {
+            // A hidden lazy image cannot satisfy decode until explicitly requested.
+            image.loading = 'eager';
+            return image.decode().catch(() => {});
+          }));
           await sunglassesReady;
         }
         if (!animate || reducedMotion.matches || !document.startViewTransition) {
